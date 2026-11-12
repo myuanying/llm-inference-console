@@ -665,8 +665,6 @@
     .log-source-tabs { display: inline-flex; gap: 3px; padding: 3px; border-radius: 6px; background: var(--bg); margin-bottom: 16px; }
     .log-source-tabs button { height: 30px; padding: 0 13px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
     .log-source-tabs button.active { background: var(--surface); color: var(--fg); box-shadow: var(--elev-raised); }
-    .log-notice { min-height: 40px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #91caff; border-radius: 4px; background: #edf7ff; color: var(--fg-2); font-size: 13px; line-height: 18px; }
-    .log-notice span { color: var(--blue); margin-right: 6px; }
     .log-time-range { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0; margin: 18px 0; }
     .log-time-range button { height: 30px; padding: 0 12px; margin-left: -1px; border: 1px solid var(--line); background: var(--surface); color: var(--fg-2); font-size: 12px; }
     .log-time-range button:first-child { margin-left: 0; border-radius: 4px 0 0 4px; }
@@ -5476,6 +5474,7 @@
     .table-sort-button:focus-visible,
     .table-sort-button.is-active { color: var(--accent); }
     .table-sort-icon { font-size: 12px; line-height: 1; }
+    .test-menu-jump-icon { margin-left: 3px; font-size: 12px; line-height: 1; }
     .tb--wrap { flex-wrap: wrap; row-gap: 8px; }
     .tb--wrap .search { flex-basis: 220px; }
     .concept--pane { margin-bottom: 16px; }
@@ -7082,6 +7081,29 @@
       font-weight: 600;
       overflow-wrap: anywhere;
     }
+    .shell.immersive-detail #detailConfig .cfg-sub--access .kvr-v {
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+    .kvr-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-left: 6px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      vertical-align: -2px;
+      cursor: pointer;
+    }
+    .kvr-copy:hover,
+    .kvr-copy:focus-visible,
+    .kvr-copy.is-copied { color: var(--accent); }
     @media (max-width: 1080px) {
       .shell.immersive-detail #detailTopology { grid-template-columns: 1fr !important; }
       .shell.immersive-detail #detailConfig.config-cards { grid-template-columns: 1fr !important; }
@@ -9180,7 +9202,6 @@ llm-d-modelservice:
                 <button type="button" data-log-source="container" role="tab" aria-selected="false">容器日志</button>
               </div>
               <section class="log-source-pane" data-log-pane="argocd">
-                <div class="log-notice"><span aria-hidden="true">ⓘ</span> 展示与本次操作关联的 ArgoCD 应用同步记录。</div>
                 <pre class="log-console" id="argocdLogContent"></pre>
               </section>
               <section class="log-source-pane" data-log-pane="container" hidden="">
@@ -10052,6 +10073,16 @@ llm-d-modelservice:
         }
         const displayRows = detailRows.flatMap(r => {
           const [k, v] = r.querySelectorAll("td");
+          const keyText = k.textContent.trim();
+          if (title === "访问方式" && keyText === "访问路径") return [];
+          if (title === "访问方式" && keyText === "服务地址") {
+            const value = `http://${v.textContent.trim()}/v1`;
+            return [{ label: "服务地址", value, mono: true, copyValue: value }];
+          }
+          if (title === "访问方式" && keyText === "模型 ID") {
+            const value = v.textContent.trim();
+            return [{ label: "模型 ID", value, mono: true, copyValue: value }];
+          }
           const sourceParts = k.textContent.trim() === "模型来源"
             ? v.textContent.trim().match(/^(.+?)\s*\/\s*模型子路径：\s*(.+?)\s*\/\s*挂载路径：\s*(.+)$/)
             : null;
@@ -10074,7 +10105,8 @@ llm-d-modelservice:
         const items = displayRows.map(row => {
           const label = row.trusted ? row.label : escapeHtml(row.label);
           const value = row.trusted ? row.value : escapeHtml(row.value);
-          return `<div class="kvr"><span class="kvr-l">${label}</span><span class="kvr-v${row.mono ? " mono" : ""}">${value}</span></div>`;
+          const copyButton = row.copyValue ? `<button type="button" class="kvr-copy" data-copy-config-value="${escapeHtml(row.copyValue)}" aria-label="复制${label}" title="复制">⧉</button>` : "";
+          return `<div class="kvr"><span class="kvr-l">${label}</span><span class="kvr-v${row.mono ? " mono" : ""}">${value}${copyButton}</span></div>`;
         }).join("");
         return `<!-- map: <dao-card type="simple"> + <dao-key-value-layout direction="vertical"> · src: dao-style-extend/src/components/key-value-layout -->
           <section class="cfg-sub${accessClass}" data-dao="key-value-layout"><h3 class="cfg-sub-title">${title}</h3><div class="kv-list">${items}</div></section>`;
@@ -11294,6 +11326,32 @@ llm-d-modelservice:
       operationLogDrawer?.setAttribute("aria-hidden", "false");
     }
 
+    function openTestLogDrawer(row) {
+      const cells = Array.from(row?.children || []);
+      const serviceId = row?.querySelector("[data-test-service]")?.dataset.testService || "model-service";
+      const service = serviceById(serviceId);
+      const taskName = cells[0]?.textContent.trim() || "测试任务";
+      const timestamp = cells.length >= 9 ? cells[7]?.textContent.trim() : cells[3]?.textContent.trim() || "-";
+      const pods = Array.from(detailResources?.querySelectorAll("tbody tr") || [])
+        .filter(resourceRow => resourceRow.cells[0]?.textContent.trim() === "Pod")
+        .map(resourceRow => resourceRow.cells[1]?.textContent.trim())
+        .filter(Boolean);
+      if (operationLogPod) operationLogPod.innerHTML = (pods.length ? pods : [`${service?.id || serviceId}-0`])
+        .map(pod => `<option value="${escapeHtml(pod)}">${escapeHtml(pod)}</option>`).join("");
+      if (operationLogTitle) operationLogTitle.textContent = `日志 · ${taskName}`;
+      if (operationLogMeta) operationLogMeta.textContent = `${service?.id || serviceId} · ${timestamp}`;
+      if (argocdLogContent) argocdLogContent.textContent = [
+        `${timestamp}  INFO  test/${taskName} execution log opened`,
+        `${timestamp}  INFO  target service: ${service?.id || serviceId}`,
+        `${timestamp}  INFO  test task status and case results loaded`,
+        `${timestamp}  INFO  test execution trace is available`
+      ].join("\n");
+      if (containerLogContent) containerLogContent.textContent = containerLogText();
+      setOperationLogSource("argocd");
+      operationLogDrawer?.classList.add("active");
+      operationLogDrawer?.setAttribute("aria-hidden", "false");
+    }
+
     function closeOperationLogDrawer() {
       operationLogDrawer?.classList.remove("active");
       operationLogDrawer?.setAttribute("aria-hidden", "true");
@@ -11829,7 +11887,7 @@ llm-d-modelservice:
 
     function testActions(status) {
       const reportDisabled = status !== "已完成";
-      return `<span class="row-actions test-row-actions"><span class="ops"><button class="btn text ops-trigger" type="button" aria-label="更多操作" aria-haspopup="menu">⋮</button><span class="ops-menu" role="menu"><button type="button" data-open-test-report${reportDisabled ? " disabled title=\"任务完成后可下载测试报告\"" : ""}>下载报告</button>${testStatusActionButton(status, "rerun", "重新执行")}${testEditConfigButton(status)}<button type="button" data-copy-test>复制任务</button>${testStatusMenu(status)}<button type="button" class="danger" data-delete-test>删除</button></span></span></span>`;
+      return `<span class="row-actions test-row-actions"><span class="ops"><button class="btn text ops-trigger" type="button" aria-label="更多操作" aria-haspopup="menu">⋮</button><span class="ops-menu" role="menu"><button type="button" data-open-test-report${reportDisabled ? " disabled title=\"任务完成后可下载测试报告\"" : ""}>下载报告</button>${testStatusActionButton(status, "rerun", "重新执行")}${testEditConfigButton(status)}<button type="button" data-copy-test>复制任务</button>${testStatusMenu(status)}<button type="button" data-open-test-log>查看日志 <span class="test-menu-jump-icon" aria-hidden="true">↗</span></button><button type="button" class="danger" data-delete-test>删除</button></span></span></span>`;
     }
 
     function testServiceLink(serviceId) {
@@ -12883,6 +12941,25 @@ ${currentYamlPreview.innerHTML}
       holder.select();
       document.execCommand("copy");
       holder.remove();
+    }
+
+    function copyConfigValue(button) {
+      const value = button?.dataset.copyConfigValue;
+      if (!value) return;
+      const done = () => {
+        button.classList.add("is-copied");
+        button.title = "已复制";
+        window.setTimeout(() => {
+          button.classList.remove("is-copied");
+          button.title = "复制";
+        }, 1200);
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(value).then(done).catch(() => { fallbackCopy(value); done(); });
+      } else {
+        fallbackCopy(value);
+        done();
+      }
     }
 
     function restoreServiceSync(serviceId) {
@@ -14579,6 +14656,11 @@ llm-d-modelservice:
         downloadCurrentTestReport();
         return;
       }
+      const configCopyButton = event.target.closest("[data-copy-config-value]");
+      if (configCopyButton) {
+        copyConfigValue(configCopyButton);
+        return;
+      }
       const button = event.target.closest("[data-open-values]");
       if (button) {
         const isDeployPreview = button.id === "deployPreviewButton";
@@ -14822,6 +14904,10 @@ llm-d-modelservice:
       const statusAction = event.target.closest("[data-test-status-action]");
       if (statusAction) {
         openTestStatusConfirm(row, statusAction.dataset.testStatusAction);
+        return;
+      }
+      if (event.target.closest("[data-open-test-log]")) {
+        openTestLogDrawer(row);
         return;
       }
       if (event.target.closest("[data-view-test-config]")) {
