@@ -5475,6 +5475,7 @@
     .table-sort-button.is-active { color: var(--accent); }
     .table-sort-icon { font-size: 12px; line-height: 1; }
     .test-menu-jump-icon { margin-left: 3px; font-size: 12px; line-height: 1; }
+    #currentYamlDiffTitle { text-align: left; }
     .tb--wrap { flex-wrap: wrap; row-gap: 8px; }
     .tb--wrap .search { flex-basis: 220px; }
     .concept--pane { margin-bottom: 16px; }
@@ -6883,7 +6884,8 @@
     #services .svc-ops .ops-menu { z-index: 1000; }
     #services .svc-ops .ops-menu button[data-open-scale-service] { color: var(--muted); }
     #services .service-publish-jump-icon { margin-left: 3px; font-size: 14px; line-height: 1; }
-    #detail-tab-versions button[data-version-rollback] { color: var(--muted); }
+    #detail-tab-versions button[data-version-rollback]:not(:disabled) { color: var(--accent); }
+    #detail-tab-versions button[data-version-rollback]:disabled { color: var(--muted); }
     #testStatusMessage { white-space: pre-line; }
     #services .svc-card-body { grid-template-columns: minmax(0, 1.28fr) minmax(360px, 0.92fr); align-items: stretch; gap: 0; padding: 12px 16px 12px 28px; }
     #services .svc-kv--paired { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; align-content: center; }
@@ -7137,7 +7139,33 @@
     .shell.immersive-detail #detailTopology .node .topology-help::after { content: attr(data-tooltip); position: absolute; z-index: 100; left: 50%; top: calc(100% + 8px); width: max-content; max-width: 260px; padding: 8px 10px; border-radius: 4px; background: #273446; color: #fff !important; display: block !important; font-size: 12px; font-weight: 400; line-height: 18px; white-space: nowrap; box-shadow: 0 4px 12px rgba(18, 34, 54, .2); opacity: 0; pointer-events: none; transform: translate(-50%, -3px); transition: opacity .15s ease, transform .15s ease; }
     .shell.immersive-detail #detailTopology .node .topology-help:hover::after, .shell.immersive-detail #detailTopology .node .topology-help:focus::after { opacity: 1; transform: translate(-50%, 0); }
     .resource-head-status { margin-left: 6px; color: var(--fg); font-size: 12px; font-weight: 500; }
+
+/* Inline chart-version selection for the Llama service editing flow. */
+.chart-version-field[hidden] { display:none !important; }
+.chart-version-control { min-width:0; }
+.chart-version-picker { position:relative; width:100%; max-width:360px; margin:0; }
+.chart-version-picker summary { display:flex; align-items:center; gap:8px; min-height:32px; padding:6px 10px; box-sizing:border-box; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg); cursor:pointer; list-style:none; font-size:12px; }
+.chart-version-picker summary::-webkit-details-marker { display:none; }
+.chart-version-picker summary::after { content:'⌄'; margin-left:auto; color:var(--muted); }
+.chart-version-options { position:absolute; z-index:60; top:calc(100% + 4px); left:0; right:0; border:1px solid var(--border); border-radius:4px; padding:4px; background:var(--surface); box-shadow:0 6px 20px #20354826; }
+.chart-version-options button { display:flex; align-items:center; gap:8px; width:100%; padding:9px; border:0; background:transparent; text-align:left; color:var(--fg); cursor:pointer; }
+.chart-version-options button:hover,.chart-version-options button:focus-visible { background:var(--accent-soft); }
+.chart-version-error { color:var(--danger); font-size:12px; margin:6px 0 0; }
+.chart-version-error:empty { display:none; }
+#yamlChartVersionField { margin-bottom:20px; }
+#yamlChartVersionField > .label { display:block; margin-bottom:8px; font-size:12px; }
+.chart-version-picker summary[aria-invalid=true] { border-color:var(--danger); }
+#deploy .field > .chart-version-control { grid-column:2 / 4; }
+
+/* Rollback confirmation: service-delete width, warning header and divided footer. */
+.modal-shell.rollback-modal { padding:0; }
+.rollback-modal .modal-head { margin:0; padding:14px 20px; min-height:48px; box-sizing:border-box; border-bottom:1px solid var(--border); }
+.rollback-modal .modal-head h1 { display:flex; align-items:center; gap:8px; margin:0; font-size:16px; line-height:24px; }
+.rollback-warning { color:#f4b434; font-size:19px; line-height:1; }
+.rollback-modal .confirm-message { margin:0; padding:22px 20px; min-height:64px; box-sizing:border-box; overflow-wrap:anywhere; }
+.rollback-modal .footer-actions { margin:0; padding:12px 20px; border-top:1px solid var(--border); min-height:54px; box-sizing:border-box; }
   </style>
+  <link rel="stylesheet" href="performance.css">
 </head>
 <body>
   <header class="global-topbar" data-od-id="topbar">
@@ -7491,6 +7519,7 @@ resources:
                 </div>
                 <div class="panel-body">
                   <div class="form-grid">
+                    <div id="deployChartVersionField" class="field wide chart-version-field" hidden></div>
                     <label class="field wide">
                       <span class="label"><span class="required">*</span> 编排框架</span>
                       <span class="segmented">
@@ -7505,14 +7534,6 @@ resources:
                         <button type="button" class="active" data-inference-mode="split">PD 分离</button>
                       </span>
                     </label>
-                  </div>
-
-                  <div class="notice">
-                    <strong>部署清单</strong>
-                    <ul id="deployChecklist">
-                      <li>组件：llm-d、routing-proxy、nvidia-device-plugin、prometheus-agent</li>
-                      <li>角色：prefill、decode、routing-proxy 与 llm-d router 独立配置</li>
-                    </ul>
                   </div>
                 </div>
               </div>
@@ -8067,6 +8088,7 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
               </div>
             </div>
             <div class="panel-body">
+              <div id="yamlChartVersionField" class="chart-version-field" hidden></div>
               <div class="yaml-modal-tabs edit-yaml-tabs" role="tablist" aria-label="编辑YAML模式">
                 <button type="button" class="active" data-edit-yaml-tab="editor">编辑YAML</button>
                 <button type="button" data-edit-yaml-tab="diff">变化</button>
@@ -9094,7 +9116,7 @@ llm-d-modelservice:
           </div>
                 <div class="list-block" data-dao="table"><div class="table-scroll">
                   <table>
-                    <thead><tr><th><button type="button" class="table-sort-button" data-version-sort="updated" aria-label="按更新时间排序">更新时间 <span class="table-sort-icon" aria-hidden="true">↕</span></button></th><th>更新时长</th><th>版本</th><th class="col-act">操作</th></tr></thead>
+                    <thead><tr><th><button type="button" class="table-sort-button" data-version-sort="updated" aria-label="按更新时间排序">更新时间 <span class="table-sort-icon" aria-hidden="true">↕</span></button></th><th>更新时长</th><th>修订版本</th><th>版本</th><th class="col-act">操作</th></tr></thead>
                     <tbody id="detailVersionRows">
                       <tr data-version-layout="current" data-version-label="v1.3.2"><td>2026-08-31 16:21</td><td>7分钟</td><td><span class="tag green">当前版本</span></td><td class="col-act"><button type="button" class="btn text" data-version-diff="">查看 YAML</button> <button type="button" class="btn text" data-version-rollback="" disabled title="当前版本不可回滚">回滚</button></td></tr>
                       <tr data-version-layout="current" data-version-label="v1.3.1"><td>2026-08-30 21:09</td><td>7分钟</td><td><span class="tag">历史版本</span></td><td class="col-act"><button type="button" class="btn text" data-version-diff="">查看 YAML</button> <button type="button" class="btn text" data-version-rollback="">回滚</button></td></tr>
@@ -9241,12 +9263,12 @@ llm-d-modelservice:
                   <span class="label"><span class="required">*</span> 测试范围</span>
                   <span class="test-type-tags" role="radiogroup" aria-label="测试范围">
                     <button type="button" class="test-type-tag active" data-new-test-type-option="acceptance" aria-checked="true" role="radio">功能测试</button>
-                    <button type="button" class="test-type-tag" data-new-test-type-option="performance" aria-checked="false" aria-disabled="true" disabled="" role="radio">性能测试</button>
+                    <button type="button" class="test-type-tag" data-new-test-type-option="performance" aria-checked="false" role="radio">性能测试</button>
                     <button type="button" class="test-type-tag" data-new-test-type-option="accuracy" aria-checked="false" aria-disabled="true" disabled="" role="radio">精度测试</button>
                   </span>
                   <select id="newTestType" class="hidden-control" aria-label="测试范围" tabindex="-1">
                     <option value="acceptance">功能测试</option>
-                    <option value="performance" disabled="">性能测试</option>
+                    <option value="performance">性能测试</option>
                     <option value="accuracy" disabled="">精度测试</option>
                   </select>
                 </label>
@@ -9345,20 +9367,7 @@ llm-d-modelservice:
                 </div>
               </div>
 
-              <div class="test-form-grid" id="performanceConfigField" hidden="">
-                <label class="field">
-                  <span class="label">协议场景</span>
-                  <input id="newTestConcurrency" value="SSE, JSON Schema, tools, long input, long output" aria-label="协议场景">
-                </label>
-                <label class="field">
-                  <span class="label">网关适配</span>
-                  <select id="newTestDuration" aria-label="网关适配">
-                    <option>校验 Knoway 默认参数与覆盖参数</option>
-                    <option>仅校验 OpenAI Chat Completions</option>
-                    <option>包含 ThinkingAdapter 注入校验</option>
-                  </select>
-                </label>
-              </div>
+              <div id="performanceConfigField" hidden></div>
 
             </div>
 
@@ -9501,6 +9510,21 @@ llm-d-modelservice:
             <div class="footer-actions">
               <button class="btn" type="button" data-close-modal="">取消</button>
               <button class="btn primary" type="button" id="confirmTestStatus">确定</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="rollbackVersionModal" class="modal" aria-hidden="true">
+          <div class="modal-backdrop" data-close-modal=""></div>
+          <div class="modal-shell compact confirm-modal rollback-modal" role="dialog" aria-modal="true" aria-labelledby="rollbackVersionTitle" aria-describedby="rollbackVersionMessage">
+            <div class="modal-head">
+              <h1 id="rollbackVersionTitle"><span class="rollback-warning" aria-hidden="true">⚠</span>回滚</h1>
+              <button class="pause-update-close" type="button" data-close-modal="" aria-label="关闭回滚确认">×</button>
+            </div>
+            <p class="confirm-message" id="rollbackVersionMessage"></p>
+            <div class="footer-actions">
+              <button class="btn text" type="button" id="cancelVersionRollback" data-close-modal="">取消</button>
+              <button class="btn primary" type="button" id="confirmVersionRollback">确定</button>
             </div>
           </div>
         </section>
@@ -9754,7 +9778,6 @@ llm-d-modelservice:
     const modelSourceSelect = document.querySelector("#modelSourceSelect");
     const imagePresetSelect = document.querySelector("#imagePresetSelect");
     const sourcePanes = Array.from(document.querySelectorAll("[data-source]"));
-    const deployChecklist = document.querySelector("#deployChecklist");
     const roleTabs = document.querySelector("#roleTabs");
     const resourceAdvanced = document.querySelector(".resource-advanced");
     const deployConfigModeShell = document.querySelector("[data-deploy-config-mode-shell]");
@@ -10215,26 +10238,29 @@ llm-d-modelservice:
         detailVersionRows.querySelectorAll("tr").forEach(row => {
           const cells = Array.from(row.children);
           if (cells.length !== 7) return;
-          const [version, commit, changeType, updatedAt, publishedAt, status] = cells;
+          const [version, commit, changeType] = cells;
           const versionLabel = version.textContent.trim();
           const changeLabel = changeType.textContent.trim();
-          const updatedText = updatedAt.textContent.trim();
-          const publishedText = publishedAt.textContent.trim();
-          const statusText = status.textContent.trim();
+          // Legacy rows store the release time after the status; do not treat configuration text as a date.
+          const dateCells = cells.filter(cell => /^\d{4}-\d{2}-\d{2}/.test(cell.textContent.trim()));
+          const updatedText = dateCells[0]?.textContent.trim() || "-";
+          const publishedText = dateCells[1]?.textContent.trim() || "";
+          const statusText = cells.find(cell => /当前版本|历史版本|初始版本/.test(cell.textContent))?.textContent.trim() || "";
           const isCurrent = statusText.includes("当前版本");
-          const isInitial = /首次发布|初始/.test(changeLabel);
+          const isInitial = /首次发布|初始/.test(changeLabel + statusText);
           const updatedDate = new Date(updatedText.replace(" ", "T"));
           const publishedDate = new Date(publishedText.replace(" ", "T"));
           const durationMinutes = Number.isNaN(updatedDate.getTime()) || Number.isNaN(publishedDate.getTime())
             ? 0
             : Math.max(0, Math.round((publishedDate - updatedDate) / 60000));
-          const durationText = durationMinutes >= 60
+          const durationText = row.dataset.updateDuration || (durationMinutes >= 60
             ? `${Math.floor(durationMinutes / 60)}小时${durationMinutes % 60 ? `${durationMinutes % 60}分钟` : ""}`
-            : `${durationMinutes}分钟`;
+            : `${durationMinutes}分钟`);
           row.dataset.versionLabel = versionLabel;
           row.innerHTML = `<td>${escapeHtml(updatedText)}</td><td>${durationText}</td><td>${isCurrent ? '<span class="tag green">当前版本</span>' : `<span class="tag">${isInitial ? "初始版本" : "历史版本"}</span>`}</td><td class="col-act"><button type="button" class="btn text" data-version-diff="">查看 YAML</button> <button type="button" class="btn text" data-version-rollback=""${isCurrent ? " disabled title=\"当前版本不可回滚\"" : ""}>回滚</button></td>`;
         });
       }
+      syncVersionChartColumns();
     }
 
     const splitDetailSnapshot = {
@@ -10338,13 +10364,13 @@ llm-d-modelservice:
                       <tr><td>16:18:42</td><td>controller</td><td><span class="tag red">Error</span></td><td>手工修改 Service type，需要通过 GitOps 恢复或回滚配置</td><td><button class="btn text">日志</button></td></tr>
         `,
         versionRows: `
-                      <tr><td>通用模板</td><td class="mono">8f6b0ee</td><td>Qwen3-235B / H800</td><td>PD 一体，model-server 1 副本，单实例 8 GPU</td><td><span class="tag amber">当前版本</span></td><td>2026-08-31 15:58</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
-                      <tr><td>通用模板</td><td class="mono">47c9a11</td><td>Qwen3-235B / H800</td><td>PD 一体，model-server 1 副本，基础监控启用</td><td><span class="tag">历史版本</span></td><td>2026-08-30 20:24</td><td><button class="btn text" data-open-values>查看 YAML</button> <button class="btn text">回滚到此版本</button></td></tr>
+                      <tr data-update-duration="8分钟"><td>通用模板</td><td class="mono">8f6b0ee</td><td>Qwen3-235B / H800</td><td>PD 一体，model-server 1 副本，单实例 8 GPU</td><td><span class="tag amber">当前版本</span></td><td>2026-08-31 15:58</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
+                      <tr data-update-duration="6分钟"><td>通用模板</td><td class="mono">47c9a11</td><td>Qwen3-235B / H800</td><td>PD 一体，model-server 1 副本，基础监控启用</td><td><span class="tag">历史版本</span></td><td>2026-08-30 20:24</td><td><button class="btn text" data-open-values>查看 YAML</button> <button class="btn text">回滚到此版本</button></td></tr>
         `
       },
       "dynamo-llama4-scout-lab": {
         title: "dynamo-llama4-scout-lab",
-        lead: "Endpoint: dynamo-llama4-scout-lab-istio.delivery-h800-lab.svc / Argo CD Health: Progressing / Sync: Synced / 编排框架 dynamo / 模板版本 v0.3.8",
+        lead: "Endpoint: dynamo-llama4-scout-lab-istio.delivery-h800-lab.svc / Argo CD Health: Running / Sync: Synced / 编排框架 dynamo / 模板版本 v0.3.8",
         health: ["Progressing", "amber"],
         sync: ["Synced", "green"],
         commit: "commit c19f2aa",
@@ -10479,8 +10505,8 @@ llm-d-modelservice:
                       <tr><td>15:31:46</td><td>prefill-worker-3</td><td><span class="tag amber">Warn</span></td><td>Image pulling, container creating</td><td><button class="btn text">日志</button></td></tr>
         `,
         versionRows: `
-                      <tr><td>v0.3.8</td><td class="mono">c19f2aa</td><td>Dynamo / Llama-4-Scout</td><td>prefill 1/2 Ready，decode 1/1 Ready，KV router 开启</td><td><span class="tag amber">当前版本</span></td><td>2026-09-03 15:22</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
-                      <tr><td>v0.3.6</td><td class="mono">719bd4e</td><td>Dynamo / Llama-4-Scout</td><td>prefill 2 副本，decode 2 副本，基础路由</td><td><span class="tag">历史版本</span></td><td>2026-09-02 18:11</td><td><button class="btn text" data-open-values>查看 YAML</button> <button class="btn text">回滚到此版本</button></td></tr>
+                      <tr data-update-duration="12分钟"><td>v0.3.8</td><td class="mono">c19f2aa</td><td>Dynamo / Llama-4-Scout</td><td>prefill 1/2 Ready，decode 1/1 Ready，KV router 开启</td><td><span class="tag amber">当前版本</span></td><td>2026-09-03 15:22</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
+                      <tr data-update-duration="9分钟"><td>v0.3.6</td><td class="mono">719bd4e</td><td>Dynamo / Llama-4-Scout</td><td>prefill 2 副本，decode 2 副本，基础路由</td><td><span class="tag">历史版本</span></td><td>2026-09-02 18:11</td><td><button class="btn text" data-open-values>查看 YAML</button> <button class="btn text">回滚到此版本</button></td></tr>
         `
       },
       "dynamo-qwen3-colocated-prod": {
@@ -10562,8 +10588,8 @@ llm-d-modelservice:
                       <tr><td>09:20:11</td><td>worker-pool</td><td><span class="tag green">Info</span></td><td>OpenAI compatible endpoint is ready</td><td><button class="btn text">日志</button></td></tr>
         `,
         versionRows: `
-                      <tr><td>v0.4.1</td><td class="mono">d4a72bc</td><td>Dynamo / Qwen3-32B</td><td>PD 一体，worker-pool 1/2 Ready，单实例 4 GPU</td><td><span class="tag green">当前版本</span></td><td>2026-09-04 09:18</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
-                      <tr><td>v0.4.0</td><td class="mono">a91f08c</td><td>Dynamo / Qwen3-32B</td><td>PD 一体，基础监控启用</td><td><span class="tag">历史版本</span></td><td>2026-09-03 19:42</td><td><button class="btn text" data-open-values>查看 YAML</button> <button class="btn text">回滚到此版本</button></td></tr>
+                      <tr data-update-duration="10分钟"><td>v0.4.1</td><td class="mono">d4a72bc</td><td>Dynamo / Qwen3-32B</td><td>PD 一体，worker-pool 1/2 Ready，单实例 4 GPU</td><td><span class="tag green">当前版本</span></td><td>2026-09-04 09:18</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
+                      <tr data-update-duration="7分钟"><td>v0.4.0</td><td class="mono">a91f08c</td><td>Dynamo / Qwen3-32B</td><td>PD 一体，基础监控启用</td><td><span class="tag">历史版本</span></td><td>2026-09-03 19:42</td><td><button class="btn text" data-open-values>查看 YAML</button> <button class="btn text">回滚到此版本</button></td></tr>
         `
       },
       "external-qwen3-router-prod": {
@@ -10654,7 +10680,7 @@ llm-d-modelservice:
                       <tr><td>11:30:02</td><td>llm-d</td><td><span class="tag green">Info</span></td><td>服务接入配置已生效</td><td><button class="btn text">日志</button></td></tr>
         `,
         versionRows: `
-                      <tr><td>v1.0.0</td><td class="mono">e72c191</td><td>Qwen3-External / H800</td><td>PD 分离，prefill 1 副本，decode 1 副本</td><td><span class="tag green">当前版本</span></td><td>2026-09-05 11:30</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
+                      <tr data-update-duration="5分钟"><td>v1.0.0</td><td class="mono">e72c191</td><td>Qwen3-External / H800</td><td>PD 分离，prefill 1 副本，decode 1 副本</td><td><span class="tag green">当前版本</span></td><td>2026-09-05 11:30</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
         `
       }
     };
@@ -10668,11 +10694,11 @@ llm-d-modelservice:
     };
 
     const serviceRowsData = [
-      { id: "deepseek-v4-flash-h800-prod", alias: "DeepSeek V4 Flash 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "deepseek-ai/DeepSeek-V4-Flash-0731", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 2/2, decode 1/1", resource: "12 GPU", pool: "h800-rdma-pool", gpuSummary: "H800", endpoint: "deepseek-v4-flash-h800-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 16:28", version: "模板 v1.3.2", commit: "a81c42f", engine: "vLLM OpenAI nightly", engineFamily: "vllm", scaleRoles: [{ name: "prefill", current: 2, target: 2 }, { name: "decode", current: 1, target: 1 }], selected: true },
-      { id: "qwen3-235b-prod", alias: "Qwen3 235B 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-235B", mode: "PD 一体", modeColor: "violet", status: ["Degraded", "red"], serviceState: ["不可用", "red"], issueTags: ["资源异常", "Outofsync"], sync: ["OutOfSync", "amber"], note: "model-server 0/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "qwen3-235b-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 15:58", version: "通用模板", commit: "8f6b0ee", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", scaleRoles: [{ name: "model-server", current: 0, target: 1 }] },
-      { id: "dynamo-llama4-scout-lab", alias: "Llama 4 Scout 实验服务", cluster: "delivery-h800-lab", namespace: "model-serving", framework: "dynamo", frameworkColor: "violet", model: "Llama-4-Scout", mode: "PD 分离", modeColor: "blue", status: ["Progressing", "amber"], serviceState: ["未知", ""], auxiliaryTags: [{ label: "更新中", color: "blue" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "prefill 1/2, decode 1/1", resource: "16 GPU", pool: "lab-dynamo-pool", gpuSummary: "H800 H20", endpoint: "dynamo-llama4-scout-lab-istio.delivery-h800-lab.svc", createdAt: "2026-09-03 15:22", version: "Dynamo 模板 v0.3.8", commit: "c19f2aa", engine: "Dynamo Runtime v0.3.8", engineFamily: "dynamo", scaleRoles: [{ name: "prefill", current: 1, target: 2 }, { name: "decode", current: 1, target: 1 }, { name: "frontend", current: 1, target: 1 }] },
-      { id: "dynamo-qwen3-colocated-prod", alias: "Qwen3 32B Dynamo 服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "dynamo", frameworkColor: "violet", model: "Qwen3-32B", mode: "PD 一体", modeColor: "violet", status: ["Running", "green"], serviceState: ["可用", "green"], auxiliaryTags: [{ label: "更新中", color: "blue" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "worker-pool 1/2", resource: "8 GPU", pool: "h800-dynamo-pool", gpuSummary: "H20", endpoint: "dynamo-qwen3-colocated-prod-istio.inferx-prod.svc", createdAt: "2026-09-04 09:18", version: "Dynamo 模板 v0.4.1", commit: "d4a72bc", engine: "Dynamo Runtime v0.4.1", engineFamily: "dynamo", scaleRoles: [{ name: "worker-pool", current: 1, target: 2 }] },
-      { id: "external-qwen3-router-prod", alias: "Qwen3 外部接入服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-External", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 1/1, decode 1/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "external-qwen3-router-prod-istio.inferx-prod.svc", createdAt: "2026-09-05 11:30", version: "外部接入", commit: "e72c191", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", external: true, scaleRoles: [{ name: "prefill", current: 1, target: 1 }, { name: "decode", current: 1, target: 1 }] }
+      { id: "deepseek-v4-flash-h800-prod", chartVersion: "v0.1.0", alias: "DeepSeek V4 Flash 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "deepseek-ai/DeepSeek-V4-Flash-0731", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 2/2, decode 1/1", resource: "12 GPU", pool: "h800-rdma-pool", gpuSummary: "H800", endpoint: "deepseek-v4-flash-h800-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 16:28", version: "模板 v1.3.2", commit: "a81c42f", engine: "vLLM OpenAI nightly", engineFamily: "vllm", scaleRoles: [{ name: "prefill", current: 2, target: 2 }, { name: "decode", current: 1, target: 1 }], selected: true },
+      { id: "qwen3-235b-prod", chartVersion: "v0.2.0", alias: "Qwen3 235B 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-235B", mode: "PD 一体", modeColor: "violet", status: ["Degraded", "red"], serviceState: ["不可用", "red"], issueTags: ["资源异常", "Outofsync"], sync: ["OutOfSync", "amber"], note: "model-server 0/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "qwen3-235b-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 15:58", version: "通用模板", commit: "8f6b0ee", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", scaleRoles: [{ name: "model-server", current: 0, target: 1 }] },
+      { id: "dynamo-llama4-scout-lab", chartVersion: "v0.1.0", alias: "Llama 4 Scout 实验服务", cluster: "delivery-h800-lab", namespace: "model-serving", framework: "dynamo", frameworkColor: "violet", model: "Llama-4-Scout", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["未知", ""], auxiliaryTags: [{ label: "运行中", color: "green" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "prefill 1/2, decode 1/1", resource: "16 GPU", pool: "lab-dynamo-pool", gpuSummary: "H800 H20", endpoint: "dynamo-llama4-scout-lab-istio.delivery-h800-lab.svc", createdAt: "2026-09-03 15:22", version: "Dynamo 模板 v0.3.8", commit: "c19f2aa", engine: "Dynamo Runtime v0.3.8", engineFamily: "dynamo", scaleRoles: [{ name: "prefill", current: 1, target: 2 }, { name: "decode", current: 1, target: 1 }, { name: "frontend", current: 1, target: 1 }] },
+      { id: "dynamo-qwen3-colocated-prod", chartVersion: "v0.2.0", alias: "Qwen3 32B Dynamo 服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "dynamo", frameworkColor: "violet", model: "Qwen3-32B", mode: "PD 一体", modeColor: "violet", status: ["Running", "green"], serviceState: ["可用", "green"], auxiliaryTags: [{ label: "更新中", color: "blue" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "worker-pool 1/2", resource: "8 GPU", pool: "h800-dynamo-pool", gpuSummary: "H20", endpoint: "dynamo-qwen3-colocated-prod-istio.inferx-prod.svc", createdAt: "2026-09-04 09:18", version: "Dynamo 模板 v0.4.1", commit: "d4a72bc", engine: "Dynamo Runtime v0.4.1", engineFamily: "dynamo", scaleRoles: [{ name: "worker-pool", current: 1, target: 2 }] },
+      { id: "external-qwen3-router-prod", chartVersion: "v0.1.0", alias: "Qwen3 外部接入服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-External", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 1/1, decode 1/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "external-qwen3-router-prod-istio.inferx-prod.svc", createdAt: "2026-09-05 11:30", version: "外部接入", commit: "e72c191", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", external: true, scaleRoles: [{ name: "prefill", current: 1, target: 1 }, { name: "decode", current: 1, target: 1 }] }
     ];
 
     const detailOnlyIssueTags = {
@@ -10962,6 +10988,10 @@ llm-d-modelservice:
     }
 
     function showView(id) {
+      if (id === "deploy" && !isEditingServiceConfig) {
+        const field = document.querySelector("#deployChartVersionField");
+        if (field) field.hidden = true;
+      }
       const previousView = views.find(view => view.classList.contains("active"))?.id || "";
       views.forEach(view => view.classList.toggle("active", view.id === id));
       if (id === "template-import") setTemplateImportStep("yaml");
@@ -11096,6 +11126,7 @@ llm-d-modelservice:
         field("推理模式", `<span class="${tagClass(item.modeColor)}">${escapeHtml(item.mode || "-")}</span>`),
         field("编排框架", `<span class="${tagClass(item.frameworkColor)}">${escapeHtml(item.framework || "-")}</span>`),
         field("部署方式", escapeHtml(deploymentMethod)),
+        field("修订版本", escapeHtml(item.chartVersion || "-"), "mono"),
         field("可用状态", availabilityStatus),
         field("ArgoCD 同步状态", `<span class="${tagClass(item.sync?.[1])}">${escapeHtml(item.sync?.[0] || "-")}</span>`),
         field("资源健康状态", resourceStatus)
@@ -11246,6 +11277,27 @@ llm-d-modelservice:
       detailEventRows.innerHTML = profile.eventRows || splitDetailSnapshot.eventRows;
       detailVersionRows.innerHTML = profile.versionRows || splitDetailSnapshot.versionRows;
       normalizeDetailAuditRows();
+    }
+
+    function syncVersionChartColumns() {
+      if (!detailVersionRows) return;
+      const service = serviceById(activeDetailService);
+      detailVersionRows.querySelectorAll("tr").forEach((row, index) => {
+        const hasChartColumn = row.cells.length === 5;
+        const status = row.cells[hasChartColumn ? 3 : 2]?.textContent || "";
+        const isCurrent = status.includes("当前版本");
+        const version = isCurrent ? (service?.chartVersion || "-") : (row.dataset.chartVersion || "v0.1.0");
+        const cell = hasChartColumn ? row.cells[2] : row.insertCell(2);
+        cell.textContent = version;
+        cell.classList.add("mono");
+        row.dataset.chartVersion = version;
+        if (!row.dataset.versionSnapshotIndex) row.dataset.versionSnapshotIndex = String(index);
+        const rollback = row.querySelector("[data-version-rollback]");
+        if (rollback) {
+          rollback.disabled = isCurrent;
+          rollback.title = isCurrent ? "当前版本不可回滚" : "";
+        }
+      });
     }
 
     function normalizeDetailConfig(html) {
@@ -12012,6 +12064,7 @@ llm-d-modelservice:
         type: config.type,
         caseIds: config.cases.split(","),
         caseConfigs: config.caseConfigs,
+        performance: row.dataset.performance ? JSON.parse(row.dataset.performance) : null,
         copy: true
       });
     }
@@ -12023,6 +12076,7 @@ llm-d-modelservice:
         type: config.type,
         caseIds: config.cases.split(","),
         caseConfigs: config.caseConfigs,
+        performance: row.dataset.performance ? JSON.parse(row.dataset.performance) : null,
         editRow: row
       });
     }
@@ -13911,6 +13965,44 @@ llm-d-modelservice:
       editYamlCurrentDiff.innerHTML = currentDiff;
     }
 
+    function configureInlineChart(serviceId, target) {
+      const field = document.querySelector(target === "yaml" ? "#yamlChartVersionField" : "#deployChartVersionField");
+      if (!field) return;
+      field.hidden = serviceById(serviceId)?.chartVersion !== "v0.1.0";
+      field.dataset.version = "";
+      field.dataset.serviceId = serviceId || "";
+      if (field.hidden) { field.innerHTML = ""; return; }
+      field.innerHTML = `<span class="label"><span class="required">*</span> Chart 版本</span><div class="chart-version-control"><details class="chart-version-picker"><summary aria-label="选择 Chart 版本">请选择 Chart 版本</summary><div class="chart-version-options">${["v0.1.0", "v0.2.0"].map((version, i) => `<button type="button" data-template-unlocked data-inline-chart-version="${version}"><span>${version}</span><span class="tag ${i ? "blue" : ""}">${i ? "最新版本" : "当前版本"}</span></button>`).join("")}</div></details><p class="chart-version-error" role="alert"></p></div>`;
+    }
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-inline-chart-version]");
+      if (!button) return;
+      const field = button.closest(".chart-version-field"), picker = field.querySelector("details");
+      const version = button.dataset.inlineChartVersion;
+      field.dataset.version = version;
+      picker.querySelector("summary").innerHTML = button.innerHTML;
+      picker.querySelector("summary").removeAttribute("aria-invalid");
+      picker.open = false;
+      field.querySelector(".chart-version-error").textContent = "";
+      if (field.id === "deployChartVersionField" && version === "v0.1.0" && field.dataset.serviceId === "deepseek-v4-flash-h800-prod") {
+        const message = document.querySelector("#updateParseMessage");
+        if (message) message.textContent = "当前配置页面暂不支持 Chart v0.1.0，无法完整解析服务配置。请通过编辑 YAML 更新服务，或基于已解析的部分继续编辑。";
+        if (updateParseNotice) openModal(updateParseNotice);
+      }
+    });
+    document.addEventListener("click", event => {
+      const submit = event.target.closest("#deploySubmitButton, [data-edit-yaml-submit]");
+      if (!submit) return;
+      const field = document.querySelector(submit.matches("[data-edit-yaml-submit]") ? "#yamlChartVersionField" : "#deployChartVersionField");
+      if (!field || field.hidden || field.dataset.version) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      field.querySelector(".chart-version-error").textContent = "请选择 Chart 版本后再提交。";
+      const summary = field.querySelector("summary");
+      summary.setAttribute("aria-invalid", "true");
+      summary.focus();
+    }, true);
+
     function openEditYaml(serviceId) {
       const service = serviceById(serviceId) || serviceById(activeDetailService);
       if (service && !canEditService(service)) return;
@@ -13921,6 +14013,7 @@ llm-d-modelservice:
       updateEditYamlDiff();
       setEditYamlTab("editor");
       showView("edit-yaml");
+      configureInlineChart(service?.id, "yaml");
     }
 
     function fillDeployForm(values) {
@@ -14014,7 +14107,14 @@ llm-d-modelservice:
       showView("deploy");
       if (crumbLabel) crumbLabel.textContent = "编辑服务配置";
       syncServiceConfigScopeLock();
-      if (partial && updateParseNotice) openModal(updateParseNotice);
+      if (partial && updateParseNotice) {
+        const message = document.querySelector("#updateParseMessage");
+        if (message) message.textContent = options.legacyChartParseError
+          ? "当前配置页面暂不支持该服务使用的 Chart v0.1.0，无法完整解析服务配置。建议通过编辑 YAML 更新，也可以基于已解析的部分继续编辑。"
+          : "当前服务 YAML 包含暂不支持的自定义字段，建议通过编辑YAML更新；也可以基于已解析完成的部分继续编辑。";
+        openModal(updateParseNotice);
+      }
+      configureInlineChart(serviceId, "deploy");
     }
 
     function updateServiceDirectly(serviceId) {
@@ -14102,10 +14202,9 @@ llm-d-modelservice:
     function openVersionYamlDiff(button) {
       const row = button.closest("tr");
       const rows = Array.from(detailVersionRows?.querySelectorAll("tr") || []);
-      const index = rows.indexOf(row);
+      const index = Number(row?.dataset.versionSnapshotIndex ?? rows.indexOf(row));
       if (index < 0) return;
       const version = row.dataset.versionLabel || row.cells[0]?.textContent.trim() || "所选版本";
-      const currentVersion = rows[0]?.dataset.versionLabel || rows[0]?.cells[0]?.textContent.trim() || "当前版本";
       const snapshots = versionYamlSnapshots(activeDetailService);
       const selectedYaml = snapshots[Math.min(index, snapshots.length - 1)];
       const currentYaml = snapshots[0];
@@ -14115,8 +14214,8 @@ llm-d-modelservice:
       if (downloadTestReportButton) downloadTestReportButton.hidden = true;
       currentYamlPreview.className = "code yaml-preview-code";
       currentYamlPreview.textContent = selectedYaml;
-      if (templateYamlDiffTitle) templateYamlDiffTitle.textContent = `${version} YAML`;
-      if (currentYamlDiffTitle) currentYamlDiffTitle.textContent = `当前版本 ${currentVersion} YAML`;
+      if (templateYamlDiffTitle) templateYamlDiffTitle.textContent = "";
+      if (currentYamlDiffTitle) currentYamlDiffTitle.textContent = "与当前版本差异";
       if (templateYamlDiff) templateYamlDiff.innerHTML = selectedDiff;
       if (currentYamlDiff) currentYamlDiff.innerHTML = currentDiff;
       if (valuesYamlTabs) valuesYamlTabs.hidden = false;
@@ -14149,20 +14248,34 @@ llm-d-modelservice:
       });
     }
 
+    let pendingVersionRollbackButton = null;
     function rollbackVersion(button) {
       if (!button || button.disabled) return;
       const row = button.closest("tr");
+      if (row?.cells[row.cells.length - 2]?.textContent.includes("当前版本")) return;
       const version = row?.dataset.versionLabel || row?.cells[0]?.textContent.trim() || "所选版本";
-      if (!window.confirm(`确认回滚到 ${version} 吗？`)) return;
+      pendingVersionRollbackButton = button;
+      document.querySelector("#rollbackVersionMessage").textContent = `是否确认回滚到版本 ${version}？`;
+      openModal(document.querySelector("#rollbackVersionModal"));
+      document.querySelector("#cancelVersionRollback")?.focus();
+    }
+    document.querySelector("#confirmVersionRollback")?.addEventListener("click", () => {
+      const button = pendingVersionRollbackButton;
+      const row = button?.closest("tr");
+      if (!button || button.disabled || row?.cells[row.cells.length - 2]?.textContent.includes("当前版本")) return;
+      const version = button.closest("tr")?.dataset.versionLabel || "所选版本";
+      closeModals();
       button.disabled = true;
       button.textContent = "回滚中";
       window.setTimeout(() => {
-        button.textContent = "已提交回滚";
+        button.disabled = false;
+        button.textContent = "回滚";
         button.title = `${version} 回滚任务已提交`;
       }, 500);
-    }
+    });
 
     function closeModals() {
+      pendingVersionRollbackButton = null;
       document.querySelectorAll(".modal").forEach(modal => {
         modal.classList.remove("active");
         modal.setAttribute("aria-hidden", "true");
@@ -14425,10 +14538,6 @@ llm-d-modelservice:
       setButtonGroup("[data-inference-mode]", mode, "inferenceMode");
       if (activeServiceType === "dynamo") {
         if (mode === "split") {
-          deployChecklist.innerHTML = `
-            <li>组件：dynamo、dynamo-operator、prometheus-agent</li>
-            <li>角色：prefill、decode、frontend 独立配置</li>
-          `;
           roleTabs.innerHTML = `
             <button type="button" class="active" data-role="prefill">prefill</button>
             <button type="button" data-role="decode">decode</button>
@@ -14438,10 +14547,6 @@ llm-d-modelservice:
           setRole("prefill");
           return;
         }
-        deployChecklist.innerHTML = `
-          <li>组件：dynamo、dynamo-operator、prometheus-agent</li>
-          <li>角色：worker pool 与 frontend 独立配置</li>
-        `;
         roleTabs.innerHTML = `
           <button type="button" class="active" data-role="worker">worker pool</button>
           <button type="button" data-role="frontend">frontend</button>
@@ -14451,10 +14556,6 @@ llm-d-modelservice:
         return;
       }
       if (mode === "split") {
-        deployChecklist.innerHTML = `
-          <li>组件：llm-d、routing-proxy、prometheus-agent</li>
-          <li>角色：prefill、decode、routing-proxy 与 llm-d router 独立配置</li>
-        `;
         roleTabs.innerHTML = `
           <button type="button" class="active" data-role="prefill">prefill</button>
           <button type="button" data-role="decode">decode</button>
@@ -14462,10 +14563,6 @@ llm-d-modelservice:
           <button type="button" data-role="router">llm-d router</button>
         `;
       } else {
-        deployChecklist.innerHTML = `
-          <li>组件：llm-d、llm-d-router、prometheus-agent</li>
-          <li>角色：model-server 同时承担 prefill 与 decode，llm-d router 负责请求路由</li>
-        `;
         roleTabs.innerHTML = `
           <button type="button" class="active" data-role="server">model-server</button>
           <button type="button" data-role="router">llm-d router</button>
@@ -15723,4 +15820,5 @@ llm-d-modelservice:
   </script>
 
 
+  <script src="performance.js"></script>
 </body></html>
