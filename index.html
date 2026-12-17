@@ -1123,6 +1123,7 @@
       width: max-content;
     }
 
+    #edit-yaml .label-help,
     #deploy .label-help,
     #template-import .label-help {
       display: inline-grid;
@@ -1141,6 +1142,7 @@
       font-style: normal;
     }
 
+    #edit-yaml .label-help::after,
     #deploy .label-help::after,
     #template-import .label-help::after {
       content: attr(data-tooltip);
@@ -1164,6 +1166,8 @@
       transition: opacity var(--motion-fast);
     }
 
+    #edit-yaml .label-help:hover::after,
+    #edit-yaml .label-help:focus-visible::after,
     #deploy .label-help:hover::after,
     #deploy .label-help:focus-visible::after,
     #template-import .label-help:hover::after,
@@ -7164,6 +7168,17 @@
 .rollback-warning { color:#f4b434; font-size:19px; line-height:1; }
 .rollback-modal .confirm-message { margin:0; padding:22px 20px; min-height:64px; box-sizing:border-box; overflow-wrap:anywhere; }
 .rollback-modal .footer-actions { margin:0; padding:12px 20px; border-top:1px solid var(--border); min-height:54px; box-sizing:border-box; }
+
+#deploySaveNotice { color:var(--success); font-size:12px; margin-right:8px; }
+#deploySaveButton[hidden], #deploySaveNotice[hidden] { display:none !important; }
+
+#deploySaveButton:hover .label-help::after,
+#deploySaveButton:focus-visible .label-help::after { opacity: 1; }
+#deploySaveButton .label-help::after { left: auto; right: 0; transform: none; }
+
+#editYamlSaveButton:hover .label-help::after,
+#editYamlSaveButton:focus-visible .label-help::after { opacity: 1; }
+#editYamlSaveButton .label-help::after { left: auto; right: 0; transform: none; }
   </style>
   <link rel="stylesheet" href="performance.css">
 </head>
@@ -7451,6 +7466,7 @@ resources:
                         <option>default</option>
                       </select>
                     </label>
+                    <div id="deployChartVersionField" class="field wide chart-version-field" hidden></div>
                   </div>
                 </div>
               </div>
@@ -7519,7 +7535,6 @@ resources:
                 </div>
                 <div class="panel-body">
                   <div class="form-grid">
-                    <div id="deployChartVersionField" class="field wide chart-version-field" hidden></div>
                     <label class="field wide">
                       <span class="label"><span class="required">*</span> 编排框架</span>
                       <span class="segmented">
@@ -8075,6 +8090,8 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
           <div class="deploy-bottom-bar">
             <button class="btn" id="deployCancelButton" data-cancel-deploy="">取消</button>
             <button class="btn" id="deployPreviewButton" data-open-values="">预览 YAML</button>
+            <span id="deploySaveNotice" role="status" hidden></span>
+            <button class="btn" type="button" id="deploySaveButton" hidden>仅保存 <span class="label-help" data-tooltip="仅保存配置，不立即生效。您可通过“配置同步”将新配置应用到服务。" aria-label="仅保存配置，不立即生效。您可通过配置同步将新配置应用到服务。">?</span></button>
             <button class="btn primary" id="deploySubmitButton" data-submit-deploy="">提交并部署</button>
           </div>
         </section>
@@ -8116,7 +8133,8 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
           <div class="deploy-bottom-bar">
             <button class="btn" type="button" data-edit-yaml-cancel="">取消</button>
             <button class="btn" type="button" data-edit-yaml-tab="diff">查看变化</button>
-            <button class="btn primary" type="button" data-edit-yaml-submit="">提交更新</button>
+            <button class="btn" type="button" id="editYamlSaveButton" data-edit-yaml-save="">仅保存 <span class="label-help" data-tooltip="仅保存配置，不立即生效。您可通过“配置同步”将新配置应用到服务。" aria-label="仅保存配置，不立即生效。您可通过配置同步将新配置应用到服务。">?</span></button>
+            <button class="btn primary" type="button" data-edit-yaml-submit="">保存并更新</button>
           </div>
         </section>
 
@@ -8134,7 +8152,7 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
           </div>
           <div class="deploy-bottom-bar">
             <button class="btn" type="button" data-cancel-sync-restore="">取消</button>
-            <button class="btn primary" type="button" id="confirmSyncRestore">确认恢复</button>
+            <button class="btn primary" type="button" id="confirmSyncRestore">确认同步</button>
           </div>
         </section>
 
@@ -8427,8 +8445,8 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
             <label class="tb-field"><span class="tb-label">资源健康状态</span>
               <select class="mini-select sel" id="serviceResourceStatusFilter" aria-label="资源健康状态"><option value="">全部</option><option>运行中</option><option>更新中</option><option>运行异常</option><option>已暂停</option><option>资源缺失</option><option>状态未知</option></select>
             </label>
-            <label class="tb-field"><span class="tb-label">ArgoCD 同步状态</span>
-              <select class="mini-select sel" id="serviceSyncFilter" aria-label="ArgoCD 同步状态"><option value="">全部</option><option>Synced</option><option>OutOfSync</option><option>Unknown</option></select>
+            <label class="tb-field"><span class="tb-label">同步状态 <span class="svc-tag-help" tabindex="0" data-tooltip="同步状态表示当前运行配置与期望配置是否一致：已同步表示一致，待同步表示存在配置变更尚未生效。" aria-label="同步状态表示当前运行配置与期望配置是否一致：已同步表示一致，待同步表示存在配置变更尚未生效。">?</span></span>
+              <select class="mini-select sel" id="serviceSyncFilter" aria-label="同步状态"><option value="">全部</option><option value="Synced">已同步</option><option value="OutOfSync">待同步</option><option value="Unknown">未知</option></select>
             </label>
             <label class="tb-field"><span class="tb-label">推理模式</span>
               <select class="mini-select sel" id="serviceModeFilter" aria-label="推理模式"><option value="">全部</option><option>PD 分离</option><option>PD 一体</option></select>
@@ -8810,13 +8828,8 @@ llm-d-modelservice:
                 <button class="btn" type="button">操作</button>
                 <span class="ops-menu">
                   <button type="button" data-open-values="">查看 YAML</button>
-                  <span class="ops-submenu">
-                    <button type="button" class="ops-submenu-trigger" aria-haspopup="menu">修改状态</button>
-                    <span class="ops-submenu-menu" role="menu">
-                      <button type="button" data-detail-sync-service="">Sync 恢复</button>
+                  <button type="button" data-detail-sync-service="">配置同步</button>
                       <button type="button" data-open-pause-update="">暂停更新</button>
-                    </span>
-                  </span>
                   <button type="button" data-edit-yaml-action="">编辑YAML</button>
                   <button type="button" data-detail-jump="tests">服务测试</button>
                   <button type="button" data-export-template-action="" data-external-page-action="">导出模板</button>
@@ -9160,7 +9173,7 @@ llm-d-modelservice:
                   <span class="si-model">DeepSeek-V4-Flash</span>
                   <span class="si-meta"><span class="tag blue">llm-d</span><span class="tag">PD 分离</span></span>
                 </span>
-                <span class="si-tags"><span class="tag green">可用</span><span class="tag green">运行中</span><span class="tag green">Synced</span></span>
+                <span class="si-tags"><span class="tag green">可用</span><span class="tag green">运行中</span><span class="tag green">已同步</span></span>
                 <span class="si-badge" data-ss-badge="" hidden="">当前查看</span>
               </button>
               <button type="button" class="switch-item" data-service-switch="qwen3-235b-prod" data-status="不可用" data-mode="PD 一体" data-search="qwen3-235b-prod Qwen3-235B llm-d PD 一体 8 GPU H800 inferx-prod">
@@ -9180,7 +9193,7 @@ llm-d-modelservice:
                   <span class="si-model">Llama-4-Scout</span>
                   <span class="si-meta"><span class="tag blue">dynamo</span><span class="tag">PD 分离</span></span>
                 </span>
-                <span class="si-tags"><span class="tag">未知</span><span class="tag blue">更新中</span><span class="tag green">Synced</span></span>
+                <span class="si-tags"><span class="tag">未知</span><span class="tag blue">更新中</span><span class="tag green">已同步</span></span>
                 <span class="si-badge" data-ss-badge="" hidden="">当前查看</span>
               </button>
               <button type="button" class="switch-item" data-service-switch="dynamo-qwen3-colocated-prod" data-status="可用" data-mode="PD 一体" data-search="dynamo-qwen3-colocated-prod Qwen3-32B dynamo PD 一体 8 GPU H800 inferx-prod">
@@ -9190,7 +9203,7 @@ llm-d-modelservice:
                   <span class="si-model">Qwen3-32B</span>
                   <span class="si-meta"><span class="tag blue">dynamo</span><span class="tag">PD 一体</span></span>
                 </span>
-                <span class="si-tags"><span class="tag green">可用</span><span class="tag blue">更新中</span><span class="tag green">Synced</span></span>
+                <span class="si-tags"><span class="tag green">可用</span><span class="tag blue">更新中</span><span class="tag green">已同步</span></span>
                 <span class="si-badge" data-ss-badge="" hidden="">当前查看</span>
               </button>
               <button type="button" class="switch-item" data-service-switch="external-qwen3-router-prod" data-status="可用" data-mode="PD 分离" data-search="external-qwen3-router-prod Qwen3-External llm-d PD 分离 8 GPU H800 inferx-prod 外部接入">
@@ -9200,7 +9213,7 @@ llm-d-modelservice:
                   <span class="si-model">Qwen3-External</span>
                   <span class="si-meta"><span class="tag blue">llm-d</span><span class="tag">PD 分离</span><span class="tag external-access-tag">外部接入</span></span>
                 </span>
-                <span class="si-tags"><span class="tag green">可用</span><span class="tag green">运行中</span><span class="tag green">Synced</span></span>
+                <span class="si-tags"><span class="tag green">可用</span><span class="tag green">运行中</span><span class="tag green">已同步</span></span>
                 <span class="si-badge" data-ss-badge="" hidden="">当前查看</span>
               </button>
             </div>
@@ -10027,6 +10040,8 @@ llm-d-modelservice:
     let templateImportFlow = "import";
     let activeSyncRestoreService = "";
     let isEditingServiceConfig = false;
+    const serviceConfigDrafts = new Map();
+    const serviceYamlDrafts = new Map();
     const roleAdvancedStates = {};
     function normalizeSharedAdvancedOrder() {
       const stack = resourceAdvanced?.querySelector(".advanced-stack");
@@ -10962,7 +10977,7 @@ llm-d-modelservice:
       "template-detail": "查看模板",
       deploy: "新建模型部署",
       "edit-yaml": "编辑YAML",
-      "sync-restore": "Sync 恢复",
+      "sync-restore": "配置同步",
       detail: "模型服务详情"
     };
 
@@ -11060,6 +11075,8 @@ llm-d-modelservice:
 
     function setDeployMode(mode) {
       isEditingServiceConfig = false;
+      document.querySelector("#deploySaveButton").hidden = true;
+      document.querySelector("#deploySaveNotice").hidden = true;
       const yamlOnly = mode === "yaml";
       if (deployTitle) deployTitle.textContent = yamlOnly ? "YAML 部署" : "新建模型部署";
       if (deployLead) {
@@ -11128,7 +11145,7 @@ llm-d-modelservice:
         field("部署方式", escapeHtml(deploymentMethod)),
         field("修订版本", escapeHtml(item.chartVersion || "-"), "mono"),
         field("可用状态", availabilityStatus),
-        field("ArgoCD 同步状态", `<span class="${tagClass(item.sync?.[1])}">${escapeHtml(item.sync?.[0] || "-")}</span>`),
+        field(syncStatusFieldLabel(), `<span class="${tagClass(item.sync?.[1])}">${escapeHtml(syncStatusText(item.sync?.[0]))}</span>`),
         field("资源健康状态", resourceStatus)
       ].join("");
     }
@@ -11187,7 +11204,7 @@ llm-d-modelservice:
         row.classList.toggle("selected", row.dataset.serviceRow === profile.title);
       });
       detailTitle.textContent = profile.title;
-      detailLead.textContent = profile.lead;
+      detailLead.textContent = profile.lead.replace(/Sync: OutOfSync/g, "同步状态：待同步").replace(/Sync: Synced/g, "同步状态：已同步");
       const serviceRow = serviceRowsData.find(item => item.id === profile.title);
       renderDetailBasicInfo(serviceRow);
       const alias = serviceRow?.alias || "";
@@ -11202,7 +11219,7 @@ llm-d-modelservice:
       document.querySelectorAll("#detail [data-detail-sync-service]").forEach(button => {
         const disabled = isExternalService || serviceRow?.sync?.[0] !== "OutOfSync";
         button.disabled = disabled;
-        button.title = disabled ? "当前服务无需 Sync 恢复" : "";
+        button.title = disabled ? "当前服务无需 配置同步" : "";
       });
       document.querySelectorAll("#detail [data-open-pause-update]").forEach(button => {
         const disabled = !canPauseUpdate(serviceRow);
@@ -12653,14 +12670,22 @@ llm-d-modelservice:
       }).filter(resource => resource && affectedStatus.test(resource.status));
     }
 
+    function syncStatusText(value) {
+      return { synced: "已同步", outofsync: "待同步", unknown: "未知" }[String(value || "").toLowerCase()] || value || "-";
+    }
+    function syncStatusFieldLabel() {
+      const note = "同步状态表示当前运行配置与期望配置是否一致：已同步表示一致，待同步表示存在配置变更尚未生效。";
+      return `同步状态 <span class="svc-tag-help" tabindex="0" data-tooltip="${note}" aria-label="${note}">?</span>`;
+    }
+
     function renderSyncStatus(item) {
       const [label, color] = item.sync || ["-", ""];
-      if (label !== "OutOfSync") return `<span class="${tagClass(color)}">${escapeHtml(label)}</span>`;
+      if (label !== "OutOfSync") return `<span class="${tagClass(color)}">${escapeHtml(syncStatusText(label))}</span>`;
       const resources = outOfSyncResources(item);
       const resourceList = resources.length
         ? resources.map(resource => `<li><span>${escapeHtml(resource.type)}</span><strong>${escapeHtml(resource.name)}</strong><em>${escapeHtml(resource.status)}</em></li>`).join("")
         : "<li class=\"svc-sync-empty\">资源列表中暂无异常资源</li>";
-      return `<span class="${tagClass(color)} svc-sync-status">${escapeHtml(label)}<span class="svc-sync-info" tabindex="0" aria-label="查看 OutOfSync 资源清单"><span aria-hidden="true">i</span><span class="svc-sync-popover" role="tooltip"><b>OutOfSync 资源</b><ul>${resourceList}</ul></span></span></span>`;
+      return `<span class="${tagClass(color)} svc-sync-status">${escapeHtml(syncStatusText(label))}<span class="svc-sync-info" tabindex="0" aria-label="查看待同步资源清单"><span aria-hidden="true">i</span><span class="svc-sync-popover" role="tooltip"><b>待同步资源</b><ul>${resourceList}</ul></span></span></span>`;
     }
 
     function reportTaskId(config) {
@@ -13062,7 +13087,7 @@ spec:
   rolloutStrategy:
     type: RollingUpdate`;
       const currentYaml = resourceYaml(currentValues);
-      const targetYaml = resourceYaml(targetValues);
+      const targetYaml = serviceYamlDrafts.get(serviceId) ?? resourceYaml(targetValues);
       return { currentYaml, targetYaml };
     }
 
@@ -13111,7 +13136,7 @@ spec:
       activeSyncRestoreService = service.id;
       const { currentYaml, targetYaml } = syncRestoreYamlPair(service.id);
       closeModals();
-      if (syncRestoreMeta) syncRestoreMeta.textContent = `服务 ${service.id} 处于 OutOfSync：左侧为集群当前 YAML，右侧为期望状态；确认后按目标 YAML 恢复。`;
+      if (syncRestoreMeta) syncRestoreMeta.textContent = `服务 ${service.id} 处于待同步状态：左侧为当前运行配置，右侧为期望配置；确认后将应用期望配置。`;
       renderSyncRestoreResources(currentYaml, targetYaml);
       if (syncRestoreResult) syncRestoreResult.hidden = true;
       showView("sync-restore");
@@ -13122,7 +13147,7 @@ spec:
       restoreServiceSync(serviceId);
       if (syncRestoreResult) {
         syncRestoreResult.hidden = false;
-        syncRestoreResult.textContent = `已提交 ${serviceId} 的 Sync 恢复。`;
+        syncRestoreResult.textContent = `已提交 ${serviceId} 的 配置同步。`;
       }
     }
 
@@ -13170,7 +13195,7 @@ spec:
           const label = typeof tag === "string" ? tag : tag.label;
           const color = typeof tag === "string" ? "amber" : tag.color;
           const outOfSyncHelp = label === "Outofsync"
-            ? `<span class="svc-tag-help" tabindex="0" data-tooltip="当前实际部署配置与期望配置不一致。可执行「Sync恢复」重新应用期望配置。" aria-label="Outofsync 说明">?</span>`
+            ? `<span class="svc-tag-help" tabindex="0" data-tooltip="当前实际部署配置与期望配置不一致。可执行「配置同步」重新应用期望配置。" aria-label="Outofsync 说明">?</span>`
             : "";
           return `<span class="${tagClass(color)}">${escapeHtml(label)}${outOfSyncHelp}</span>`;
         }).join("");
@@ -13188,13 +13213,8 @@ spec:
                 <button class="btn text ops-trigger" type="button" aria-label="更多操作" aria-haspopup="menu">⋮</button>
                 <span class="ops-menu" role="menu">
                   <button type="button" data-open-values>查看 YAML</button>
-                  <span class="ops-submenu">
-                    <button type="button" class="ops-submenu-trigger" aria-haspopup="menu">修改状态</button>
-                    <span class="ops-submenu-menu" role="menu">
-                      <button type="button" data-sync-service="${escapeHtml(item.id)}"${item.external ? externalDisabled : canSync ? "" : " disabled"}>Sync 恢复</button>
+                  <button type="button" data-sync-service="${escapeHtml(item.id)}"${item.external ? externalDisabled : canSync ? "" : " disabled"}>配置同步</button>
                       <button type="button" data-open-pause-update="${escapeHtml(item.id)}"${pauseDisabled}>暂停更新</button>
-                    </span>
-                  </span>
                   <button type="button" data-edit-yaml-action${editDisabled}>编辑YAML</button>
                   <button type="button" data-detail-jump="tests">服务测试</button>
                   <button type="button" data-export-template-action${externalDisabled}>导出模板</button>
@@ -13214,7 +13234,7 @@ spec:
                 <div><dt>推理模式</dt><dd><span class="${tagClass(item.modeColor)}">${escapeHtml(item.mode)}</span> <span class="${tagClass(item.frameworkColor)}">${escapeHtml(item.framework)}</span></dd></div>
                 <div><dt>创建时间</dt><dd class="mono">${escapeHtml(item.createdAt || "-")}</dd></div>
                 <div><dt>资源健康状态</dt><dd>${resourceStatus}</dd></div>
-                <div><dt>ArgoCD 同步状态</dt><dd>${syncStatus}</dd></div>
+                <div><dt>${syncStatusFieldLabel()}</dt><dd>${syncStatus}</dd></div>
               </dl>
               <div class="svc-metrics">
                 ${roleMetrics}
@@ -13991,9 +14011,9 @@ llm-d-modelservice:
       }
     });
     document.addEventListener("click", event => {
-      const submit = event.target.closest("#deploySubmitButton, [data-edit-yaml-submit]");
+      const submit = event.target.closest("#deploySubmitButton, #deploySaveButton, [data-edit-yaml-submit], [data-edit-yaml-save]");
       if (!submit) return;
-      const field = document.querySelector(submit.matches("[data-edit-yaml-submit]") ? "#yamlChartVersionField" : "#deployChartVersionField");
+      const field = document.querySelector(submit.matches("[data-edit-yaml-submit], [data-edit-yaml-save]") ? "#yamlChartVersionField" : "#deployChartVersionField");
       if (!field || field.hidden || field.dataset.version) return;
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -14009,7 +14029,7 @@ llm-d-modelservice:
       activeYamlService = service?.id || activeDetailService;
       activeEditYamlBase = yamlFromValues(valuesForService(activeYamlService));
       if (editYamlMeta) editYamlMeta.textContent = `正在编辑服务 ${activeYamlService} 的 YAML 文件，提交前可在「变化」中查看差异。`;
-      if (editYamlInput) editYamlInput.value = activeEditYamlBase;
+      if (editYamlInput) editYamlInput.value = serviceYamlDrafts.get(activeYamlService) ?? activeEditYamlBase;
       updateEditYamlDiff();
       setEditYamlTab("editor");
       showView("edit-yaml");
@@ -14070,8 +14090,9 @@ llm-d-modelservice:
     }
 
     function enterServiceConfigEdit(serviceId, options = {}) {
-      const partial = Boolean(options.partial);
-      const values = valuesForService(serviceId);
+      const draft = serviceConfigDrafts.get(serviceId);
+      const partial = Boolean(options.partial) && !draft;
+      const values = draft?.values || valuesForService(serviceId);
       setDeployMode("template");
       isEditingServiceConfig = true;
       const key = defaultKeyForService(serviceId);
@@ -14097,7 +14118,9 @@ llm-d-modelservice:
         setCommandSample(commandInput, activeServiceType, activeResourceRole || "server", true);
         syncImagePreset();
       }
-      if (deploySubmitButton) deploySubmitButton.textContent = "提交更新";
+      if (draft?.customYaml !== undefined) document.querySelector("#customDeployValues").value = draft.customYaml;
+      document.querySelector("#deploySaveButton").hidden = false;
+      if (deploySubmitButton) deploySubmitButton.textContent = "保存并更新";
       if (deployHint) {
         deployHint.textContent = partial
           ? "已保留可解析字段，可继续编辑；未解析字段建议切换到「编辑YAML」处理。"
@@ -14124,10 +14147,25 @@ llm-d-modelservice:
       enterServiceConfigEdit(activeUpdateService, { partial: activeUpdateService === "qwen3-235b-prod" });
     }
 
+    document.querySelector("#deploySaveButton")?.addEventListener("click", () => {
+      if (!isEditingServiceConfig) return;
+      const serviceId = activeUpdateService || activeDetailService;
+      serviceConfigDrafts.set(serviceId, {
+        values: JSON.parse(JSON.stringify(currentFormValues())),
+        customYaml: document.querySelector("#customDeployValues")?.value
+      });
+      const service = serviceById(serviceId);
+      if (service) service.sync = ["OutOfSync", "amber"];
+      const profile = detailProfiles[serviceId];
+      if (profile) profile.sync = ["OutOfSync", "amber"];
+      renderServiceRows();
+    });
+
     function submitDeployForm() {
       const target = returnTargetFor("deploy") || "services";
       if (isEditingServiceConfig) {
         const service = serviceById(activeUpdateService || activeDetailService);
+        serviceConfigDrafts.delete(service?.id);
         if (service && serviceAliasInput) {
           service.alias = serviceAliasInput.value.trim();
         }
@@ -14253,9 +14291,9 @@ llm-d-modelservice:
       if (!button || button.disabled) return;
       const row = button.closest("tr");
       if (row?.cells[row.cells.length - 2]?.textContent.includes("当前版本")) return;
-      const version = row?.dataset.versionLabel || row?.cells[0]?.textContent.trim() || "所选版本";
+      const version = row?.cells[0]?.textContent.trim() || "所选版本";
       pendingVersionRollbackButton = button;
-      document.querySelector("#rollbackVersionMessage").textContent = `是否确认回滚到版本 ${version}？`;
+      document.querySelector("#rollbackVersionMessage").textContent = `是否确认回滚到 ${version} 更新的版本？`;
       openModal(document.querySelector("#rollbackVersionModal"));
       document.querySelector("#cancelVersionRollback")?.focus();
     }
@@ -14263,7 +14301,7 @@ llm-d-modelservice:
       const button = pendingVersionRollbackButton;
       const row = button?.closest("tr");
       if (!button || button.disabled || row?.cells[row.cells.length - 2]?.textContent.includes("当前版本")) return;
-      const version = button.closest("tr")?.dataset.versionLabel || "所选版本";
+      const version = row?.cells[0]?.textContent.trim() || "所选版本";
       closeModals();
       button.disabled = true;
       button.textContent = "回滚中";
@@ -14823,6 +14861,15 @@ llm-d-modelservice:
 
     editYamlTabs.forEach(button => {
       button.addEventListener("click", () => setEditYamlTab(button.dataset.editYamlTab));
+    });
+
+    document.querySelector("#editYamlSaveButton")?.addEventListener("click", () => {
+      serviceYamlDrafts.set(activeYamlService, editYamlInput.value);
+      const service = serviceById(activeYamlService);
+      if (service) service.sync = ["OutOfSync", "amber"];
+      const profile = detailProfiles[activeYamlService];
+      if (profile) profile.sync = ["OutOfSync", "amber"];
+      renderServiceRows();
     });
 
     // 编辑YAML 的取消 / 提交更新：回到进入时的页面（服务详情或所在功能页），不再一律回模型服务
