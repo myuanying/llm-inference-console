@@ -7167,6 +7167,9 @@
 .rollback-modal .modal-head h1 { display:flex; align-items:center; gap:8px; margin:0; font-size:16px; line-height:24px; }
 .rollback-warning { color:#f4b434; font-size:19px; line-height:1; }
 .rollback-modal .confirm-message { margin:0; padding:22px 20px; min-height:64px; box-sizing:border-box; overflow-wrap:anywhere; }
+.rollback-revision-notice { position:relative; margin:0 20px 20px; padding:12px 12px 12px 38px; border:1px solid #ffd180; border-radius:4px; background:#fffbf5; color:var(--fg); font-size:13px; line-height:20px; overflow-wrap:anywhere; }
+.rollback-revision-notice::before { content:"!"; position:absolute; left:14px; top:15px; width:16px; height:15px; clip-path:polygon(50% 0, 100% 100%, 0 100%); background:#faad14; color:#fff; font-size:11px; font-weight:700; line-height:18px; text-align:center; }
+.rollback-revision-notice[hidden] { display:none; }
 .rollback-modal .footer-actions { margin:0; padding:12px 20px; border-top:1px solid var(--border); min-height:54px; box-sizing:border-box; }
 
 #deploySaveNotice { color:var(--success); font-size:12px; margin-right:8px; }
@@ -9529,12 +9532,13 @@ llm-d-modelservice:
 
         <section id="rollbackVersionModal" class="modal" aria-hidden="true">
           <div class="modal-backdrop" data-close-modal=""></div>
-          <div class="modal-shell compact confirm-modal rollback-modal" role="dialog" aria-modal="true" aria-labelledby="rollbackVersionTitle" aria-describedby="rollbackVersionMessage">
+          <div class="modal-shell compact confirm-modal rollback-modal" role="dialog" aria-modal="true" aria-labelledby="rollbackVersionTitle" aria-describedby="rollbackVersionMessage rollbackRevisionNotice">
             <div class="modal-head">
               <h1 id="rollbackVersionTitle"><span class="rollback-warning" aria-hidden="true">⚠</span>回滚</h1>
               <button class="pause-update-close" type="button" data-close-modal="" aria-label="关闭回滚确认">×</button>
             </div>
             <p class="confirm-message" id="rollbackVersionMessage"></p>
+            <p id="rollbackRevisionNotice" class="rollback-revision-notice" hidden></p>
             <div class="footer-actions">
               <button class="btn text" type="button" id="cancelVersionRollback" data-close-modal="">取消</button>
               <button class="btn primary" type="button" id="confirmVersionRollback">确定</button>
@@ -14294,6 +14298,14 @@ llm-d-modelservice:
       const version = row?.cells[0]?.textContent.trim() || "所选版本";
       pendingVersionRollbackButton = button;
       document.querySelector("#rollbackVersionMessage").textContent = `是否确认回滚到 ${version} 更新的版本？`;
+      const currentRevision = serviceById(activeDetailService)?.chartVersion;
+      const targetRevision = row?.dataset.chartVersion || row?.cells[2]?.textContent.trim();
+      const revisionNotice = document.querySelector("#rollbackRevisionNotice");
+      const revisionChanged = Boolean(currentRevision && targetRevision && targetRevision !== "-" && currentRevision !== targetRevision);
+      revisionNotice.hidden = !revisionChanged;
+      revisionNotice.textContent = revisionChanged
+        ? `本次回滚修订版本将从 ${currentRevision} 调整为 ${targetRevision}。`
+        : "";
       openModal(document.querySelector("#rollbackVersionModal"));
       document.querySelector("#cancelVersionRollback")?.focus();
     }
