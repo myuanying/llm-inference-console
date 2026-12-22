@@ -1074,7 +1074,7 @@
     }
 
     #deploy .role-tabs {
-      width: min(620px, 100%);
+      width: auto;
       margin-left: 128px;
     }
 
@@ -1886,25 +1886,54 @@
       color: var(--text);
     }
 
-    .kv-offload-target {
-      margin-top: 14px;
-    }
-
-    #deploy .kv-offload-target > .field {
+    #deploy .kv-cache-config { display: grid; gap: 16px; --kv-tier-label: 150px; }
+    #deploy .kv-cache-config .kv-tier-item .kv-tier-head {
       display: grid;
-      grid-column: 1 / -1;
-      grid-template-columns: 120px minmax(0, 1fr);
-      gap: 12px 10px;
+      grid-template-columns: var(--kv-tier-label) minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0;
     }
-
-    #deploy .kv-offload-target > .field > input,
-    #deploy .kv-offload-target > .field > .num-field {
-      grid-column: 2;
+    #deploy .kv-tier-head .adv-title { color: var(--fg-2); font-weight: 500; }
+    #deploy .kv-tier-card {
+      margin: 12px 0 0;
+      padding: 20px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
-
-    #deploy .kv-offload-target > .field:nth-child(2) {
-      grid-column: 1 / -1;
+    #deploy .kv-tier-card h3 { margin: 0 0 20px; font-size: 13px; font-weight: 600; color: var(--fg-2); }
+    #deploy .kv-tier-card .kv-card-subheading { margin-top: 24px; }
+    #deploy .kv-tier-card .kv-offload-target {
+      grid-template-columns: minmax(128px, 160px) minmax(0, 1fr) !important;
+      gap: 16px 18px !important;
+      margin: 0;
     }
+    #deploy .kv-cache-config .kv-direct-form {
+      grid-template-columns: var(--kv-tier-label) minmax(0, 1fr) !important;
+      gap: 12px !important;
+    }
+    #deploy .kv-direct-form .field > input,
+    #deploy .kv-direct-form .field > select,
+    #deploy .kv-direct-form .hint { grid-column: 2; }
+    #deploy .kv-direct-form .field > input,
+    #deploy .kv-direct-form .field > select,
+    #deploy .kv-direct-form .num-field { width: 100%; max-width: 400px; }
+    #deploy .kv-offload-target > .field { display: contents; }
+    #deploy .kv-offload-target .label { text-align: right; }
+    #deploy .kv-offload-target .num-field, #deploy .kv-offload-target .kv-check { grid-column: 2; }
+    #deploy .kv-tier-card .kv-offload-target .field > input,
+    #deploy .kv-tier-card .kv-offload-target .field > select,
+    #deploy .kv-tier-card .num-field { width: 100%; max-width: 400px; }
+    #deploy .kv-check { display: inline-flex; gap: 6px; align-items: center; min-height: 30px; cursor: pointer; }
+    #deploy .kv-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); }
+    #deploy .kv-advanced { margin-top: 0; }
+    #deploy .kv-advanced summary { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--fg-2); cursor: pointer; list-style: none; }
+    #deploy .kv-advanced summary::-webkit-details-marker { display: none; }
+    #deploy .kv-advanced summary::after { content: ""; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid var(--meta); }
+    #deploy .kv-advanced[open] summary::after { transform: rotate(90deg); }
+    #deploy .kv-advanced[open] summary { margin-bottom: 16px; }
+    #deploy .kv-offload-target input[readonly] { background: var(--bg-subtle); color: var(--meta); }
 
     #deploy .kv-offload-help::after {
       max-width: 360px;
@@ -4750,7 +4779,8 @@
     }
     #deploy .deploy-config-mode .advanced-stack {
       grid-column: 2 / 4;
-      width: min(760px, 100%);
+      width: 100%;
+      min-width: 0;
     }
     #deploy .deploy-config-mode.is-guided-config .role-command .field:has(> textarea[data-command-textarea]) {
       display: none !important;
@@ -7206,6 +7236,17 @@
 #editYamlSaveButton:hover .label-help::after,
 #editYamlSaveButton:focus-visible .label-help::after { opacity: 1; }
 #editYamlSaveButton .label-help::after { left: auto; right: 0; transform: none; }
+
+
+@media (max-width: 760px) {
+  #deploy .kv-cache-config { --kv-tier-label: 134px; }
+  #deploy .kv-tier-card { margin-left: 0; padding: 16px; }
+  #deploy .kv-tier-card .kv-offload-target,
+  #deploy .kv-cache-config .kv-direct-form { grid-template-columns: 1fr !important; gap: 8px !important; }
+  #deploy .kv-direct-form .field > input, #deploy .kv-direct-form .field > select, #deploy .kv-direct-form .hint { grid-column: auto; }
+  #deploy .kv-offload-target .label { text-align: left; justify-content: flex-start; }
+  #deploy .kv-offload-target .num-field, #deploy .kv-offload-target .kv-check { grid-column: auto; }
+}
   </style>
   <link rel="stylesheet" href="performance.css">
 </head>
@@ -7896,28 +7937,62 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                     <div class="advanced-stack">
                     <!-- map: <dao-form-item> 标题 + <dao-switch> 开关 · 内容为嵌套配置盒 .nest--compact（B-8-10） -->
                     <div class="adv-item adv-acc" data-adv="" data-adv-acc="" id="adv-kv-offload">
-                      <button type="button" class="adv-acc-head" aria-expanded="false" aria-controls="adv-kv-offload-panel" data-adv-acc-toggle=""><svg class="adv-acc-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="adv-acc-title">KV Cache Offload</span><span class="tag">选填</span><span class="adv-acc-state" data-adv-acc-state="">已开启</span></button>
+                      <button type="button" class="adv-acc-head" aria-expanded="false" aria-controls="adv-kv-offload-panel" data-adv-acc-toggle=""><svg class="adv-acc-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="adv-acc-title">KV Cache Offload</span><span class="adv-acc-state" data-adv-acc-state="">已启用 1 项</span></button>
                       <div class="adv-acc-panel" id="adv-kv-offload-panel" hidden="">
-                      <div class="nest-head"><span class="switch-row"><button type="button" class="switch is-checked" role="switch" aria-checked="true" aria-label="KV Cache Offload" data-dao="switch" data-switch=""><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">开启</span></span></div>
-                      <div class="nest nest--compact" data-adv-body="">
-                        <div class="form-grid kv-offload-target">
-                        <label class="field">
-                          <span class="label">redis 实例</span>
-                          <input value="redhare-kvcache-prod">
-                        </label>
-                        <label class="field">
-                          <span class="label">每卡本地缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="配置每张 GPU 卡可卸载到本地 CPU 内存中的 KV 缓存容量。本地内存通常比远程内存和磁盘提供更快的缓存访问速度。配置容量 × 单实例 GPU 卡数应小于单实例内存，并为推理运行预留足够空间。" aria-label="每卡本地缓存说明">?</i></span>
-                          <span class="num-field">
-                            <input id="kvLocalCacheCapacityInput" type="number" min="0" step="1" inputmode="numeric" value="16" data-unit="Gi">
-                            <span class="num-steps" aria-hidden="true"><button type="button" tabindex="-1" data-step="up" title="增加"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" tabindex="-1" data-step="down" title="减少"><svg viewBox="0 0 10 10" width="10" height="10"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
-                            <select class="num-unit-select" id="kvLocalCacheCapacityUnit" aria-label="本地 KV 缓存容量单位">
-                              <option>Ki</option>
-                              <option>Mi</option>
-                              <option selected="">Gi</option>
-                            </select>
-                          </span>
-                        </label>
+                      <div class="kv-cache-config" data-kv-config>
+                        <div class="form-grid kv-offload-target kv-direct-form">
+                        <label class="field"><span class="label"><span class="required">*</span> Redis 实例</span><input data-kv-field="redis" value="redhare-kvcache-prod" required></label>
+                        <label class="field"><span class="label">缓存有效期</span><span class="num-field"><input type="number" data-kv-field="ttl" min="1" value="30" required><span class="num-unit">分钟</span></span></label>
+                          <label class="field"><span class="label"><span class="required">*</span> 每卡本地缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="配置每张 GPU 卡可卸载到本地 CPU 内存中的 KV 缓存容量。本地内存通常比远程内存和磁盘提供更快的缓存访问速度。配置容量 × 单实例 GPU 卡数应小于单实例内存，并为推理运行预留足够空间。" aria-label="每卡本地缓存说明">?</i></span>
+                            <span class="num-field">
+                              <input id="kvLocalCacheCapacityInput" data-kv-field="localCapacity" type="number" min="1" step="1" inputmode="numeric" value="16" required>
+                              <select class="num-unit-select" id="kvLocalCacheCapacityUnit" data-kv-field="localUnit" aria-label="本地 KV 缓存容量单位"><option>Ki</option><option>Mi</option><option selected>Gi</option></select>
+                            </span>
+                          </label>
                         </div>
+                        <section class="kv-tier-item" data-adv="">
+                          <div class="nest-head kv-tier-head"><span class="adv-title">远程 CPU 内存缓存</span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="远程 CPU 内存缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-field="remote"><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
+                          <div class="nest nest--compact kv-tier-card" data-adv-body="" data-kv-remote hidden>
+                            <div class="form-grid kv-offload-target">
+                              <label class="field"><span class="label">Cache Node 副本数</span><input type="number" data-kv-field="remoteReplicas" min="1" value="2" required></label>
+                              <label class="field"><span class="label">单副本缓存容量</span><span class="num-field"><input type="number" data-kv-field="remoteCapacity" min="1" value="128" required><span class="num-unit">Gi</span></span></label>
+                            </div>
+                          </div>
+                        </section>
+                        <section class="kv-tier-item" data-adv="">
+                          <div class="nest-head kv-tier-head"><span class="adv-title">冷缓存</span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="冷缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-cold-toggle=""><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
+                          <div class="nest nest--compact kv-tier-card" data-adv-body="" data-kv-cold hidden>
+                            <h3>基础配置</h3>
+                            <div class="form-grid kv-offload-target">
+                              <label class="field"><span class="label">存储类型</span><select data-kv-field="cold"><option value="none" hidden>不启用</option><option value="local">本地 SSD / NVMe</option><option value="shared">共享文件系统</option></select></label>
+                            </div>
+                            <h3 class="kv-card-subheading">PVC 配置</h3>
+                            <div class="form-grid kv-offload-target">
+                                <label class="field"><span class="label">配置方式</span><select data-kv-field="pvcMode"><option value="existing">使用已有 PVC</option><option value="create">创建 PVC</option></select></label>
+                                <label class="field" data-kv-existing><span class="label"><span class="required">*</span> PVC 名称</span><select data-kv-field="existingPvc" required><option value="kv-cache-local-nvme" data-kv-pvc-type="local" data-capacity="1024">kv-cache-local-nvme</option><option value="kv-cache-shared" data-kv-pvc-type="shared" data-capacity="1024">kv-cache-shared</option></select></label>
+                                <label class="field" data-kv-create hidden><span class="label"><span class="required">*</span> PVC 名称</span><input data-kv-field="pvcName" placeholder="请输入 PVC 名称" value="redhare-kv-cache" required></label>
+                                <label class="field" data-kv-create hidden><span class="label"><span class="required">*</span> StorageClass</span><select data-kv-field="storageClass" required><option value="local-nvme" data-kv-pvc-type="local">local-nvme</option><option value="shared-nfs" data-kv-pvc-type="shared">shared-nfs</option><option value="cephfs" data-kv-pvc-type="shared">cephfs</option></select></label>
+                                <label class="field" data-kv-create hidden><span class="label"><span class="required">*</span> PVC 申请容量</span><span class="num-field"><input type="number" data-kv-field="pvcCapacity" min="1" value="1024" required><span class="num-unit">Gi</span></span></label>
+                                <label class="field" data-kv-existing><span class="label">PVC 容量</span><span class="num-field"><input type="number" data-kv-field="existingCapacity" value="1024" readonly><span class="num-unit">Gi</span></span></label>
+                                <label class="field"><span class="label">访问模式</span><input data-kv-field="accessMode" value="ReadWriteOnce (RWO)" readonly></label>
+                                <label class="field"><span class="label"><span class="required">*</span> 容器挂载路径</span><input data-kv-field="mountPath" value="/mnt/kv-cache" required pattern="/.*"></label>
+                                <label class="field"><span class="label"><span class="required">*</span> 缓存容量上限</span><span class="num-field"><input data-kv-field="coldCapacity" type="number" min="1" value="800" required><span class="num-unit">Gi</span></span></label>
+                                <p class="hint" data-kv-storage-hint></p>
+                                <label class="field" data-kv-shared hidden><span class="label">存储访问方式</span><select data-kv-field="backend"><option value="posix">POSIX</option><option value="gds">GDS</option></select></label>
+                                <label class="field"><span class="label">缓存清理周期</span><span class="num-field"><input type="number" data-kv-field="cleanInterval" min="1" value="5" required><span class="num-unit">秒</span></span></label>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="kv-advanced">
+                          <summary>高级配置</summary>
+                          <div class="form-grid kv-offload-target kv-direct-form">
+                          <label class="field"><span class="label">传输协议</span><select data-kv-field="transport"><option value="nixl">NIXL</option><option value="tcp">TCP</option></select></label>
+                          <label class="field"><span class="label">热缓存容量比例</span><span class="num-field"><input type="number" data-kv-field="hotFraction" min="0" max="100" value="20" required><span class="num-unit">%</span></span></label>
+                          <label class="field"><span class="label">热缓存提升访问次数</span><input data-kv-field="hotReads" type="number" min="1" value="2" required></label>
+                          <label class="field"><span class="label">缓存块聚合因子</span><input data-kv-field="aggregation" type="number" min="1" value="1" required></label>
+                          <label class="field"><span class="label">异步加载</span><span class="kv-check"><input data-kv-field="async" type="checkbox" checked> 启用</span></label>
+                          </div>
+                        </details>
                       </div>
                       </div>
                     </div>
@@ -9857,8 +9932,6 @@ llm-d-modelservice:
     const machineGpusInput = document.querySelector("#machineGpusInput");
     const shmSizeField = document.querySelector("#shmSizeField");
     const shmSizeInput = document.querySelector("#shmSizeInput");
-    const kvLocalCacheCapacityInput = document.querySelector("#kvLocalCacheCapacityInput");
-    const kvLocalCacheCapacityUnit = document.querySelector("#kvLocalCacheCapacityUnit");
     const gpuTypeSelect = document.querySelector("#gpuTypeSelect");
     const nodePoolSelect = document.querySelector("#nodePoolSelect");
     const cpuInput = document.querySelector("#cpuInput");
@@ -9894,11 +9967,6 @@ llm-d-modelservice:
     bindUnitNumberInput(memoryInput);
     bindUnitNumberInput(memoryLimitInput);
     bindUnitNumberInput(shmSizeInput);
-    bindUnitNumberInput(kvLocalCacheCapacityInput);
-
-    kvLocalCacheCapacityUnit?.addEventListener("change", () => {
-      if (kvLocalCacheCapacityInput) kvLocalCacheCapacityInput.dataset.unit = kvLocalCacheCapacityUnit.value || "Gi";
-    });
 
     function splitQuantity(value, fallbackUnit = "") {
       const text = String(value ?? "");
@@ -13808,6 +13876,45 @@ spec:
       };
     }
 
+    function kvCacheYaml(cache) {
+      if (!cache) return "";
+      if (!cache.enabled) return "\n  kvCacheOffload:\n    enabled: false";
+      const quote = value => JSON.stringify(String(value));
+      const lines = [
+        "  # KV Cache Offload 原型配置，实际 Chart 字段需按部署版本映射",
+        "  kvCacheOffload:",
+        "    enabled: true",
+        `    redisInstance: ${quote(cache.redis)}`,
+        "    connectorExtraConfig:",
+        `      capacity_bytes: ${quote(cache.localCapacity + cache.localUnit + "B")}`,
+        `      default_ttl_ms: ${Number(cache.ttl) * 60000}`,
+        `      transport: ${quote(cache.transport)}`,
+        `      enable_remote_dram: ${cache.remote}`,
+        `      hot_cache_fraction: ${Number(cache.hotFraction) / 100}`,
+        `      hot_cache_min_shared_fs_reads: ${Number(cache.hotReads)}`,
+        `      block_aggregation_factor: ${Number(cache.aggregation)}`,
+        `      load_async: ${cache.async}`
+      ];
+      if (cache.cold === "local") {
+        lines.push(`      local_disk_dirs: [${quote(cache.mountPath)}]`, `      local_disk_capacity_bytes: ${quote(cache.coldCapacity + "GiB")}`);
+      } else if (cache.cold === "shared") {
+        lines.push(`      shared_fs_root: ${quote(cache.mountPath)}`, `      shared_fs_backend: ${quote(cache.backend)}`);
+      }
+      if (cache.remote) {
+        lines.push("    cacheNode:", `      replicas: ${Number(cache.remoteReplicas)}`, `      capacity: ${quote(cache.remoteCapacity + "GiB")}`);
+      }
+      if (cache.cold !== "none") {
+        const create = cache.pvcMode === "create";
+        lines.push("    pvc:", `      create: ${create}`, `      claimName: ${quote(create ? cache.pvcName : cache.existingPvc)}`, `      mountPath: ${quote(cache.mountPath)}`);
+        if (create) {
+          lines.push(`      storageClassName: ${quote(cache.storageClass)}`, `      accessModes: [${cache.cold === "shared" ? "ReadWriteMany" : "ReadWriteOnce"}]`, `      storage: ${quote(cache.pvcCapacity + "Gi")}`);
+        }
+        lines.push("    cleaner:", `      intervalSeconds: ${Number(cache.cleanInterval)}`);
+        if (cache.cold === "shared") lines.push(`      capacityBytes: ${quote(cache.coldCapacity + "GiB")}`);
+      }
+      return "\n" + lines.join("\n");
+    }
+
     function yamlFromValues(item) {
       const image = imageParts(item.image);
       const serviceType = item.serviceType || activeServiceType || "llm-d";
@@ -13855,7 +13962,7 @@ spec:
       gpuPerReplica: ${item.gpus || "4"}
   routing:
     kvRouter: true
-    mode: PD 分离`;
+    mode: PD 分离${kvCacheYaml(item.kvCacheOffload)}`;
       }
       return `kind: HelmValues
 metadata:
@@ -13904,8 +14011,112 @@ llm-d-modelservice:
     replicas: 1
     parallelism:
       tensor: 1
-      data: ${item.gpus || "1"}` : ""}`;
+      data: ${item.gpus || "1"}` : ""}${kvCacheYaml(item.kvCacheOffload)}`;
     }
+
+    function kvCacheFields() {
+      const config = document.querySelector("[data-kv-config]");
+      return Object.fromEntries([...config?.querySelectorAll("[data-kv-field]") || []].map(field => [field.dataset.kvField, field]));
+    }
+
+    function setKvTierSwitch(button, enabled) {
+      button.classList.toggle("is-checked", enabled);
+      button.setAttribute("aria-checked", String(enabled));
+      button.parentElement.querySelector(".switch-text").textContent = enabled ? "启用" : "未启用";
+    }
+
+    function syncKvCacheConfig() {
+      const config = document.querySelector("[data-kv-config]");
+      if (!config) return;
+      const fields = kvCacheFields();
+      const coldToggle = config.querySelector("[data-kv-cold-toggle]");
+      const remoteEnabled = fields.remote.classList.contains("is-checked");
+      const coldEnabled = coldToggle.classList.contains("is-checked");
+      config.querySelector("[data-kv-remote]").hidden = !remoteEnabled;
+      config.querySelector("[data-kv-cold]").hidden = !coldEnabled;
+      if (coldEnabled && fields.cold.value === "none") {
+        fields.cold.value = config.dataset.kvLastCold || "local";
+      }
+      if (!coldEnabled) {
+        if (fields.cold.value !== "none") config.dataset.kvLastCold = fields.cold.value;
+        fields.cold.value = "none";
+      }
+      const cold = fields.cold.value;
+      const shared = cold === "shared";
+      if (coldEnabled) config.dataset.kvLastCold = cold;
+      const create = fields.pvcMode.value === "create";
+      config.querySelectorAll("[data-kv-create]").forEach(row => row.hidden = !create);
+      config.querySelectorAll("[data-kv-existing]").forEach(row => row.hidden = create);
+      config.querySelectorAll("[data-kv-shared]").forEach(row => row.hidden = !shared);
+      if (cold !== "none") {
+        for (const select of [fields.existingPvc, fields.storageClass]) {
+          for (const option of select.options) option.hidden = option.dataset.kvPvcType !== cold;
+          if (select.selectedOptions[0]?.hidden) select.value = [...select.options].find(option => !option.hidden)?.value || "";
+        }
+        fields.existingCapacity.value = fields.existingPvc.selectedOptions[0]?.dataset.capacity || "";
+        fields.accessMode.value = shared ? "ReadWriteMany (RWX)" : "ReadWriteOnce (RWO)";
+        config.querySelector("[data-kv-storage-hint]").textContent = shared
+          ? "PVC 由推理 Worker 与 Cleaner 共同挂载，缓存上限由 Cleaner 定期管理。"
+          : "Local PV 需绑定到对应节点。同一磁盘池中的 Worker 共享缓存容量。";
+        if (config.dataset.kvCold !== cold) fields.cleanInterval.value = shared ? "60" : "5";
+      }
+      if (coldEnabled) config.dataset.kvCold = cold;
+    }
+
+    function readKvCacheConfig() {
+      const panel = document.querySelector("#adv-kv-offload");
+      if (!panel || resourceAdvanced.hidden || panel.closest(".is-command-config")) return null;
+      const fields = kvCacheFields();
+      return {
+        enabled: true,
+        ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [
+          key, field.matches("[role='switch']") ? field.classList.contains("is-checked") : field.type === "checkbox" ? field.checked : field.value
+        ]))
+      };
+    }
+
+    function restoreKvCacheConfig(values) {
+      const panel = document.querySelector("#adv-kv-offload");
+      if (!panel) return;
+      for (const [key, field] of Object.entries(kvCacheFields())) {
+        if (values[key] == null) continue;
+        if (field.matches("[role='switch']")) setKvTierSwitch(field, Boolean(values[key]));
+        else if (field.type === "checkbox") field.checked = values[key];
+        else field.value = values[key];
+      }
+      setKvTierSwitch(panel.querySelector("[data-kv-cold-toggle]"), Boolean(values.enabled && values.cold && values.cold !== "none"));
+      panel.querySelector("[data-kv-config]").dataset.kvCold = values.cold;
+      syncKvCacheConfig();
+      syncAdvAccState(panel);
+    }
+
+    function validateKvCacheConfig() {
+      const config = document.querySelector("[data-kv-config]");
+      if (!config || resourceAdvanced.hidden || config.closest(".is-command-config")) return true;
+      const fields = kvCacheFields();
+      fields.coldCapacity.setCustomValidity("");
+      if (fields.cold.value !== "none") {
+        const pvcCapacity = Number(fields.pvcMode.value === "create" ? fields.pvcCapacity.value : fields.existingCapacity.value);
+        if (Number(fields.coldCapacity.value) > pvcCapacity) fields.coldCapacity.setCustomValidity("缓存容量上限不能超过 PVC 容量。");
+      }
+      const invalid = Object.values(fields).find(field => !field.closest("label[hidden], [data-adv-body][hidden]") && field.validity?.valid === false);
+      if (!invalid) return true;
+      const panel = config.closest(".adv-acc");
+      panel.classList.add("is-open");
+      panel.querySelector("[data-adv-acc-toggle]").setAttribute("aria-expanded", "true");
+      panel.querySelector(".adv-acc-panel").hidden = false;
+      const details = invalid.closest("details");
+      if (details) details.open = true;
+      invalid.reportValidity();
+      return false;
+    }
+
+    document.addEventListener("change", event => {
+      if (event.target.closest("[data-kv-config]")) {
+        kvCacheFields().coldCapacity.setCustomValidity("");
+        syncKvCacheConfig();
+      }
+    });
 
     function currentFormValues() {
       return {
@@ -13923,8 +14134,7 @@ llm-d-modelservice:
         distributedNodes: distributedNodesInput?.value || "2",
         machineGpus: machineGpusInput?.value || gpusInput.value,
         shmSize: shmSizeInput?.value || "16Gi",
-        kvLocalCacheCapacity: kvLocalCacheCapacityInput?.value || "16Gi",
-        kvLocalCacheCapacityUnit: kvLocalCacheCapacityUnit?.value || "Gi",
+        kvCacheOffload: readKvCacheConfig(),
         gpuType: gpuTypeSelect?.value || "",
         nodePool: nodePoolSelect.value,
         cpu: cpuInput.value,
@@ -14156,6 +14366,7 @@ llm-d-modelservice:
       setQuantityInput(memoryInput, values.memory || "", memoryUnit);
       setQuantityInput(memoryLimitInput, values.memoryLimit || values.memory || "", memoryLimitUnit);
       syncDistributedInference();
+      if (values.kvCacheOffload) restoreKvCacheConfig(values.kvCacheOffload);
       if (values.command) {
         commandInput.value = values.command;
         commandInput.classList.remove("is-command-sample");
@@ -14233,7 +14444,7 @@ llm-d-modelservice:
     }
 
     document.querySelector("#deploySaveButton")?.addEventListener("click", () => {
-      if (!isEditingServiceConfig) return;
+      if (!isEditingServiceConfig || !validateKvCacheConfig()) return;
       const serviceId = activeUpdateService || activeDetailService;
       serviceConfigDrafts.set(serviceId, {
         values: JSON.parse(JSON.stringify(currentFormValues())),
@@ -14247,6 +14458,7 @@ llm-d-modelservice:
     });
 
     function submitDeployForm() {
+      if (!validateKvCacheConfig()) return;
       const target = returnTargetFor("deploy") || "services";
       if (isEditingServiceConfig) {
         const service = serviceById(activeUpdateService || activeDetailService);
@@ -14517,6 +14729,7 @@ llm-d-modelservice:
       }
       resourceAdvanced.innerHTML = roleAdvancedStates[role];
       normalizeSharedAdvancedOrder();
+      syncKvCacheConfig();
     }
 
     function setAdvancedConfigOff() {
@@ -14534,6 +14747,7 @@ llm-d-modelservice:
       resourceAdvanced.querySelectorAll("[data-adv-summary]").forEach(summary => {
         summary.hidden = false;
       });
+      syncKvCacheConfig();
       resourceAdvanced.querySelectorAll("[data-adv-acc]").forEach(acc => {
         acc.classList.remove("is-open");
         const head = acc.querySelector("[data-adv-acc-toggle]");
@@ -14654,6 +14868,7 @@ llm-d-modelservice:
         if (role === "decode") decodeReplicasValue = replicasInput.value;
       }
       activeResourceRole = role;
+      syncKvCacheConfig();
       setMemoryUnits(defaultMemoryUnitForRole(role));
       syncDistributedInference();
       syncRoleInstanceLock();
@@ -15612,7 +15827,7 @@ llm-d-modelservice:
 
     document.addEventListener("click", event => {
       const sw = event.target.closest("[data-switch]");
-      if (!sw || sw.disabled) return;
+      if (!sw || sw.disabled || sw.getAttribute("aria-disabled") === "true") return;
       const on = !sw.classList.contains("is-checked");
       sw.classList.toggle("is-checked", on);
       sw.setAttribute("aria-checked", String(on));
@@ -15628,6 +15843,7 @@ llm-d-modelservice:
         const rdmaConfig = document.querySelector("[data-rdma-config]");
         if (rdmaConfig) rdmaConfig.hidden = !on;
       }
+      if (sw.closest("[data-kv-config]")) syncKvCacheConfig();
       syncAdvAccState(sw.closest("[data-adv-acc]"));
     });
 
@@ -15700,6 +15916,10 @@ llm-d-modelservice:
       if (!state) return;
       const switches = [...acc.querySelectorAll("[data-switch]")];
       const onCount = switches.filter(s => s.classList.contains("is-checked")).length;
+      if (acc.id === "adv-kv-offload") {
+        state.textContent = `已启用 ${onCount + 1} 项`;
+        return;
+      }
       state.textContent = onCount === 0 ? "" : switches.length > 1 ? `已启用 ${onCount} 项` : "已开启";
     }
     document.querySelectorAll("[data-adv-acc]").forEach(syncAdvAccState);
