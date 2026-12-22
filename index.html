@@ -6900,6 +6900,11 @@
     #services .svc-kv dd.mono { font-size: 11px; }
     #services .svc-kv .tag { font-size: 10px; line-height: 16px; min-height: 16px; padding: 0 6px; }
     #services .svc-issue-tags { display: inline-flex; min-height: 0; gap: 4px; vertical-align: middle; }
+    .svc-operation-execution { display: inline-flex; align-items: center; vertical-align: middle; gap: 5px; margin-left: 7px; white-space: nowrap; color: var(--fg); font-weight: 400; }
+    .svc-operation-spinner { flex: none; width: 12px; height: 12px; border: 1.5px solid var(--icon); border-top-color: transparent; border-radius: 50%; animation: svc-spin 900ms linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .svc-operation-spinner { animation: none; }
+    }
     .sync-status-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; vertical-align: middle; }
     .app-condition-badge { --condition-color: var(--accent); display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 5px; border: 1px solid transparent; border-radius: 3px; background: var(--accent-soft); color: var(--condition-color); font: 500 11px/16px var(--font-body); white-space: nowrap; cursor: pointer; }
     .app-condition-badge.error { --condition-color: var(--danger-strong); background: var(--danger-soft); }
@@ -7187,6 +7192,8 @@
 .rollback-revision-notice { position:relative; margin:0 20px 20px; padding:12px 12px 12px 38px; border:1px solid #ffd180; border-radius:4px; background:#fffbf5; color:var(--fg); font-size:13px; line-height:20px; overflow-wrap:anywhere; }
 .rollback-revision-notice::before { content:"!"; position:absolute; left:14px; top:15px; width:16px; height:15px; clip-path:polygon(50% 0, 100% 100%, 0 100%); background:#faad14; color:#fff; font-size:11px; font-weight:700; line-height:18px; text-align:center; }
 .rollback-revision-notice[hidden] { display:none; }
+.rollback-config-notices p { margin:0; }
+.rollback-config-notices p + p { margin-top:8px; }
 .rollback-modal .footer-actions { margin:0; padding:12px 20px; border-top:1px solid var(--border); min-height:54px; box-sizing:border-box; }
 
 #deploySaveNotice { color:var(--success); font-size:12px; margin-right:8px; }
@@ -9549,12 +9556,16 @@ llm-d-modelservice:
 
         <section id="rollbackVersionModal" class="modal" aria-hidden="true">
           <div class="modal-backdrop" data-close-modal=""></div>
-          <div class="modal-shell compact confirm-modal rollback-modal" role="dialog" aria-modal="true" aria-labelledby="rollbackVersionTitle" aria-describedby="rollbackVersionMessage rollbackRevisionNotice">
+          <div class="modal-shell compact confirm-modal rollback-modal" role="dialog" aria-modal="true" aria-labelledby="rollbackVersionTitle" aria-describedby="rollbackVersionMessage rollbackConfigNotices rollbackRevisionNotice">
             <div class="modal-head">
               <h1 id="rollbackVersionTitle"><span class="rollback-warning" aria-hidden="true">⚠</span>回滚</h1>
               <button class="pause-update-close" type="button" data-close-modal="" aria-label="关闭回滚确认">×</button>
             </div>
             <p class="confirm-message" id="rollbackVersionMessage"></p>
+            <div id="rollbackConfigNotices" class="rollback-revision-notice rollback-config-notices">
+              <p id="rollbackConfigNotice">回滚不会修改目标配置，回滚后服务将处于「待同步」状态，再次同步将恢复至目标配置。</p>
+              <p id="rollbackAutoSyncNotice" hidden>当前服务已开启自动同步，执行回滚将自动关闭该功能。</p>
+            </div>
             <p id="rollbackRevisionNotice" class="rollback-revision-notice" hidden></p>
             <div class="footer-actions">
               <button class="btn text" type="button" id="cancelVersionRollback" data-close-modal="">取消</button>
@@ -10731,6 +10742,7 @@ llm-d-modelservice:
         `,
         versionRows: `
                       <tr data-update-duration="5分钟"><td>v1.0.0</td><td class="mono">e72c191</td><td>Qwen3-External / H800</td><td>PD 分离，prefill 1 副本，decode 1 副本</td><td><span class="tag green">当前版本</span></td><td>2026-09-05 11:30</td><td><button class="btn text" data-open-values>查看 YAML</button></td></tr>
+                      <tr data-update-duration="4分钟"><td>v0.9.0</td><td class="mono">b73a926</td><td>Qwen3-External / H800</td><td>PD 分离，基础路由</td><td><span class="tag">历史版本</span></td><td>2026-09-04 18:20</td><td><button class="btn text" data-open-values>查看 YAML</button> <button class="btn text">回滚到此版本</button></td></tr>
         `
       }
     };
@@ -10747,8 +10759,8 @@ llm-d-modelservice:
       { id: "deepseek-v4-flash-h800-prod", conditions: [{ type: "SharedResourceWarning", message: "Service inferx-prod/deepseek-v4-flash-h800-prod-istio is being managed by applications deepseek-v4-flash-h800-prod and shared-inference-gateway.", lastTransitionTime: "2026-12-21T15:15:39+08:00" }], chartVersion: "v0.1.0", alias: "DeepSeek V4 Flash 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "deepseek-ai/DeepSeek-V4-Flash-0731", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 2/2, decode 1/1", resource: "12 GPU", pool: "h800-rdma-pool", gpuSummary: "H800", endpoint: "deepseek-v4-flash-h800-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 16:28", version: "模板 v1.3.2", commit: "a81c42f", engine: "vLLM OpenAI nightly", engineFamily: "vllm", scaleRoles: [{ name: "prefill", current: 2, target: 2 }, { name: "decode", current: 1, target: 1 }], selected: true },
       { id: "qwen3-235b-prod", conditions: [{ type: "SyncError", message: "Failed sync attempt: one or more objects failed to apply. Service \"qwen3-235b-server\" is invalid: spec.clusterIP: Invalid value: \"None\": field is immutable.", lastTransitionTime: "2026-12-21T15:18:42+08:00" }], chartVersion: "v0.2.0", alias: "Qwen3 235B 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-235B", mode: "PD 一体", modeColor: "violet", status: ["Degraded", "red"], serviceState: ["不可用", "red"], issueTags: ["资源异常", "Outofsync"], sync: ["OutOfSync", "amber"], note: "model-server 0/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "qwen3-235b-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 15:58", version: "通用模板", commit: "8f6b0ee", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", scaleRoles: [{ name: "model-server", current: 0, target: 1 }] },
       { id: "dynamo-llama4-scout-lab", chartVersion: "v0.1.0", alias: "Llama 4 Scout 实验服务", cluster: "delivery-h800-lab", namespace: "model-serving", framework: "dynamo", frameworkColor: "violet", model: "Llama-4-Scout", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["未知", ""], auxiliaryTags: [{ label: "运行中", color: "green" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "prefill 1/2, decode 1/1", resource: "16 GPU", pool: "lab-dynamo-pool", gpuSummary: "H800 H20", endpoint: "dynamo-llama4-scout-lab-istio.delivery-h800-lab.svc", createdAt: "2026-09-03 15:22", version: "Dynamo 模板 v0.3.8", commit: "c19f2aa", engine: "Dynamo Runtime v0.3.8", engineFamily: "dynamo", scaleRoles: [{ name: "prefill", current: 1, target: 2 }, { name: "decode", current: 1, target: 1 }, { name: "frontend", current: 1, target: 1 }] },
-      { id: "dynamo-qwen3-colocated-prod", chartVersion: "v0.2.0", alias: "Qwen3 32B Dynamo 服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "dynamo", frameworkColor: "violet", model: "Qwen3-32B", mode: "PD 一体", modeColor: "violet", status: ["Running", "green"], serviceState: ["可用", "green"], auxiliaryTags: [{ label: "更新中", color: "blue" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "worker-pool 1/2", resource: "8 GPU", pool: "h800-dynamo-pool", gpuSummary: "H20", endpoint: "dynamo-qwen3-colocated-prod-istio.inferx-prod.svc", createdAt: "2026-09-04 09:18", version: "Dynamo 模板 v0.4.1", commit: "d4a72bc", engine: "Dynamo Runtime v0.4.1", engineFamily: "dynamo", scaleRoles: [{ name: "worker-pool", current: 1, target: 2 }] },
-      { id: "external-qwen3-router-prod", chartVersion: "v0.1.0", alias: "Qwen3 外部接入服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-External", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 1/1, decode 1/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "external-qwen3-router-prod-istio.inferx-prod.svc", createdAt: "2026-09-05 11:30", version: "外部接入", commit: "e72c191", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", external: true, scaleRoles: [{ name: "prefill", current: 1, target: 1 }, { name: "decode", current: 1, target: 1 }] }
+      { id: "dynamo-qwen3-colocated-prod", operationExecution: "执行中", chartVersion: "v0.2.0", alias: "Qwen3 32B Dynamo 服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "dynamo", frameworkColor: "violet", model: "Qwen3-32B", mode: "PD 一体", modeColor: "violet", status: ["Running", "green"], serviceState: ["可用", "green"], auxiliaryTags: [{ label: "更新中", color: "blue" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "worker-pool 1/2", resource: "8 GPU", pool: "h800-dynamo-pool", gpuSummary: "H20", endpoint: "dynamo-qwen3-colocated-prod-istio.inferx-prod.svc", createdAt: "2026-09-04 09:18", version: "Dynamo 模板 v0.4.1", commit: "d4a72bc", engine: "Dynamo Runtime v0.4.1", engineFamily: "dynamo", scaleRoles: [{ name: "worker-pool", current: 1, target: 2 }] },
+      { id: "external-qwen3-router-prod", chartVersion: "v0.1.0", alias: "Qwen3 外部接入服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-External", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], autoSync: true, note: "prefill 1/1, decode 1/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "external-qwen3-router-prod-istio.inferx-prod.svc", createdAt: "2026-09-05 11:30", version: "外部接入", commit: "e72c191", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", external: true, scaleRoles: [{ name: "prefill", current: 1, target: 1 }, { name: "decode", current: 1, target: 1 }] }
     ];
 
     const detailOnlyIssueTags = {
@@ -11181,7 +11193,7 @@ llm-d-modelservice:
         field("修订版本", escapeHtml(item.chartVersion || "-"), "mono"),
         field("可用状态", availabilityStatus),
         field(syncStatusFieldLabel(), renderSyncStatus(item)),
-        field("资源运行状态", resourceStatus)
+        field("资源运行状态", resourceStatus + renderOperationExecution(item))
       ].join("");
     }
 
@@ -11252,14 +11264,14 @@ llm-d-modelservice:
         button.title = disabled ? (isExternalService ? "外部接入服务，不支持页面操作" : "部署中或更新中的服务暂不可编辑") : "";
       });
       document.querySelectorAll("#detail [data-detail-sync-service]").forEach(button => {
-        const disabled = isExternalService || serviceRow?.sync?.[0] !== "OutOfSync";
-        button.disabled = disabled;
-        button.title = disabled ? "当前服务无需 配置同步" : "";
+        const reason = syncServiceDisabledReason(serviceRow);
+        button.disabled = Boolean(reason);
+        button.title = reason;
       });
       document.querySelectorAll("#detail [data-open-pause-update]").forEach(button => {
-        const disabled = !canPauseUpdate(serviceRow);
-        button.disabled = disabled;
-        button.title = disabled ? (isExternalService ? "外部接入服务，不支持页面操作" : "仅更新中的服务可暂停更新") : "";
+        const reason = pauseUpdateDisabledReason(serviceRow);
+        button.disabled = Boolean(reason);
+        button.title = reason;
       });
       document.querySelectorAll("#detail [data-open-scale-service], #detail [data-open-delete-service], #detail [data-external-page-action]").forEach(button => {
         button.disabled = isExternalService;
@@ -12918,7 +12930,7 @@ llm-d-modelservice:
     function openPauseUpdate(serviceId) {
       const service = serviceById(serviceId) || serviceById(activeDetailService);
       if (!service || !pauseUpdateModal) return;
-      if (!canPauseUpdate(service)) return;
+      if (pauseUpdateDisabledReason(service)) return;
       activePauseUpdateService = service.id;
       if (pauseUpdateTitle) {
         pauseUpdateTitle.innerHTML = `<span class="pause-update-icon" aria-hidden="true">⚠</span>暂停更新（模型服务：${escapeHtml(service.id)}）`;
@@ -13101,7 +13113,7 @@ ${currentYamlPreview.innerHTML}
 
     function restoreServiceSync(serviceId) {
       const service = serviceById(serviceId);
-      if (!service || service.sync[0] !== "OutOfSync") return;
+      if (syncServiceDisabledReason(service)) return false;
       service.sync = ["Synced", "green"];
       if (service.conditions) service.conditions = service.conditions.filter(condition => condition.type !== "SyncError");
       service.serviceState = ["可用", "green"];
@@ -13115,6 +13127,7 @@ ${currentYamlPreview.innerHTML}
       }
       renderServiceRows();
       if (document.querySelector("#detail").classList.contains("active")) renderDetail(service.id);
+      return true;
     }
 
     function syncRestoreYamlPair(serviceId) {
@@ -13191,7 +13204,7 @@ spec:
 
     function openSyncRestorePage(serviceId) {
       const service = serviceById(serviceId);
-      if (!service || service.sync[0] !== "OutOfSync") return;
+      if (syncServiceDisabledReason(service)) return;
       activeSyncRestoreService = service.id;
       const { currentYaml, targetYaml } = syncRestoreYamlPair(service.id);
       closeModals();
@@ -13203,7 +13216,7 @@ spec:
 
     function confirmSyncRestoreAction() {
       const serviceId = activeSyncRestoreService;
-      restoreServiceSync(serviceId);
+      if (!restoreServiceSync(serviceId)) return;
       if (syncRestoreResult) {
         syncRestoreResult.hidden = false;
         syncRestoreResult.textContent = `已提交 ${serviceId} 的 配置同步。`;
@@ -13235,11 +13248,11 @@ spec:
       serviceRows.innerHTML = items.map(item => {
         const gpu = String(item.resource).split(" ")[0];
         const gpuSummary = item.gpuSummary || "";
-        const canSync = item.sync[0] === "OutOfSync";
+        const syncDisabled = syncServiceDisabledReason(item);
         const state = item.serviceState || item.status || ["可用", "green"];
         const editDisabled = disabledServiceActionAttr(item);
         const externalDisabled = externalServiceDisabledAttr(item);
-        const pauseDisabled = pauseUpdateDisabledAttr(item);
+        const pauseDisabled = pauseUpdateDisabledReason(item);
         const externalTag = item.external ? `<span class="tag external-access-tag">外部接入</span>` : "";
         const syncStatus = renderSyncStatus(item);
         const roleMetricLabel = item.mode === "PD 一体" ? "可用 / 总数" : null;
@@ -13261,6 +13274,7 @@ spec:
         const issueTags = renderIssueTags(allIssueTags);
         const resourceIssueTags = renderIssueTags(allIssueTags.filter(tag => (typeof tag === "string" ? tag : tag.label) !== "Outofsync"));
         const resourceStatus = resourceIssueTags || (state[0] === "未知" ? "" : `<span class="${tagClass(state[1] || "green")}">${state[0] === "可用" ? "运行中" : escapeHtml(state[0])}</span>`);
+        const operationExecution = renderOperationExecution(item);
         return `
           <article class="svc-card${item.selected ? " is-selected" : ""}" data-service-row="${escapeHtml(item.id)}" data-od-id="service-card-${escapeHtml(item.id)}">
             <header class="svc-card-head">
@@ -13272,8 +13286,8 @@ spec:
                 <button class="btn text ops-trigger" type="button" aria-label="更多操作" aria-haspopup="menu">⋮</button>
                 <span class="ops-menu" role="menu">
                   <button type="button" data-open-values>查看 YAML</button>
-                  <button type="button" data-sync-service="${escapeHtml(item.id)}"${item.external ? externalDisabled : canSync ? "" : " disabled"}>配置同步</button>
-                      <button type="button" data-open-pause-update="${escapeHtml(item.id)}"${pauseDisabled}>暂停更新</button>
+                  <button type="button" data-sync-service="${escapeHtml(item.id)}"${syncDisabled ? ` disabled title="${escapeHtml(syncDisabled)}"` : ""}>配置同步</button>
+                      <button type="button" data-open-pause-update="${escapeHtml(item.id)}"${pauseDisabled ? ` disabled title="${escapeHtml(pauseDisabled)}"` : ""}>暂停更新</button>
                   <button type="button" data-edit-yaml-action${editDisabled}>编辑YAML</button>
                   <button type="button" data-detail-jump="tests">服务测试</button>
                   <button type="button" data-export-template-action${externalDisabled}>导出模板</button>
@@ -13292,7 +13306,7 @@ spec:
                 <div><dt>命名空间</dt><dd class="mono">${escapeHtml(item.namespace)}</dd></div>
                 <div><dt>推理模式</dt><dd><span class="${tagClass(item.modeColor)}">${escapeHtml(item.mode)}</span> <span class="${tagClass(item.frameworkColor)}">${escapeHtml(item.framework)}</span></dd></div>
                 <div><dt>创建时间</dt><dd class="mono">${escapeHtml(item.createdAt || "-")}</dd></div>
-                <div><dt>资源运行状态</dt><dd>${resourceStatus}</dd></div>
+                <div><dt>资源运行状态</dt><dd>${resourceStatus}${operationExecution}</dd></div>
                 <div><dt>${syncStatusFieldLabel()}</dt><dd>${syncStatus}</dd></div>
               </dl>
               <div class="svc-metrics">
@@ -14011,18 +14025,30 @@ llm-d-modelservice:
       return state === "更新中" || auxiliaryStates.includes("更新中");
     }
 
-    function canPauseUpdate(service) {
-      return Boolean(service) && !service.external && isServiceUpdating(service);
+    function isOperationExecuting(service) {
+      return service?.operationExecution === "执行中" && isServiceUpdating(service);
+    }
+
+    function renderOperationExecution(service) {
+      return isOperationExecuting(service)
+        ? `<span class="svc-operation-execution"><span class="svc-operation-spinner" aria-hidden="true"></span>执行中</span>`
+        : "";
+    }
+
+    function syncServiceDisabledReason(service) {
+      if (service?.external) return "外部接入服务，不支持页面操作";
+      if (isOperationExecuting(service)) return "当前服务正在执行操作，暂不可配置同步";
+      return service?.sync?.[0] === "OutOfSync" ? "" : "当前服务无需配置同步";
+    }
+
+    function pauseUpdateDisabledReason(service) {
+      if (service?.external) return "外部接入服务，不支持页面操作";
+      return isOperationExecuting(service) ? "" : "仅执行中的服务可暂停更新";
     }
 
     function disabledServiceActionAttr(service) {
       if (service?.external) return " disabled title=\"外部接入服务，不支持页面操作\"";
       return canEditService(service) ? "" : " disabled title=\"部署中或更新中的服务暂不可编辑\"";
-    }
-
-    function pauseUpdateDisabledAttr(service) {
-      if (service?.external) return " disabled title=\"外部接入服务，不支持页面操作\"";
-      return canPauseUpdate(service) ? "" : " disabled title=\"仅更新中的服务可暂停更新\"";
     }
 
     function externalServiceDisabledAttr(service) {
@@ -14353,7 +14379,9 @@ llm-d-modelservice:
       const version = row?.cells[0]?.textContent.trim() || "所选版本";
       pendingVersionRollbackButton = button;
       document.querySelector("#rollbackVersionMessage").textContent = `是否确认回滚到 ${version} 更新的版本？`;
-      const currentRevision = serviceById(activeDetailService)?.chartVersion;
+      const service = serviceById(activeDetailService);
+      document.querySelector("#rollbackAutoSyncNotice").hidden = !service?.autoSync;
+      const currentRevision = service?.chartVersion;
       const targetRevision = row?.dataset.chartVersion || row?.cells[2]?.textContent.trim();
       const revisionNotice = document.querySelector("#rollbackRevisionNotice");
       const revisionChanged = Boolean(currentRevision && targetRevision && targetRevision !== "-" && currentRevision !== targetRevision);
