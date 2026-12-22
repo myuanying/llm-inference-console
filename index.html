@@ -6900,17 +6900,34 @@
     #services .svc-kv dd.mono { font-size: 11px; }
     #services .svc-kv .tag { font-size: 10px; line-height: 16px; min-height: 16px; padding: 0 6px; }
     #services .svc-issue-tags { display: inline-flex; min-height: 0; gap: 4px; vertical-align: middle; }
-    #services .svc-sync-status { display: inline-flex; align-items: center; gap: 4px; }
-    #services .svc-sync-info { position: relative; display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: rgb(160 105 0 / 14%); color: var(--lt-yellow-fg); font-size: 10px; font-weight: 700; line-height: 1; cursor: help; }
-    #services .svc-sync-info:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-    #services .svc-sync-popover { position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 1100; display: grid; gap: 6px; width: max-content; min-width: 220px; max-width: 360px; padding: 9px 10px; transform: translateX(-50%); border-radius: 6px; background: var(--fg); color: var(--surface); box-shadow: var(--elev-popper); font-size: 12px; font-weight: 400; line-height: 18px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast); }
-    #services .svc-sync-info:hover .svc-sync-popover, #services .svc-sync-info:focus-visible .svc-sync-popover { opacity: 1; pointer-events: auto; }
-    #services .svc-sync-popover b { color: var(--surface); font-size: 12px; font-weight: 700; }
-    #services .svc-sync-popover ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-    #services .svc-sync-popover li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: baseline; }
-    #services .svc-sync-popover li span, #services .svc-sync-popover li em { color: color-mix(in srgb, var(--surface) 72%, transparent); font-size: 11px; font-style: normal; white-space: nowrap; }
-    #services .svc-sync-popover li strong { min-width: 0; overflow: hidden; color: var(--surface); font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-    #services .svc-sync-popover li.svc-sync-empty { display: block; color: color-mix(in srgb, var(--surface) 72%, transparent); }
+    .sync-status-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; vertical-align: middle; }
+    .app-condition-badge { --condition-color: var(--accent); display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 5px; border: 1px solid transparent; border-radius: 3px; background: var(--accent-soft); color: var(--condition-color); font: 500 11px/16px var(--font-body); white-space: nowrap; cursor: pointer; }
+    .app-condition-badge.error { --condition-color: var(--danger-strong); background: var(--danger-soft); }
+    .app-condition-badge.warning { --condition-color: #996400; background: var(--warn-soft); }
+    .app-condition-icon { display: inline-grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; background: var(--condition-color); color: #fff; font: 700 9px/1 var(--font-body); flex: none; }
+    .app-condition-badge:hover { border-color: currentColor; }
+    .app-condition-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .app-conditions-dialog { width: min(1100px, calc(100vw - 48px)); max-width: none; max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 10px; background: var(--surface); color: var(--fg); box-shadow: var(--elev-dialog); }
+    .app-conditions-dialog::backdrop { background: var(--overlay); }
+    .app-conditions-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 20px 14px; border-bottom: 1px solid var(--border); }
+    .app-conditions-head h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+    .app-conditions-head p { margin: 4px 0 0; color: var(--meta); font-size: 12px; overflow-wrap: anywhere; }
+    .app-conditions-head .app-conditions-close { min-width: 28px; height: 28px; padding: 0; color: var(--meta); font-size: 24px; line-height: 24px; }
+    .app-conditions-body { padding: 16px 20px 20px; background: var(--bg); }
+    .app-conditions-columns, .app-condition-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3.5fr) minmax(170px, 1.15fr); gap: 16px; align-items: start; }
+    .app-conditions-columns { padding: 0 16px 8px 20px; color: var(--meta); font-size: 12px; }
+    .app-conditions-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .app-condition-row { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px; padding: 16px; background: var(--surface); box-shadow: var(--elev-raised); color: var(--fg); font-size: 13px; line-height: 20px; }
+    .app-condition-row.error { border-left-color: var(--danger); }
+    .app-condition-row.warning { border-left-color: var(--warn); }
+    .app-condition-row strong { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .app-condition-row .app-condition-message { overflow-wrap: anywhere; white-space: pre-wrap; }
+    .app-condition-row time { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    @media (max-width: 700px) {
+      .app-conditions-columns { display: none; }
+      .app-condition-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .app-conditions-dialog { width: calc(100vw - 24px); }
+    }
     #services .svc-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; min-height: 88px; margin-left: 20px; padding-left: 20px; border-left: 1px solid var(--border); }
     #services .svc-metric { gap: 2px; padding: 0 8px; }
     #services .svc-metric-v { gap: 3px; }
@@ -9704,6 +9721,20 @@ llm-d-modelservice:
     </main>
   </div>
 
+  <dialog id="appConditionsDialog" class="app-conditions-dialog" aria-labelledby="appConditionsTitle">
+    <header class="app-conditions-head">
+      <div>
+        <h1 id="appConditionsTitle">应用异常（App Conditions）</h1>
+        <p id="appConditionsService" class="mono"></p>
+      </div>
+      <button type="button" class="btn text app-conditions-close" aria-label="关闭" data-close-app-conditions autofocus>×</button>
+    </header>
+    <div class="app-conditions-body">
+      <div class="app-conditions-columns" aria-hidden="true"><span>异常类型</span><span>异常详情</span><span>状态变更时间</span></div>
+      <ul id="appConditionsList" class="app-conditions-list"></ul>
+    </div>
+  </dialog>
+
   <script>
     const shell = document.querySelector(".shell");
     const platformMenuToggle = document.querySelector("[data-toggle-platform-menu]");
@@ -10713,8 +10744,8 @@ llm-d-modelservice:
     };
 
     const serviceRowsData = [
-      { id: "deepseek-v4-flash-h800-prod", chartVersion: "v0.1.0", alias: "DeepSeek V4 Flash 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "deepseek-ai/DeepSeek-V4-Flash-0731", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 2/2, decode 1/1", resource: "12 GPU", pool: "h800-rdma-pool", gpuSummary: "H800", endpoint: "deepseek-v4-flash-h800-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 16:28", version: "模板 v1.3.2", commit: "a81c42f", engine: "vLLM OpenAI nightly", engineFamily: "vllm", scaleRoles: [{ name: "prefill", current: 2, target: 2 }, { name: "decode", current: 1, target: 1 }], selected: true },
-      { id: "qwen3-235b-prod", chartVersion: "v0.2.0", alias: "Qwen3 235B 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-235B", mode: "PD 一体", modeColor: "violet", status: ["Degraded", "red"], serviceState: ["不可用", "red"], issueTags: ["资源异常", "Outofsync"], sync: ["OutOfSync", "amber"], note: "model-server 0/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "qwen3-235b-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 15:58", version: "通用模板", commit: "8f6b0ee", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", scaleRoles: [{ name: "model-server", current: 0, target: 1 }] },
+      { id: "deepseek-v4-flash-h800-prod", conditions: [{ type: "SharedResourceWarning", message: "Service inferx-prod/deepseek-v4-flash-h800-prod-istio is being managed by applications deepseek-v4-flash-h800-prod and shared-inference-gateway.", lastTransitionTime: "2026-12-21T15:15:39+08:00" }], chartVersion: "v0.1.0", alias: "DeepSeek V4 Flash 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "deepseek-ai/DeepSeek-V4-Flash-0731", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 2/2, decode 1/1", resource: "12 GPU", pool: "h800-rdma-pool", gpuSummary: "H800", endpoint: "deepseek-v4-flash-h800-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 16:28", version: "模板 v1.3.2", commit: "a81c42f", engine: "vLLM OpenAI nightly", engineFamily: "vllm", scaleRoles: [{ name: "prefill", current: 2, target: 2 }, { name: "decode", current: 1, target: 1 }], selected: true },
+      { id: "qwen3-235b-prod", conditions: [{ type: "SyncError", message: "Failed sync attempt: one or more objects failed to apply. Service \"qwen3-235b-server\" is invalid: spec.clusterIP: Invalid value: \"None\": field is immutable.", lastTransitionTime: "2026-12-21T15:18:42+08:00" }], chartVersion: "v0.2.0", alias: "Qwen3 235B 生产服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-235B", mode: "PD 一体", modeColor: "violet", status: ["Degraded", "red"], serviceState: ["不可用", "red"], issueTags: ["资源异常", "Outofsync"], sync: ["OutOfSync", "amber"], note: "model-server 0/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "qwen3-235b-prod-istio.inferx-prod.svc", createdAt: "2026-08-31 15:58", version: "通用模板", commit: "8f6b0ee", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", scaleRoles: [{ name: "model-server", current: 0, target: 1 }] },
       { id: "dynamo-llama4-scout-lab", chartVersion: "v0.1.0", alias: "Llama 4 Scout 实验服务", cluster: "delivery-h800-lab", namespace: "model-serving", framework: "dynamo", frameworkColor: "violet", model: "Llama-4-Scout", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["未知", ""], auxiliaryTags: [{ label: "运行中", color: "green" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "prefill 1/2, decode 1/1", resource: "16 GPU", pool: "lab-dynamo-pool", gpuSummary: "H800 H20", endpoint: "dynamo-llama4-scout-lab-istio.delivery-h800-lab.svc", createdAt: "2026-09-03 15:22", version: "Dynamo 模板 v0.3.8", commit: "c19f2aa", engine: "Dynamo Runtime v0.3.8", engineFamily: "dynamo", scaleRoles: [{ name: "prefill", current: 1, target: 2 }, { name: "decode", current: 1, target: 1 }, { name: "frontend", current: 1, target: 1 }] },
       { id: "dynamo-qwen3-colocated-prod", chartVersion: "v0.2.0", alias: "Qwen3 32B Dynamo 服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "dynamo", frameworkColor: "violet", model: "Qwen3-32B", mode: "PD 一体", modeColor: "violet", status: ["Running", "green"], serviceState: ["可用", "green"], auxiliaryTags: [{ label: "更新中", color: "blue" }], issueTags: [], sync: ["OutOfSync", "amber"], note: "worker-pool 1/2", resource: "8 GPU", pool: "h800-dynamo-pool", gpuSummary: "H20", endpoint: "dynamo-qwen3-colocated-prod-istio.inferx-prod.svc", createdAt: "2026-09-04 09:18", version: "Dynamo 模板 v0.4.1", commit: "d4a72bc", engine: "Dynamo Runtime v0.4.1", engineFamily: "dynamo", scaleRoles: [{ name: "worker-pool", current: 1, target: 2 }] },
       { id: "external-qwen3-router-prod", chartVersion: "v0.1.0", alias: "Qwen3 外部接入服务", cluster: "prod-gpu-beijing-01", namespace: "inferx-prod", framework: "llm-d", frameworkColor: "blue", model: "Qwen3-External", mode: "PD 分离", modeColor: "blue", status: ["Running", "green"], serviceState: ["可用", "green"], issueTags: [], sync: ["Synced", "green"], note: "prefill 1/1, decode 1/1", resource: "8 GPU", pool: "h800-pool", gpuSummary: "H800", endpoint: "external-qwen3-router-prod-istio.inferx-prod.svc", createdAt: "2026-09-05 11:30", version: "外部接入", commit: "e72c191", engine: "vLLM OpenAI v0.8.5", engineFamily: "vllm", external: true, scaleRoles: [{ name: "prefill", current: 1, target: 1 }, { name: "decode", current: 1, target: 1 }] }
@@ -11149,7 +11180,7 @@ llm-d-modelservice:
         field("部署方式", escapeHtml(deploymentMethod)),
         field("修订版本", escapeHtml(item.chartVersion || "-"), "mono"),
         field("可用状态", availabilityStatus),
-        field(syncStatusFieldLabel(), `<span class="${tagClass(item.sync?.[1])}">${escapeHtml(syncStatusText(item.sync?.[0]))}</span>`),
+        field(syncStatusFieldLabel(), renderSyncStatus(item)),
         field("资源健康状态", resourceStatus)
       ].join("");
     }
@@ -12658,22 +12689,6 @@ llm-d-modelservice:
       return serviceRowsData.find(item => item.id === serviceId) || serviceRowsData.find(item => item.id === activeDetailService) || serviceRowsData[0];
     }
 
-    function outOfSyncResources(service) {
-      const profile = detailProfiles[service?.id] || {};
-      const template = document.createElement("template");
-      template.innerHTML = profile.resources || splitDetailSnapshot.resources || "";
-      const affectedStatus = /outofsync|degraded|notready|progressing|scaling|rollingupdate|containercreating|\b[01]\s*(?:desired|\/)\s*\/\s*[01]\s*ready/i;
-      return Array.from(template.content.querySelectorAll("tbody tr")).map(row => {
-        const cells = row.querySelectorAll("td");
-        if (cells.length < 3) return null;
-        return {
-          type: cells[0].textContent.trim(),
-          name: cells[1].textContent.trim(),
-          status: cells[2].textContent.trim()
-        };
-      }).filter(resource => resource && affectedStatus.test(resource.status));
-    }
-
     function syncStatusText(value) {
       return { synced: "已同步", outofsync: "待同步", unknown: "未知" }[String(value || "").toLowerCase()] || value || "-";
     }
@@ -12682,15 +12697,54 @@ llm-d-modelservice:
       return `同步状态 <span class="svc-tag-help" tabindex="0" data-tooltip="${note}" aria-label="${note}">?</span>`;
     }
 
+    function conditionCategory(type) {
+      if (String(type || "").endsWith("Error")) return "error";
+      if (String(type || "").endsWith("Warning")) return "warning";
+      return "info";
+    }
+
     function renderSyncStatus(item) {
       const [label, color] = item.sync || ["-", ""];
-      if (label !== "OutOfSync") return `<span class="${tagClass(color)}">${escapeHtml(syncStatusText(label))}</span>`;
-      const resources = outOfSyncResources(item);
-      const resourceList = resources.length
-        ? resources.map(resource => `<li><span>${escapeHtml(resource.type)}</span><strong>${escapeHtml(resource.name)}</strong><em>${escapeHtml(resource.status)}</em></li>`).join("")
-        : "<li class=\"svc-sync-empty\">资源列表中暂无异常资源</li>";
-      return `<span class="${tagClass(color)} svc-sync-status">${escapeHtml(syncStatusText(label))}<span class="svc-sync-info" tabindex="0" aria-label="查看待同步资源清单"><span aria-hidden="true">i</span><span class="svc-sync-popover" role="tooltip"><b>待同步资源</b><ul>${resourceList}</ul></span></span></span>`;
+      const conditions = item.conditions || [];
+      const categories = [
+        { category: "error", label: "错误", icon: "!" },
+        { category: "warning", label: "警告", icon: "!" },
+        { category: "info", label: "提示", icon: "i" }
+      ];
+      const badges = categories.map(({ category, label, icon }) => {
+        const count = conditions.filter(condition => conditionCategory(condition.type) === category).length;
+        if (!count) return "";
+        return `<button type="button" class="app-condition-badge ${category}" data-open-app-conditions="${escapeHtml(item.id).replaceAll('"', '&quot;')}" aria-label="查看应用异常：${count} 个${label}" aria-haspopup="dialog"><span aria-hidden="true" class="app-condition-icon">${icon}</span>${count} 个${label}</button>`;
+      }).join("");
+      return `<span class="sync-status-group"><span class="${tagClass(color)}">${escapeHtml(syncStatusText(label))}</span>${badges}</span>`;
     }
+
+    const appConditionsDialog = document.querySelector("#appConditionsDialog");
+
+    function openAppConditions(service) {
+      if (!appConditionsDialog || !service?.conditions?.length) return;
+      document.querySelector("#appConditionsService").textContent = service.id;
+      document.querySelector("#appConditionsList").innerHTML = service.conditions.map(condition => {
+        const time = new Date(condition.lastTransitionTime || "");
+        const validTime = !Number.isNaN(time.getTime());
+        const displayTime = validTime ? `${time.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false })} (UTC+8)` : "-";
+        return `<li class="app-condition-row ${conditionCategory(condition.type)}"><strong>${escapeHtml(condition.type)}</strong><span class="app-condition-message">${escapeHtml(condition.message)}</span><time datetime="${validTime ? time.toISOString() : ""}">${escapeHtml(displayTime)}</time></li>`;
+      }).join("");
+      appConditionsDialog.showModal();
+    }
+
+    document.addEventListener("click", event => {
+      const badge = event.target.closest("[data-open-app-conditions]");
+      if (!badge) return;
+      openAppConditions(serviceRowsData.find(service => service.id === badge.dataset.openAppConditions));
+    });
+
+    appConditionsDialog?.addEventListener("click", event => {
+      if (event.target.closest("[data-close-app-conditions]")) appConditionsDialog.close();
+      if (event.target !== appConditionsDialog) return;
+      const bounds = appConditionsDialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) appConditionsDialog.close();
+    });
 
     function reportTaskId(config) {
       if (config.name === "api-cli-deepseek-0824") return "api-cli-20260824-095356-e81b4fab";
@@ -13049,6 +13103,7 @@ ${currentYamlPreview.innerHTML}
       const service = serviceById(serviceId);
       if (!service || service.sync[0] !== "OutOfSync") return;
       service.sync = ["Synced", "green"];
+      if (service.conditions) service.conditions = service.conditions.filter(condition => condition.type !== "SyncError");
       service.serviceState = ["可用", "green"];
       service.auxiliaryTags = [{ label: "更新中", color: "blue" }];
       service.issueTags = [];
