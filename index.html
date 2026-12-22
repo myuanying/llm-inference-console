@@ -5350,7 +5350,7 @@
     .svc-issue-tags .tag.amber::before, .svc-issue-tags .tag.red::before, .svc-issue-tags .tag.blue::before { display: none; }
     .svc-tag-help {
       display: inline-grid; place-items: center; position: relative; width: 14px; height: 14px; margin-left: 4px;
-      border-radius: 50%; background: rgba(160, 105, 0, .14); color: var(--lt-yellow-fg); font-size: 10px; line-height: 1; cursor: help;
+      border-radius: 50%; background: var(--lt-grey-bg); color: var(--lt-grey-fg); font-size: 10px; line-height: 1; cursor: help;
     }
     .svc-tag-help::after {
       content: attr(data-tooltip);
@@ -8462,8 +8462,8 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
             <label class="tb-field"><span class="tb-label">可用状态</span>
               <select class="mini-select sel" id="serviceAvailabilityFilter" aria-label="可用状态"><option value="">全部</option><option>可用</option><option>不可用</option><option>未知</option></select>
             </label>
-            <label class="tb-field"><span class="tb-label">资源健康状态</span>
-              <select class="mini-select sel" id="serviceResourceStatusFilter" aria-label="资源健康状态"><option value="">全部</option><option>运行中</option><option>更新中</option><option>运行异常</option><option>已暂停</option><option>资源缺失</option><option>状态未知</option></select>
+            <label class="tb-field"><span class="tb-label">资源运行状态</span>
+              <select class="mini-select sel" id="serviceResourceStatusFilter" aria-label="资源运行状态"><option value="">全部</option><option>运行中</option><option>更新中</option><option>运行异常</option><option>已暂停</option><option>资源缺失</option><option>状态未知</option></select>
             </label>
             <label class="tb-field"><span class="tb-label">同步状态 <span class="svc-tag-help" tabindex="0" data-tooltip="同步状态表示当前运行配置与期望配置是否一致：已同步表示一致，待同步表示存在配置变更尚未生效。" aria-label="同步状态表示当前运行配置与期望配置是否一致：已同步表示一致，待同步表示存在配置变更尚未生效。">?</span></span>
               <select class="mini-select sel" id="serviceSyncFilter" aria-label="同步状态"><option value="">全部</option><option value="Synced">已同步</option><option value="OutOfSync">待同步</option><option value="Unknown">未知</option></select>
@@ -11181,7 +11181,7 @@ llm-d-modelservice:
         field("修订版本", escapeHtml(item.chartVersion || "-"), "mono"),
         field("可用状态", availabilityStatus),
         field(syncStatusFieldLabel(), renderSyncStatus(item)),
-        field("资源健康状态", resourceStatus)
+        field("资源运行状态", resourceStatus)
       ].join("");
     }
 
@@ -13292,7 +13292,7 @@ spec:
                 <div><dt>命名空间</dt><dd class="mono">${escapeHtml(item.namespace)}</dd></div>
                 <div><dt>推理模式</dt><dd><span class="${tagClass(item.modeColor)}">${escapeHtml(item.mode)}</span> <span class="${tagClass(item.frameworkColor)}">${escapeHtml(item.framework)}</span></dd></div>
                 <div><dt>创建时间</dt><dd class="mono">${escapeHtml(item.createdAt || "-")}</dd></div>
-                <div><dt>资源健康状态</dt><dd>${resourceStatus}</dd></div>
+                <div><dt>资源运行状态</dt><dd>${resourceStatus}</dd></div>
                 <div><dt>${syncStatusFieldLabel()}</dt><dd>${syncStatus}</dd></div>
               </dl>
               <div class="svc-metrics">
