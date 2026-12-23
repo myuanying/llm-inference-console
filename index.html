@@ -1902,8 +1902,6 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    #deploy .kv-tier-card h3 { margin: 0 0 20px; font-size: 13px; font-weight: 600; color: var(--fg-2); }
-    #deploy .kv-tier-card .kv-card-subheading { margin-top: 24px; }
     #deploy .kv-tier-card .kv-offload-target {
       grid-template-columns: minmax(128px, 160px) minmax(0, 1fr) !important;
       gap: 16px 18px !important;
@@ -1925,6 +1923,11 @@
     #deploy .kv-tier-card .kv-offload-target .field > input,
     #deploy .kv-tier-card .kv-offload-target .field > select,
     #deploy .kv-tier-card .num-field { width: 100%; max-width: 400px; }
+    #deploy .kv-tier-card .kv-pvc-picker { grid-column: 2; grid-template-columns: minmax(0, 1fr) 30px 30px; max-width: 400px; }
+    #deploy .kv-tier-card .kv-storage-tabs { grid-column: 2; width: 100%; max-width: 400px; }
+    #deploy .kv-storage-tabs button { flex: 1; white-space: nowrap; }
+    #deploy .kv-storage-tabs button.active { color: var(--info); }
+
     #deploy .kv-check { display: inline-flex; gap: 6px; align-items: center; min-height: 30px; cursor: pointer; }
     #deploy .kv-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); }
     #deploy .kv-advanced { margin-top: 0; }
@@ -1933,6 +1936,10 @@
     #deploy .kv-advanced summary::after { content: ""; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid var(--meta); }
     #deploy .kv-advanced[open] summary::after { transform: rotate(90deg); }
     #deploy .kv-advanced[open] summary { margin-bottom: 16px; }
+    #deploy .kv-cache-config .label-help { flex: none; }
+    .modal-shell.compact.kv-pvc-modal { width: min(480px, calc(100vw - 56px)); }
+    #kvPvcCreateForm input[readonly] { background: var(--bg-subtle); color: var(--meta); cursor: default; }
+    #kvPvcCreateForm input[readonly]:hover, #kvPvcCreateForm input[readonly]:focus { border-color: var(--border-soft); box-shadow: none; }
     #deploy .kv-offload-target input[readonly] { background: var(--bg-subtle); color: var(--meta); }
 
     #deploy .kv-offload-help::after {
@@ -7243,7 +7250,7 @@
   #deploy .kv-tier-card { margin-left: 0; padding: 16px; }
   #deploy .kv-tier-card .kv-offload-target,
   #deploy .kv-cache-config .kv-direct-form { grid-template-columns: 1fr !important; gap: 8px !important; }
-  #deploy .kv-direct-form .field > input, #deploy .kv-direct-form .field > select, #deploy .kv-direct-form .hint { grid-column: auto; }
+  #deploy .kv-direct-form .field > input, #deploy .kv-direct-form .field > select, #deploy .kv-direct-form .hint, #deploy .kv-tier-card .kv-pvc-picker, #deploy .kv-tier-card .kv-storage-tabs { grid-column: auto; }
   #deploy .kv-offload-target .label { text-align: left; justify-content: flex-start; }
   #deploy .kv-offload-target .num-field, #deploy .kv-offload-target .kv-check { grid-column: auto; }
 }
@@ -7941,8 +7948,8 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                       <div class="adv-acc-panel" id="adv-kv-offload-panel" hidden="">
                       <div class="kv-cache-config" data-kv-config>
                         <div class="form-grid kv-offload-target kv-direct-form">
-                        <label class="field"><span class="label"><span class="required">*</span> Redis 实例</span><input data-kv-field="redis" value="redhare-kvcache-prod" required></label>
-                        <label class="field"><span class="label">缓存有效期</span><span class="num-field"><input type="number" data-kv-field="ttl" min="1" value="30" required><span class="num-unit">分钟</span></span></label>
+                        <label class="field"><span class="label"><span class="required">*</span> Redis 实例 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="Redhare 使用 Redis 保存 KV 缓存的位置、有效期等元数据，并通过 Redis 自动发现 Cache Node。" aria-label="Redis 实例说明">?</i></span><input data-kv-field="redis" value="redhare-kvcache-prod" required></label>
+                        <label class="field"><span class="label">缓存有效期 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="每个 Redhare 缓存对象的默认有效期，单位为分钟。到期后可被清理；容量不足也可能提前淘汰。" aria-label="缓存有效期说明">?</i></span><span class="num-field"><input type="number" data-kv-field="ttl" min="1" value="30" required><span class="num-unit">分钟</span></span></label>
                           <label class="field"><span class="label"><span class="required">*</span> 每卡本地缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="配置每张 GPU 卡可卸载到本地 CPU 内存中的 KV 缓存容量。本地内存通常比远程内存和磁盘提供更快的缓存访问速度。配置容量 × 单实例 GPU 卡数应小于单实例内存，并为推理运行预留足够空间。" aria-label="每卡本地缓存说明">?</i></span>
                             <span class="num-field">
                               <input id="kvLocalCacheCapacityInput" data-kv-field="localCapacity" type="number" min="1" step="1" inputmode="numeric" value="16" required>
@@ -7951,46 +7958,50 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                           </label>
                         </div>
                         <section class="kv-tier-item" data-adv="">
-                          <div class="nest-head kv-tier-head"><span class="adv-title">远程 CPU 内存缓存</span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="远程 CPU 内存缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-field="remote"><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
+                          <div class="nest-head kv-tier-head"><span class="adv-title">跨节点CPU内存缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="启用后允许推理 Worker 将本地 CPU 内存无法容纳的 KV 缓存放置到已发现的远程 Cache Node。" aria-label="跨节点CPU内存缓存说明">?</i></span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="跨节点CPU内存缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-field="remote"><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
                           <div class="nest nest--compact kv-tier-card" data-adv-body="" data-kv-remote hidden>
                             <div class="form-grid kv-offload-target">
-                              <label class="field"><span class="label">Cache Node 副本数</span><input type="number" data-kv-field="remoteReplicas" min="1" value="2" required></label>
-                              <label class="field"><span class="label">单副本缓存容量</span><span class="num-field"><input type="number" data-kv-field="remoteCapacity" min="1" value="128" required><span class="num-unit">Gi</span></span></label>
+                              <label class="field"><span class="label">Cache Node 实例数 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="部署独立 Cache Node 的实例数量，推理 Worker 通过 Redis 发现这些实例并使用其 CPU 内存。" aria-label="Cache Node 实例数说明">?</i></span><input type="number" data-kv-field="remoteReplicas" min="1" value="2" required></label>
+                              <label class="field"><span class="label">单实例缓存容量 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="每个 Cache Node 可用于缓存的 CPU 内存容量。总配置容量为实例数 × 单实例容量。" aria-label="单实例缓存容量说明">?</i></span><span class="num-field"><input type="number" data-kv-field="remoteCapacity" min="1" value="128" required><span class="num-unit">Gi</span></span></label>
                             </div>
                           </div>
                         </section>
                         <section class="kv-tier-item" data-adv="">
-                          <div class="nest-head kv-tier-head"><span class="adv-title">冷缓存</span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="冷缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-cold-toggle=""><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
+                          <div class="nest-head kv-tier-head"><span class="adv-title">存储缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="启用后可将缓存进一步放置到本地 SSD 或共享文件系统，增加可用缓存容量。" aria-label="存储缓存说明">?</i></span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="存储缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-cold-toggle=""><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
                           <div class="nest nest--compact kv-tier-card" data-adv-body="" data-kv-cold hidden>
-                            <h3>基础配置</h3>
                             <div class="form-grid kv-offload-target">
-                              <label class="field"><span class="label">存储类型</span><select data-kv-field="cold"><option value="none" hidden>不启用</option><option value="local">本地 SSD / NVMe</option><option value="shared">共享文件系统</option></select></label>
-                            </div>
-                            <h3 class="kv-card-subheading">PVC 配置</h3>
-                            <div class="form-grid kv-offload-target">
-                                <label class="field"><span class="label">配置方式</span><select data-kv-field="pvcMode"><option value="existing">使用已有 PVC</option><option value="create">创建 PVC</option></select></label>
-                                <label class="field" data-kv-existing><span class="label"><span class="required">*</span> PVC 名称</span><select data-kv-field="existingPvc" required><option value="kv-cache-local-nvme" data-kv-pvc-type="local" data-capacity="1024">kv-cache-local-nvme</option><option value="kv-cache-shared" data-kv-pvc-type="shared" data-capacity="1024">kv-cache-shared</option></select></label>
-                                <label class="field" data-kv-create hidden><span class="label"><span class="required">*</span> PVC 名称</span><input data-kv-field="pvcName" placeholder="请输入 PVC 名称" value="redhare-kv-cache" required></label>
-                                <label class="field" data-kv-create hidden><span class="label"><span class="required">*</span> StorageClass</span><select data-kv-field="storageClass" required><option value="local-nvme" data-kv-pvc-type="local">local-nvme</option><option value="shared-nfs" data-kv-pvc-type="shared">shared-nfs</option><option value="cephfs" data-kv-pvc-type="shared">cephfs</option></select></label>
-                                <label class="field" data-kv-create hidden><span class="label"><span class="required">*</span> PVC 申请容量</span><span class="num-field"><input type="number" data-kv-field="pvcCapacity" min="1" value="1024" required><span class="num-unit">Gi</span></span></label>
-                                <label class="field" data-kv-existing><span class="label">PVC 容量</span><span class="num-field"><input type="number" data-kv-field="existingCapacity" value="1024" readonly><span class="num-unit">Gi</span></span></label>
-                                <label class="field"><span class="label">访问模式</span><input data-kv-field="accessMode" value="ReadWriteOnce (RWO)" readonly></label>
+                              <div class="field">
+                                <span class="label">存储类型 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="选择本地 SSD/NVMe 或共享文件系统作为存储缓存。同一 Redhare 客户端只能启用一种存储缓存类型。" aria-label="存储类型说明">?</i></span>
+                                <span class="segmented kv-storage-tabs" role="tablist" aria-label="存储类型">
+                                  <button type="button" role="tab" class="active" data-kv-storage-tab="local" aria-selected="true">本地 SSD / NVMe</button>
+                                  <button type="button" role="tab" data-kv-storage-tab="shared" aria-selected="false" tabindex="-1">共享文件系统</button>
+                                </span>
+                                <input type="hidden" data-kv-field="cold" value="none">
+                              </div>
+                                <div class="field">
+                                  <span class="label"><span class="required">*</span> PVC 名称 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="选择当前命名空间中符合存储类型的 PVC，用于存储缓存数据。所选 PVC 的访问模式必须为 RWX（ReadWriteMany）。" aria-label="PVC 名称说明">?</i></span>
+                                  <span class="select-refresh-row kv-pvc-picker">
+                                    <select data-kv-field="existingPvc" aria-label="PVC 名称" required><option value="kv-cache-local-nvme" data-kv-pvc-type="local" data-access-mode="ReadWriteMany" data-capacity="1024">kv-cache-local-nvme</option><option value="kv-cache-shared" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany" data-capacity="1024">kv-cache-shared</option></select>
+                                    <button type="button" class="field-icon-button" aria-label="创建 PVC" title="创建 PVC" data-kv-pvc-create><span aria-hidden="true">+</span></button>
+                                    <button type="button" class="field-icon-button" aria-label="刷新可选 PVC" title="刷新可选 PVC" data-kv-pvc-refresh><span class="field-refresh-icon" aria-hidden="true">↻</span></button>
+                                  </span>
+                                </div>
                                 <label class="field"><span class="label"><span class="required">*</span> 容器挂载路径</span><input data-kv-field="mountPath" value="/mnt/kv-cache" required pattern="/.*"></label>
-                                <label class="field"><span class="label"><span class="required">*</span> 缓存容量上限</span><span class="num-field"><input data-kv-field="coldCapacity" type="number" min="1" value="800" required><span class="num-unit">Gi</span></span></label>
+                                <label class="field" data-kv-shared hidden><span class="label">存储访问方式 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="共享文件系统支持 POSIX 或 GDS。GDS 需要运行环境及 Redhare 构建支持。" aria-label="存储访问方式说明">?</i></span><select data-kv-field="backend"><option value="posix">POSIX</option><option value="gds">GDS</option></select></label>
+                                <label class="field"><span class="label"><span class="required">*</span> 缓存容量上限 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="本地 SSD 为目录池内所有 Worker 共享的逻辑容量上限；共享文件系统由 Cleaner 按该上限进行清理。" aria-label="缓存容量上限说明">?</i></span><span class="num-field"><input data-kv-field="coldCapacity" type="number" min="1" value="800" required><span class="num-unit">Gi</span></span></label>
                                 <p class="hint" data-kv-storage-hint></p>
-                                <label class="field" data-kv-shared hidden><span class="label">存储访问方式</span><select data-kv-field="backend"><option value="posix">POSIX</option><option value="gds">GDS</option></select></label>
-                                <label class="field"><span class="label">缓存清理周期</span><span class="num-field"><input type="number" data-kv-field="cleanInterval" min="1" value="5" required><span class="num-unit">秒</span></span></label>
+                                <label class="field"><span class="label">缓存清理周期 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="本地磁盘或共享文件系统的 Cleaner 定期清理间隔，单位为秒。" aria-label="缓存清理周期说明">?</i></span><span class="num-field"><input type="number" data-kv-field="cleanInterval" min="1" value="5" required><span class="num-unit">秒</span></span></label>
                             </div>
                           </div>
                         </section>
                         <details class="kv-advanced">
                           <summary>高级配置</summary>
                           <div class="form-grid kv-offload-target kv-direct-form">
-                          <label class="field"><span class="label">传输协议</span><select data-kv-field="transport"><option value="nixl">NIXL</option><option value="tcp">TCP</option></select></label>
-                          <label class="field"><span class="label">热缓存容量比例</span><span class="num-field"><input type="number" data-kv-field="hotFraction" min="0" max="100" value="20" required><span class="num-unit">%</span></span></label>
-                          <label class="field"><span class="label">热缓存提升访问次数</span><input data-kv-field="hotReads" type="number" min="1" value="2" required></label>
-                          <label class="field"><span class="label">缓存块聚合因子</span><input data-kv-field="aggregation" type="number" min="1" value="1" required></label>
-                          <label class="field"><span class="label">异步加载</span><span class="kv-check"><input data-kv-field="async" type="checkbox" checked> 启用</span></label>
+                          <label class="field"><span class="label">传输协议 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="Redhare 节点间数据传输协议。NIXL 用于受支持的高性能传输环境，TCP 用于通用网络传输。" aria-label="传输协议说明">?</i></span><select data-kv-field="transport"><option value="nixl">NIXL</option><option value="tcp">TCP</option></select></label>
+                          <label class="field"><span class="label">热副本容量上限比例 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="本地 CPU 内存缓存中，允许存储缓存读回副本占用的最大容量比例。0% 表示不保留读回副本。" aria-label="热副本容量上限比例说明">?</i></span><span class="num-field"><input type="number" data-kv-field="hotFraction" min="0" max="100" value="20" required><span class="num-unit">%</span></span></label>
+                          <label class="field"><span class="label">存储缓存回填读取次数 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="同一存储缓存对象至少被读取多少次后，才有资格在本地 CPU 内存中保留热副本；实际回填还受容量和准入策略限制。" aria-label="存储缓存回填读取次数说明">?</i></span><input data-kv-field="hotReads" type="number" min="1" value="2" required></label>
+                          <label class="field"><span class="label">缓存块聚合因子 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="将多少个连续的 vLLM KV 块聚合为一个 Redhare 缓存对象。更大的值增加传输粒度，也会降低前缀匹配粒度。" aria-label="缓存块聚合因子说明">?</i></span><input data-kv-field="aggregation" type="number" min="1" value="1" required></label>
+                          <label class="field"><span class="label">异步加载 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="开启后，允许异步加载外部 KV 缓存，以便与部分推理计算重叠。" aria-label="异步加载说明">?</i></span><span class="kv-check"><input data-kv-field="async" type="checkbox" checked> 启用</span></label>
                           </div>
                         </details>
                       </div>
@@ -9509,6 +9520,28 @@ llm-d-modelservice:
           </div>
         </section>
 
+        <section id="kvPvcCreateModal" class="modal" aria-hidden="true">
+          <div class="modal-backdrop" data-close-modal=""></div>
+          <div class="modal-shell compact kv-pvc-modal" role="dialog" aria-modal="true" aria-labelledby="kvPvcCreateTitle">
+            <div class="modal-head">
+              <h1 id="kvPvcCreateTitle">创建 PVC</h1>
+              <button class="btn" type="button" data-close-modal="">关闭</button>
+            </div>
+            <form id="kvPvcCreateForm">
+              <div class="form-grid">
+                <label class="field wide"><span class="label"><span class="required">*</span> PVC 名称</span><input name="claimName" placeholder="请输入 PVC 名称" required maxlength="253" pattern="[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)*"></label>
+                <label class="field wide"><span class="label"><span class="required">*</span> StorageClass</span><select name="storageClass" required><option value="local-nvme" data-kv-pvc-type="local" data-access-mode="ReadWriteMany">local-nvme</option><option value="shared-nfs" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany">shared-nfs</option><option value="cephfs" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany">cephfs</option></select></label>
+                <label class="field wide"><span class="label"><span class="required">*</span> PVC 申请容量</span><span class="num-field"><input name="capacity" type="number" min="1" value="1024" required><span class="num-unit">Gi</span></span></label>
+                <label class="field wide"><span class="label">访问模式</span><input name="accessMode" value="ReadWriteMany (RWX)" readonly aria-readonly="true" tabindex="-1"></label>
+              </div>
+              <div class="footer-actions">
+                <button class="btn" type="button" data-close-modal="">取消</button>
+                <button class="btn primary" type="submit">创建</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
         <section id="scaleServiceModal" class="modal" aria-hidden="true">
           <div class="modal-backdrop" data-close-modal=""></div>
           <div class="modal-shell compact update-modal" role="dialog" aria-modal="true" aria-labelledby="scaleServiceTitle">
@@ -10157,6 +10190,7 @@ llm-d-modelservice:
     const serviceConfigDrafts = new Map();
     const serviceYamlDrafts = new Map();
     const roleAdvancedStates = {};
+    const createdKvPvcs = new Map();
     function normalizeSharedAdvancedOrder() {
       const stack = resourceAdvanced?.querySelector(".advanced-stack");
       if (!stack) return;
@@ -13904,11 +13938,7 @@ spec:
         lines.push("    cacheNode:", `      replicas: ${Number(cache.remoteReplicas)}`, `      capacity: ${quote(cache.remoteCapacity + "GiB")}`);
       }
       if (cache.cold !== "none") {
-        const create = cache.pvcMode === "create";
-        lines.push("    pvc:", `      create: ${create}`, `      claimName: ${quote(create ? cache.pvcName : cache.existingPvc)}`, `      mountPath: ${quote(cache.mountPath)}`);
-        if (create) {
-          lines.push(`      storageClassName: ${quote(cache.storageClass)}`, `      accessModes: [${cache.cold === "shared" ? "ReadWriteMany" : "ReadWriteOnce"}]`, `      storage: ${quote(cache.pvcCapacity + "Gi")}`);
-        }
+        lines.push("    pvc:", "      create: false", `      claimName: ${quote(cache.existingPvc)}`, `      mountPath: ${quote(cache.mountPath)}`);
         lines.push("    cleaner:", `      intervalSeconds: ${Number(cache.cleanInterval)}`);
         if (cache.cold === "shared") lines.push(`      capacityBytes: ${quote(cache.coldCapacity + "GiB")}`);
       }
@@ -14025,6 +14055,17 @@ llm-d-modelservice:
       button.parentElement.querySelector(".switch-text").textContent = enabled ? "启用" : "未启用";
     }
 
+    function syncKvPvcOptions(select) {
+      for (const claim of createdKvPvcs.values()) {
+        if ([...select.options].some(option => option.value === claim.name)) continue;
+        const option = new Option(claim.name, claim.name);
+        option.dataset.kvPvcType = claim.type;
+        option.dataset.capacity = String(claim.capacity);
+        option.dataset.accessMode = "ReadWriteMany";
+        select.add(option);
+      }
+    }
+
     function syncKvCacheConfig() {
       const config = document.querySelector("[data-kv-config]");
       if (!config) return;
@@ -14044,20 +14085,22 @@ llm-d-modelservice:
       const cold = fields.cold.value;
       const shared = cold === "shared";
       if (coldEnabled) config.dataset.kvLastCold = cold;
-      const create = fields.pvcMode.value === "create";
-      config.querySelectorAll("[data-kv-create]").forEach(row => row.hidden = !create);
-      config.querySelectorAll("[data-kv-existing]").forEach(row => row.hidden = create);
+      config.querySelectorAll("[data-kv-storage-tab]").forEach(tab => {
+        const active = tab.dataset.kvStorageTab === (coldEnabled ? cold : config.dataset.kvLastCold || "local");
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
       config.querySelectorAll("[data-kv-shared]").forEach(row => row.hidden = !shared);
+      syncKvPvcOptions(fields.existingPvc);
       if (cold !== "none") {
-        for (const select of [fields.existingPvc, fields.storageClass]) {
-          for (const option of select.options) option.hidden = option.dataset.kvPvcType !== cold;
-          if (select.selectedOptions[0]?.hidden) select.value = [...select.options].find(option => !option.hidden)?.value || "";
+        const select = fields.existingPvc;
+        for (const option of select.options) option.hidden = option.dataset.kvPvcType !== cold || option.dataset.accessMode !== "ReadWriteMany";
+        if (!select.selectedOptions[0] || select.selectedOptions[0].hidden) {
+          select.value = [...select.options].find(option => !option.hidden)?.value || "";
         }
-        fields.existingCapacity.value = fields.existingPvc.selectedOptions[0]?.dataset.capacity || "";
-        fields.accessMode.value = shared ? "ReadWriteMany (RWX)" : "ReadWriteOnce (RWO)";
-        config.querySelector("[data-kv-storage-hint]").textContent = shared
-          ? "PVC 由推理 Worker 与 Cleaner 共同挂载，缓存上限由 Cleaner 定期管理。"
-          : "Local PV 需绑定到对应节点。同一磁盘池中的 Worker 共享缓存容量。";
+        const capacity = select.selectedOptions[0]?.dataset.capacity;
+        config.querySelector("[data-kv-storage-hint]").textContent = capacity ? `所选 PVC 容量：${capacity} Gi` : "";
         if (config.dataset.kvCold !== cold) fields.cleanInterval.value = shared ? "60" : "5";
       }
       if (coldEnabled) config.dataset.kvCold = cold;
@@ -14078,7 +14121,9 @@ llm-d-modelservice:
     function restoreKvCacheConfig(values) {
       const panel = document.querySelector("#adv-kv-offload");
       if (!panel) return;
-      for (const [key, field] of Object.entries(kvCacheFields())) {
+      const fields = kvCacheFields();
+      syncKvPvcOptions(fields.existingPvc);
+      for (const [key, field] of Object.entries(fields)) {
         if (values[key] == null) continue;
         if (field.matches("[role='switch']")) setKvTierSwitch(field, Boolean(values[key]));
         else if (field.type === "checkbox") field.checked = values[key];
@@ -14096,7 +14141,7 @@ llm-d-modelservice:
       const fields = kvCacheFields();
       fields.coldCapacity.setCustomValidity("");
       if (fields.cold.value !== "none") {
-        const pvcCapacity = Number(fields.pvcMode.value === "create" ? fields.pvcCapacity.value : fields.existingCapacity.value);
+        const pvcCapacity = Number(fields.existingPvc.selectedOptions[0]?.dataset.capacity);
         if (Number(fields.coldCapacity.value) > pvcCapacity) fields.coldCapacity.setCustomValidity("缓存容量上限不能超过 PVC 容量。");
       }
       const invalid = Object.values(fields).find(field => !field.closest("label[hidden], [data-adv-body][hidden]") && field.validity?.valid === false);
@@ -14116,6 +14161,82 @@ llm-d-modelservice:
         kvCacheFields().coldCapacity.setCustomValidity("");
         syncKvCacheConfig();
       }
+    });
+
+    const kvPvcCreateForm = document.querySelector("#kvPvcCreateForm");
+    const kvPvcCreateModal = document.querySelector("#kvPvcCreateModal");
+
+    function openKvPvcCreate() {
+      const fields = kvCacheFields();
+      const type = fields.cold.value;
+      if (!kvPvcCreateForm || type === "none") return;
+      kvPvcCreateForm.reset();
+      kvPvcCreateForm.dataset.cold = type;
+      const { claimName, storageClass } = kvPvcCreateForm.elements;
+      claimName.setCustomValidity("");
+      for (const option of storageClass.options) option.hidden = option.dataset.kvPvcType !== type || option.dataset.accessMode !== "ReadWriteMany";
+      storageClass.value = [...storageClass.options].find(option => !option.hidden)?.value || "";
+      openModal(kvPvcCreateModal);
+      claimName.focus();
+    }
+
+    kvPvcCreateForm?.addEventListener("input", event => {
+      if (event.target.name === "claimName") event.target.setCustomValidity("");
+    });
+
+    kvPvcCreateForm?.addEventListener("submit", event => {
+      event.preventDefault();
+      const { claimName, storageClass, capacity } = kvPvcCreateForm.elements;
+      const fields = kvCacheFields();
+      const name = claimName.value.trim();
+      if ([...fields.existingPvc.options].some(option => option.value === name) || createdKvPvcs.has(name)) {
+        claimName.setCustomValidity("PVC 名称已存在，请使用其他名称。");
+        claimName.reportValidity();
+        return;
+      }
+      createdKvPvcs.set(name, {
+        name,
+        type: kvPvcCreateForm.dataset.cold,
+        capacity: Number(capacity.value),
+        storageClass: storageClass.value
+      });
+      syncKvPvcOptions(fields.existingPvc);
+      fields.existingPvc.value = name;
+      fields.coldCapacity.setCustomValidity("");
+      syncKvCacheConfig();
+      closeModals();
+      fields.existingPvc.focus();
+    });
+
+    document.addEventListener("click", event => {
+      const storageTab = event.target.closest("[data-kv-storage-tab]");
+      if (storageTab && !storageTab.disabled) {
+        const cold = kvCacheFields().cold;
+        cold.value = storageTab.dataset.kvStorageTab;
+        cold.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      const create = event.target.closest("[data-kv-pvc-create]");
+      if (create && !create.disabled) openKvPvcCreate();
+      const refresh = event.target.closest("[data-kv-pvc-refresh]");
+      if (!refresh || refresh.disabled || refresh.classList.contains("is-refreshing")) return;
+      refresh.classList.add("is-refreshing");
+      refresh.setAttribute("aria-label", "正在刷新可选 PVC");
+      syncKvCacheConfig();
+      window.setTimeout(() => {
+        refresh.classList.remove("is-refreshing");
+        refresh.setAttribute("aria-label", "刷新可选 PVC");
+      }, 600);
+    });
+
+    document.addEventListener("keydown", event => {
+      const tab = event.target.closest("[data-kv-storage-tab]");
+      if (!tab || tab.disabled || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      const tabs = [...tab.parentElement.querySelectorAll("[data-kv-storage-tab]")];
+      const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) : tabs.find(item => item !== tab);
+      if (!next || next.disabled) return;
+      event.preventDefault();
+      next.click();
+      next.focus();
     });
 
     function currentFormValues() {
