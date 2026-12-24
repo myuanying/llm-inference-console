@@ -7288,7 +7288,7 @@
 
 #modelTestResultSummary .pf-summary-note { display:block; color:var(--muted); font-size:12px; line-height:1.6; margin-top:6px; }
 
-.pf .pf-scene-method, .pf .pf-import-actions {
+.pf .pf-scene-method {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -7296,15 +7296,66 @@
 }
 .pf .pf-scene-method { margin-bottom: 16px; font-weight: 600; }
 .pf .pf-scene-method .segmented button.active { color: var(--pf-blue); }
-.pf .pf-import-actions { padding: 16px; background: var(--bg-subtle); border: 1px dashed var(--border-soft); border-radius: 6px; }
-.pf .pf-import-actions .pf-muted { margin: 0; font-size: 12px; }
-.pf #pfDownloadTemplate { margin-left: auto; }
-.pf #pfImportStatus:not(:empty) { margin: 12px 0; overflow-wrap: anywhere; }
-.pf #pfImportPreview { max-height: 320px; }
-.pf #pfImportPreview th { position: sticky; top: 0; }
+.pf #pfYamlText {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  height: 300px;
+  resize: vertical;
+  padding: 12px 14px;
+  font: 13px/1.65 ui-monospace, Menlo, Consolas, monospace;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--fg);
+}
+.pf #pfYamlText:focus { outline: 2px solid var(--pf-blue); outline-offset: -1px; }
+.pf #pfYamlText[aria-invalid="true"] { border-color: #c93636; }
+.pf #pfYamlStatus { margin: 6px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.pf #pfYamlStatus:not(.pf-error) { color: var(--muted); }
 @media (max-width: 540px) {
   .pf .pf-scene-method .segmented button { padding: 0 8px; }
 }
+
+/* AgentX replay settings */
+.pf #pfAgent [hidden] { display:none !important; }
+.pf #pfAgent .pf-grid > * { min-width:0; }
+.pf #pfAgent input,.pf #pfAgent select { height:36px; font:inherit; box-sizing:border-box; }
+.pf #pfAgent :is(input,select):is(:disabled,[readonly]) { background:var(--bg-subtle,#f7f9fc); color:var(--muted); opacity:1; }
+.pf #pfAgent .pf-muted { font-size:12px; margin:7px 0 16px; }
+.pf .ax-tags,.pf #axTags,.pf .ax-options,.pf .ax-interval { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.pf .ax-tags { border:1px solid var(--border); border-radius:5px; padding:5px 8px; margin-top:7px; }
+.pf .ax-tags:focus-within { border-color:var(--pf-blue); box-shadow:0 0 0 2px #226bdb1a; }
+.pf #pfAgent #pfConcurrency { flex:1 1 200px; height:26px; border:none; padding:0; outline:none; }
+.pf #axTags span { display:inline-flex; align-items:center; gap:5px; border-radius:4px; background:#edf4ff; color:#195dbd; padding:2px 3px 2px 9px; font-weight:500; }
+.pf #axTags button,.pf .ax-options button { color:inherit; background:transparent; border:none; cursor:pointer; font:inherit; border-radius:4px; }
+.pf #axTags button { font-size:16px; width:22px; height:22px; }
+.pf .ax-options { margin-top:9px; }
+.pf .ax-options button { padding:4px 10px; border:1px solid var(--border); min-width:36px; font-size:12px; }
+.pf .ax-options button[aria-pressed=true],.pf .ax-options button:hover,.pf #axTags button:hover { color:var(--pf-blue); border-color:#96b9ed; background:#f0f6ff; }
+.pf .ax-estimate { display:grid; align-content:start; gap:7px; }
+.pf .ax-estimate strong { line-height:36px; color:var(--pf-blue); font-size:16px; }
+.pf #axAdvanced { border-top:1px solid var(--border); padding-top:6px; }
+.pf #axAdvanced h4 { margin:14px 0; font-size:13px; }
+.pf .ax-wide { grid-column:1/-1; }
+.pf .ax-versions { background:var(--bg-subtle,#f7f9fc); color:var(--muted); padding:10px 12px; border-radius:5px; line-height:1.8; font-size:12px; }
+.pf .ax-interval { flex-wrap:nowrap; gap:14px; margin-top:7px; }
+.pf .ax-interval input[type=number] { width:80px; }
+.pf .ax-slider { position:relative; flex:1; height:4px; background:var(--border); border-radius:3px; }
+.pf #pfAgent .ax-slider input { position:absolute; top:-16px; left:0; padding:0; margin:0; border:0; pointer-events:none; appearance:none; background:transparent; accent-color:var(--pf-blue); }
+.pf .ax-slider input::-webkit-slider-thumb { appearance:none; width:15px; height:15px; pointer-events:auto; border-radius:50%; border:2px solid var(--pf-blue); background:white; cursor:grab; }
+.pf .ax-slider input::-moz-range-thumb { pointer-events:auto; border:2px solid var(--pf-blue); background:white; cursor:grab; }
+.pf .ax-warning { color:#995100; line-height:1.7; margin:8px 0; }
+.pf .pf-config-grid dd { overflow-wrap:anywhere; }
+.pf .pf-slo-item[hidden] { display:none!important; }
+@media(max-width:650px){.pf .pf-config-grid {grid-template-columns:1fr;}.pf .ax-interval {gap:6px;}}
+.pf #axAdvanced .pf-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+.pf #axAdvanced input,.pf #axAdvanced select {text-overflow:ellipsis;}
+.pf #axContextNote.ax-warning {color:#995100;}
+.pf .ax-slider input:disabled::-webkit-slider-thumb {cursor:default; border-color:#86a6d9;}
+.pf #axTags:empty {display:none;}
+.pf #pfAgent .pf-error:empty {display:none;}
+@media(max-width:650px){.pf #axAdvanced .pf-grid {grid-template-columns:1fr;}}
 
 </style>
 </head>
@@ -15219,6 +15270,7 @@ llm-d-modelservice:
       if (option && newTestServiceMenu?.contains(option)) {
         if (option.disabled || !newTestService) return;
         newTestService.value = option.dataset.newTestService;
+        newTestService.dispatchEvent(new Event('change'));
         syncNewTestServicePicker();
         newTestServiceMenu.hidden = true;
         document.querySelector("[data-new-test-service-toggle]")?.setAttribute("aria-expanded", "false");
@@ -16099,31 +16151,6 @@ llm-d-modelservice:
 
 
   <script>
-/*! fflate
-MIT License
-
-Copyright (c) 2026 Arjun Barrett
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.*/
-!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";_e.deflate=zt,_e.deflateSync=kt,_e.inflate=At,_e.inflateSync=Tt,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut,_e.gunzip=Zt,_e.gunzipSync=qt,_e.zlib=Lt,_e.zlibSync=Bt,_e.unzlib=Nt,_e.unzlibSync=Pt,_e.gzip=It,_e.compress=It,_e.decompress=Jt,_e.decompressSync=Kt,_e.strToU8=nn,_e.strFromU8=rn,_e.zip=dn,_e.zipSync=gn,_e.unzip=zn,_e.unzipSync=kn;var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,r,t,n=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads"),r=e.Worker,t=e.isMarkedAsUntransferable}catch(e){}exports.default=r?function(e,o,a,s,u){var i=!1,l=new r(e+n,{eval:!0}).on("error",function(e){return u(e,null)}).on("message",function(e){return u(null,e)}).on("exit",function(e){e&&!i&&u(Error("exited with code "+e),null)});return t&&(s=s.filter(function(e){return!t(e)})),l.postMessage(a,s),l.terminate=function(){return i=!0,r.prototype.terminate.call(l)},l}:function(e,r,t,n,o){setImmediate(function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)});var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,i=Int32Array,e=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var e=new r(31),o=0;o<31;++o)e[o]=n+=1<<t[o-1];var s=new i(e[30]);for(o=1;o<30;++o)for(var a=e[o];a<e[o+1];++a)s[a]=a-e[o]<<5|o;return{b:e,r:s}},u=a(e,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var c=a(o,0),l=c.b,p=c.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,i){for(var e=t.length,o=0,s=new r(n);o<e;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(i){a=new r(1<<n);var h=15-n;for(o=0;o<e;++o)if(t[o])for(var f=o<<4|t[o],c=n-t[o],l=u[t[o]-1]++<<c,p=l|(1<<c)-1;l<=p;++l)a[v[l]>>h]=f}else for(a=new r(e),o=0;o<e;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var i=n/8|0;return(t[i]|t[i+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,i){return(null==r||r<0)&&(r=0),(null==i||i>t.length)&&(i=t.length),new n(t.subarray(r,i))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var i=Error(n||C[t]);if(i.code=t,Error.captureStackTrace&&Error.captureStackTrace(i,I),!r)throw i;return i},U=function(t,r,i,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return i||new n(0);var c=!i,p=c||2!=r.i,v=r.i;c&&(i=new n(3*u));var d=function(t){var r=i.length;if(t>r){var e=new n(Math.max(2*r,t));e.set(i),i=e}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(Y=T(m)+4)-4]|t[Y-3]<<8,q=Y+Z;if(q>u){v&&I(0);break}p&&d(b+Z),i.set(t.subarray(Y,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var B=new n(L),H=new n(19),j=0;j<G;++j)H[s[j]]=S(t,m+3*j,7);m+=3*G;var N=M(H),P=(1<<N)-1,V=y(H,N,1);for(j=0;j<L;){var Y,J=V[S(t,m,P)];if(m+=15&J,(Y=J>>4)<16)B[j++]=Y;else{var K=0,Q=0;for(16==Y?(Q=3+S(t,m,3),m+=2,K=B[j-1]):17==Y?(Q=3+S(t,m,7),m+=3):18==Y&&(Q=11+S(t,m,127),m+=7);Q--;)B[j++]=K}}var R=B.subarray(0,O),W=B.subarray(O);C=M(R),U=M(W),w=y(R,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(K=w[A(t,m)&X])>>4;if((m+=15&K)>F){v&&I(0);break}if(K||I(2),tt<256)i[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(et=e[j=tt-257]))-1)+h[j],m+=et);var rt=z[A(t,m)&$],it=rt>>4;if(rt||I(3),m+=15&rt,W=l[it],it>3){var et=o[it];W+=A(t,m)&(1<<et)-1,m+=et}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)i[b]=a[st+b]}for(;b<ot;++b)i[b]=i[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=i.length&&c?D(i,0,b):i.subarray(0,b)},F=function(t,n,r){var i=n/8|0;t[i]|=r<<=7&n,t[i+1]|=r>>8},E=function(t,n,r){var i=n/8|0;t[i]|=r<<=7&n,t[i+1]|=r>>8,t[i+2]|=r>>16},Z=function(t,i){for(var e=[],o=0;o<t.length;++o)t[o]&&e.push({s:o,f:t[o]});var s=e.length,a=e.slice();if(!s)return{t:j,l:0};if(1==s){var u=new n(e[0].s+1);return u[e[0].s]=1,{t:u,l:1}}e.sort(function(t,n){return t.f-n.f}),e.push({s:-1,f:25001});var h=e[0],f=e[1],c=0,l=1,p=2;for(e[0]={s:-1,f:h.f+f.f,l:h,r:f};l!=s-1;)h=e[e[c].f<e[p].f?c++:p++],f=e[c!=l&&e[c].f<e[p].f?c++:p++],e[l++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(e[l-1],d,0);if(g>i){o=0;var y=0,m=g-i,b=1<<m;for(a.sort(function(t,n){return d[n.s]-d[t.s]||t.f-n.f});o<s;++o){var w=a[o].s;if(!(d[w]>i))break;y+=b-(1<<g-d[w]),d[w]=i}for(y>>=m;y>0;){var x=a[o].s;d[x]<i?y-=1<<i-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==i&&(--d[z],++y)}g=i}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var i=new r(++n),e=0,o=t[0],s=1,a=function(t){i[e++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:i.subarray(0,e),n:n}},G=function(t,n){for(var r=0,i=0;i<n.length;++i)r+=t[i]*n[i];return r},L=function(t,n,r){var i=r.length,e=T(n+2);t[e]=255&i,t[e+1]=i>>8,t[e+2]=255^t[e],t[e+3]=255^t[e+1];for(var o=0;o<i;++o)t[e+o+4]=r[o];return 8*(e+4+i)},B=function(t,n,i,a,u,h,f,c,l,p,v){F(n,v++,i),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),B=0;B<T.length;++B)++q[31&T[B]];for(B=0;B<I.length;++B)++q[31&I[B]];for(var H=Z(q,7),j=H.t,N=H.l,P=19;P>4&&!j[s[P-1]];--P);var V,Y,J,K,Q=p+5<<3,R=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*P+G(q,j)+2*q[16]+3*q[17]+7*q[18];if(l>=0&&Q<=R&&Q<=W)return L(n,v,t.subarray(l,l+p));if(F(n,v,1+(W<R)),v+=2,W<R){V=y(g,x,0),Y=g,J=y(M,S,0),K=M;var X=y(j,N,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,P-4),v+=14,B=0;B<P;++B)F(n,v+3*B,j[s[B]]);v+=3*P;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(B=0;B<tt.length;++B)F(n,v,X[rt=31&tt[B]]),v+=j[rt],rt>15&&(F(n,v,tt[B]>>5&127),v+=tt[B]>>12)}}else V=w,Y=m,J=z,K=b;for(B=0;B<c;++B){var nt=a[B];if(nt>255){var rt;E(n,v,V[257+(rt=nt>>18&31)]),v+=Y[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=e[rt]);var it=31&nt;E(n,v,J[it]),v+=K[it],it>3&&(E(n,v,nt>>5&8191),v+=o[it])}else E(n,v,V[nt]),v+=Y[nt]}return E(n,v,V[256]),v+Y[256]},H=new i([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),j=new n(0),N=function(t,s,a,u,h,c){var l=c.z||t.length,v=new n(u+l+5*(1+Math.ceil(l/7e3))+h),d=v.subarray(u,v.length-h),g=c.l,y=7&(c.r||0);if(s){y&&(d[0]=c.r>>3);for(var m=H[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=c.p||new r(32768),k=c.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new i(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=c.i||0,q=0,O=c.w||0,G=0;Z+2<l;++Z){var j=A(Z),N=32767&Z,P=k[j];if(z[N]=P,k[j]=N,O<=Z){var V=l-Z;if((F>7e3||q>24576)&&(V>423||!g)){y=B(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var Y=0;Y<286;++Y)I[Y]=0;for(Y=0;Y<30;++Y)U[Y]=0}var J=2,K=0,Q=w,R=N-P&32767;if(V>2&&j==A(Z-R))for(var W=Math.min(b,V)-1,X=Math.min(32767,Z),$=Math.min(258,V);R<=X&&--Q&&N!=P;){if(t[Z+J]==t[Z+J-R]){for(var _=0;_<$&&t[Z+_]==t[Z+_-R];++_);if(_>J){if(J=_,K=R,_>W)break;var tt=Math.min(R,_-2),nt=0;for(Y=0;Y<tt;++Y){var rt=Z-R+Y&32767,it=rt-z[rt]&32767;it>nt&&(nt=it,P=rt)}}}R+=(N=P)-(P=z[N])&32767}if(K){C[q++]=268435456|f[J]<<18|p[K];var et=31&f[J],ot=31&p[K];E+=e[et]+o[ot],++I[257+et],++U[ot],O=Z+J,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<l;++Z)C[q++]=t[Z],++I[t[Z]];y=B(t,d,g,C,I,U,E,q,G,Z-G,y),g||(c.r=7&y|d[y/8|0]<<3,y-=7,c.h=k,c.p=z,c.i=Z,c.w=O)}else{for(Z=c.w||0;Z<l+g;Z+=65535){var st=Z+65535;st>=l&&(d[y/8|0]=g,st=l),y=L(d,y+1,t.subarray(Z,st))}c.i=l}return D(v,0,u+T(y)+h)},P=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,i=9;--i;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),V=function(){var t=-1;return{p:function(n){for(var r=t,i=0;i<n.length;++i)r=P[255&r^n[i]]^r>>>8;t=r},d:function(){return~t}}},Y=function(){var t=1,n=0;return{p:function(r){for(var i=t,e=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)e+=i+=r[s];i=(65535&i)+15*(i>>16),e=(65535&e)+15*(e>>16)}t=i,n=e},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},J=function(t,r,i,e,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return N(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,i,e,o)},K=function(t,n){var r={};for(var i in t)r[i]=t[i];for(var i in n)r[i]=n[i];return r},Q=function(t,n,r){for(var i=t(),e=""+t,o=e.slice(e.indexOf("[")+1,e.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<i.length;++s){var a=i[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var c in n+=h,a.prototype)n+=";"+u+".prototype."+c+"="+a.prototype[c];else n+=h}else r[u]=a}return n},R=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,i,e){if(!R[i]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=Q(n[u],o,s);R[i]={c:Q(n[a],o,s),e:s}}var h=K({},R[i].e);return(0,t.default)(R[i].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",i,h,W(h),e)},$=function(){return[n,r,i,e,o,s,h,l,x,k,v,C,y,M,S,A,T,D,I,U,Tt,et,ot]},_=function(){return[n,r,i,e,o,s,f,p,w,m,z,b,v,H,j,y,F,E,Z,q,O,G,L,B,T,D,N,J,kt,et]},tt=function(){return[pt,gt,lt,V,P]},nt=function(){return[vt,dt]},rt=function(){return[yt,lt,Y]},it=function(){return[mt]},et=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,i,e,o){var s=X(r,i,e,function(t,n){s.terminate(),o(t,n)});return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data[0]?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush(n.data[1])}},ut=function(t,n,r,i,e,o,s){var a,u=X(t,i,e,function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)});u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],t.buffer instanceof ArrayBuffer?[t.buffer]:[])},n.terminate=function(){u.terminate()},o&&(n.flush=function(t){u.postMessage([0,t])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},ct=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},lt=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&lt(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var i=0;i<=r.length;++i)t[i+10]=r.charCodeAt(i)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var i=(n>>3&1)+(n>>4&1);i>0;i-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,i=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=i<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var e=Y();e.p(n.dictionary),lt(t,2,e.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var i=this.o.dictionary.subarray(-32768);this.b.set(i,32768-i.length),this.s.i=32768-i.length}}return t.prototype.p=function(t,n){this.ondata(J(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var i=t.length+this.s.z;if(i>this.b.length){if(i>2*this.b.length-32768){var e=new n(-32768&i);e.set(this.b.subarray(0,this.s.z)),this.b=e}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2),r&&(this.s=this.o={},this.b=j)},t.prototype.flush=function(t){if(this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2,t){var r=new n(6);r[0]=this.s.r>>3;var i=L(r,this.s.r,j);this.s.r=0,this.ondata(r.subarray(0,i>>3),!1)}},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),function(t){var n=new wt(t.data);onmessage=at(n)},6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],function(t){return et(kt(t.data[0],t.data[1]))},0,r)}function kt(t,n){return J(t,n||{},0,0)}_e.AsyncDeflate=xt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var i=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:i?i.length:0},this.o=new n(32768),this.p=new n(0),i&&this.o.set(i)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),function(t){var n=new Mt(t.data);onmessage=at(n)},7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],function(t){return et(Tt(t.data[0],ot(t.data[1])))},1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St;var Dt=function(){function t(t,n){this.c=V(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=J(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(lt(r,r.length-8,this.c.d()),lt(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(t){wt.prototype.flush.call(this,t)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),function(t){var n=new Dt(t.data);onmessage=at(n)},8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],function(t){return et(Ut(t.data[0],t.data[1]))},2,r)}function Ut(t,n){n||(n={});var r=V(),i=t.length;r.p(t);var e=J(t,n,gt(n),8),o=e.length;return pt(e,n),lt(e,o-8,r.d()),lt(e,o-4,i),e}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var i=this.p.subarray(this.v-1),e=i.length>3?vt(i):4;if(e>i.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-i.length);this.p=i.subarray(e),this.v=0}Mt.prototype.c.call(this,0),this.s.f&&!this.s.l?(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r)):r&&Mt.prototype.c.call(this,r)},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)},9,0,function(t){return r.onmember&&r.onmember(t)})}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],function(t){return et(qt(t.data[0],t.data[1]))},3,r)}function qt(t,r){var i=vt(t);return i+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(i,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et;var Ot=function(){function t(t,n){this.c=Y(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=J(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&lt(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(t){wt.prototype.flush.call(this,t)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),function(t){var n=new Ot(t.data);onmessage=at(n)},10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Bt]}],function(t){return et(Bt(t.data[0],t.data[1]))},4,r)}function Bt(t,n){n||(n={});var r=Y();r.p(t);var i=J(t,n,n.dictionary?6:2,4);return yt(i,n),lt(i,i.length-4,r.d()),i}_e.AsyncZlib=Gt;var Ht=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=Ht;var jt=function(){return function(t,n){ut([$,it,function(){return[at,Mt,Ht]}],this,bt.call(this,t,n),function(t){var n=new Ht(t.data);onmessage=at(n)},11,0)}}();function Nt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,it,function(){return[Pt]}],function(t){return et(Pt(t.data[0],ot(t.data[1])))},5,r)}function Pt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=jt;var Vt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=Ht}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var i=new n(this.p.length+t.length);i.set(this.p),i.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Vt;var Yt=function(){function t(t,n){Vt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,i){t.ondata(n,r,i)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Vt.prototype.push.call(this,t,n)},t}();function Jt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Nt(t,n,r)}function Kt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Pt(t,n)}_e.AsyncDecompress=Yt;var Qt=function(t,r,i,e){for(var o in t){var s=t[o],a=r+o,u=e;Array.isArray(s)&&(u=K(e,s[1]),s=s[0]),ArrayBuffer.isView(s)?i[a]=[s,u]:(i[a+="/"]=[new n(0),u],Qt(s,a,i,e))}},Rt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(j,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var i=t[r++],e=(i>127)+(i>223)+(i>239);if(r+e>t.length)return{s:n,r:D(t,r-1)};e?3==e?(i=((15&i)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|i>>10,56320|1023&i)):n+=String.fromCharCode(1&e?(31&i)<<6|63&t[r++]:(15&i)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(i)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=j}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var i=new n(this.p.length+t.length);i.set(this.p),i.set(t,this.p.length);var e=$t(i),o=e.s,s=e.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var i=new n(t.length),e=0;e<t.length;++e)i[e]=t.charCodeAt(e);return i}if(Rt)return Rt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(e=0;e<o;++e){if(a+5>s.length){var h=new n(a+8+(o-e<<1));h.set(s),s=h}var f=t.charCodeAt(e);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++e))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",i=0;i<t.length;i+=16384)r+=String.fromCharCode.apply(null,t.subarray(i,i+16384));return r}if(Wt)return Wt.decode(t);var e=$t(t),o=e.s;return(r=e.r).length&&I(8),o}_e.EncodeUTF8=tn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var i=ht(t,n+28),e=ht(t,n+30),o=rn(t.subarray(n+46,n+46+i),!(2048&ht(t,n+8))),s=n+46+i,a=an(t,s,e,r,ft(t,n+20),ft(t,n+24),ft(t,n+42)),u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,o,s+e+ht(t,n+32),f]},an=function(t,n,r,i,e,o,s){var a=4294967295==e,u=4294967295==o,h=4294967295==s,f=n+r;if(i&&a+u+h){for(;n+4<f;n+=4+ht(t,n+2))if(1==ht(t,n))return[a?ct(t,n+4+8*u):e,u?ct(t,n+4):o,h?ct(t,n+4+8*(u+a)):s,1];i<2&&I(13)}return[e,o,s,0]},un=function(t){var n=0;if(t)for(var r in t){var i=t[r].length;i>65535&&I(9),n+=i+4}return n},hn=function(t,n,r,i,e,o,s,a){var u=i.length,h=r.extra,f=a&&a.length,c=un(h);lt(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=e&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var l=new Date(null==r.mtime?Date.now():r.mtime),p=l.getFullYear()-1980;if((p<0||p>119)&&I(10),lt(t,n,p<<25|l.getMonth()+1<<21|l.getDate()<<16|l.getHours()<<11|l.getMinutes()<<5|l.getSeconds()>>1),n+=4,-1!=o&&(lt(t,n,r.crc),lt(t,n+4,o<0?-o-2:o),lt(t,n+8,r.size)),lt(t,n+12,u),lt(t,n+14,c),n+=16,null!=s&&(lt(t,n,f),lt(t,n+6,r.attrs),lt(t,n+10,s),n+=14),t.set(i,n),n+=u,c)for(var v in h){var d=h[v],g=d.length;lt(t,n,+v),lt(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,i,e){lt(t,n,101010256),lt(t,n+8,r),lt(t,n+10,r),lt(t,n+12,i),lt(t,n+16,e)},cn=function(){function t(t){this.filename=t,this.c=V(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=cn;var ln=function(){function t(t,n){var r=this;n||(n={}),cn.call(this,t),this.d=new wt(n,function(t,n){r.ondata(null,t,n)}),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){cn.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=ln;var pn=function(){function t(t,n){var r=this;n||(n={}),cn.call(this,t),this.d=new xt(n,function(t,n,i){r.ondata(t,n,i)}),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){cn.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var i=nn(t.filename),e=i.length,o=t.comment,s=o&&nn(o),a=e!=t.filename.length||s&&o.length!=s.length,u=e+un(t.extra)+30;e>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,i,a,-1);var f=[h],c=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},l=this.d;this.d=0;var p=this.u.length,v=K(t,{f:i,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(c(),l){var t=r.u[p+1];t?t.r():r.d=1}l=1}}),d=0;t.ondata=function(i,e,o){if(i)r.ondata(i,e,o),r.terminate();else if(d+=e.length,f.push(e),o){var s=new n(16);lt(s,0,134695760),lt(s,4,t.crc),lt(s,8,d),lt(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,l&&v.r(),l=1}else l&&c()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,i=0,e=0,o=this.u;e<o.length;e++)i+=46+(h=o[e]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(i+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,i,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,i){i||(i=r,r={}),"function"!=typeof i&&I(7);var e={};Qt(t,"",e,r);var o=Object.keys(e),s=o.length,a=0,u=0,h=s,f=Array(s),c=[],l=function(){for(var t=0;t<c.length;++t)c[t]()},p=function(t,n){xn(function(){i(t,n)})};xn(function(){p=i});var v=function(){var t=new n(u+22),r=a,i=u-a;u=0;for(var e=0;e<h;++e){var o=f[e];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var c=30+o.f.length+un(o.extra),l=u+c;t.set(o.c,l),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+c+(o.m?o.m.length:0),u=l+s}catch(t){return p(t,null)}}fn(t,a,f.length,i,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=e[n],i=r[0],h=r[1],d=V(),g=i.length;d.p(i);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,i){if(r)l(),p(r,null);else{var e=i.length;f[t]=K(h,{size:g,crc:d.d(),c:i,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+e,u+=76+2*(m+z)+(x||0)+e,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(i,h))}catch(t){M(t,null)}else c.push(zt(i,h,M));else M(null,i)},g=0;g<h;++g)d(g);return l}function gn(t,r){r||(r={});var i={},e=[];Qt(t,"",i,r);var o=0,s=0;for(var a in i){var u=i[a],h=u[0],f=u[1],c=0==f.level?0:8,l=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);l>65535&&I(11);var y=c?kt(h,f):h,m=y.length,b=V();b.p(h),e.push(K(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:l!=a.length||v&&p.length!=d,o:o,compression:c})),o+=30+l+g+m,s+=76+2*(l+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<e.length;++k){var M;hn(w,(M=e[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,e.length,z,x),w}_e.Zip=vn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt(function(n,r){t.ondata(null,n,r)})}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt(function(t,n){r.ondata(null,t,n)}):(this.i=new St(function(t,n,i){r.ondata(t,n,i)}),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=j}return t.prototype.push=function(t,r){var i=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var e=Math.min(this.c,t.length),o=t.subarray(0,e);if(this.c-=e,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(e)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,c=this.c,l=c&&this.d,p=function(){var t=ft(h,a);if(67324752==t){s=1,u=a,v.d=null,v.c=0;var n=ht(h,a+6),r=ht(h,a+8),e=2048&n,o=8&n,l=ht(h,a+26),p=ht(h,a+28);if(f>a+30+l+p){var d=[];v.k.unshift(d),s=2;var g,y=ft(h,a+18),m=ft(h,a+22),b=rn(h.subarray(a+30,a+=30+l),!e),w=an(h,a,p,2,y,m,0),x=w[0],z=w[1];o&&(x=-1-w[3]),a+=p,v.c=x;var k={name:b,compression:r,start:function(){if(k.ondata||I(5),x){var t=i.o[r];t||k.ondata(I(14,"unknown compression type "+r,1),null,!1),(g=x<0?new t(b):new t(b,x,z)).ondata=function(t,n,r){k.ondata(t,n,r)};for(var n=0,e=d;n<e.length;n++)g.push(e[n],!1);i.k[0]==d&&i.c?i.d=g:g.push(j,!0)}else k.ondata(null,j,!0)},terminate:function(){g&&g.terminate&&g.terminate()}};x>=0&&(k.size=x,k.originalSize=z),v.onfile(k)}return"break"}if(c){if(134695760==t)return u=a+=12+(-2==c&&8),s=3,v.c=0,"break";if(33639248==t)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=j,c<0){var d=h.subarray(0,s?u-12-(-2==c&&8)-(134695760==ft(h,u-16)&&4):a);l?l.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,i){i||(i=r,r={}),"function"!=typeof i&&I(7);var e=[],o=function(){for(var t=0;t<e.length;++t)e[t]()},s={},a=function(t,n){xn(function(){i(t,n)})};xn(function(){a=i});for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,c=ft(t,u+16),l=117853008==ft(t,u-20);if(l){var p=ft(t,u-12);(l=101075792==ft(t,p))&&(f=h=ft(t,p+32),c=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var i=sn(t,c,l),u=i[0],f=i[1],p=i[2],d=i[3],g=i[4],y=on(t,i[5]);c=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else e.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var i={},e=t.length-22;101010256!=ft(t,e);--e)(!e||t.length-e>65558)&&I(13);var o=ht(t,e+8);if(!o)return{};var s=ft(t,e+16),a=117853008==ft(t,e-20);if(a){var u=ft(t,e-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var c=sn(t,s,a),l=c[0],p=c[1],v=c[2],d=c[3],g=c[4],y=on(t,c[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:l})||(l?8==l?i[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+l):i[d]=D(t,y,y+p))}return i}return _e});
-</script>
-  <script>
 /*! js-yaml
 (The MIT License)
 
@@ -16152,100 +16179,38 @@ THE SOFTWARE.
 </script>
   <script>
 // Local-only interchange for the five numeric columns of a synthetic test.
-const sceneFiles = (() => {
+const sceneYaml = (() => {
   const headers = ['总输入 token', '缓存命中 %', '输出 token', '正式请求数', '负载系数 %'];
   const keys = ['input_tokens', 'cache_hit_percent', 'output_tokens', 'requests', 'load_percent'];
   const maxRows = 500;
 
-  function template(format, rows) {
-    if (format === 'yaml') {
-      const scenes = rows.map(row => Object.fromEntries(keys.map((key, i) => [key, row[i]])));
-      return new Blob([jsyaml.dump({scenes})], {type:'application/yaml'});
-    }
-    const xml = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
-    const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-    const links = (type, path) => `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/${type}" Target="${path}"/></Relationships>`;
-    const sheet = [headers, ...rows].map((row, i) => {
-      const cells = row.map((value, j) => {
-        const ref = 'ABCDE'[j] + (i+1);
-        return i ? `<c r="${ref}"><v>${value}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t>${value}</t></is></c>`;
-      });
-      return `<row r="${i+1}">${cells.join('')}</row>`;
-    });
-    const files = {
-      '[Content_Types].xml': '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
-      '_rels/.rels': links('officeDocument','xl/workbook.xml'),
-      'xl/workbook.xml': `<workbook xmlns="${xml}" xmlns:r="${rel}"><sheets><sheet name="测试场景" sheetId="1" r:id="rId1"/></sheets></workbook>`,
-      'xl/_rels/workbook.xml.rels': links('worksheet','worksheets/sheet1.xml'),
-      'xl/worksheets/sheet1.xml': `<worksheet xmlns="${xml}"><cols><col min="1" max="5" width="20" customWidth="1"/></cols><sheetData>${sheet.join('')}</sheetData></worksheet>`
-    };
-    const bytes = fflate.zipSync(Object.fromEntries(Object.entries(files).map(([name, xml]) => [name, fflate.strToU8(xml)])));
-    return new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  function dump(rows) {
+    const scenes = rows.map(row => Object.fromEntries(keys.map((key, i) => [key, row[i] === '' ? null : Number(row[i])])));
+    return jsyaml.dump({scenes});
   }
 
-  function excelRows(data) {
-    let size = 0;
-    const files = fflate.unzipSync(new Uint8Array(data), { filter(entry) {
-      if (!/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/.test(entry.name)) return false;
-      size += entry.originalSize;
-      if (size > 8 * 1024 * 1024) throw Error('工作簿内容过大，请仅保留测试场景。');
-      return true;
-    }});
-    const elements = (parent, name) => [...parent.getElementsByTagNameNS('*', name)];
-    function parse(path) {
-      if (!files[path]) throw Error('无法读取工作表，请使用 Excel 模板。');
-      const doc = new DOMParser().parseFromString(fflate.strFromU8(files[path]), 'application/xml');
-      if (doc.querySelector('parsererror')) throw Error('Excel 文件格式错误。');
-      return doc;
+  function parse(text) {
+    if (text.length > 2 * 1024 * 1024) throw Error('YAML 内容过长，请精简场景。');
+    let doc;
+    try {
+      doc = jsyaml.load(text, {schema: jsyaml.JSON_SCHEMA, maxAliasCount: 0});
+    } catch (error) {
+      const line = error.mark?.line;
+      throw Error(line == null ? 'YAML 格式错误，请检查配置。' : `YAML 第 ${line + 1} 行格式错误，请检查缩进和标点。`);
     }
-    const sheet = elements(parse('xl/workbook.xml'), 'sheet')[0];
-    const id = sheet?.getAttribute('r:id');
-    const target = elements(parse('xl/_rels/workbook.xml.rels'), 'Relationship').find(r => r.getAttribute('Id') === id)?.getAttribute('Target');
-    const doc = parse(target?.startsWith('/') ? target.slice(1) : 'xl/' + target);
-    const strings = files['xl/sharedStrings.xml'] ? elements(parse('xl/sharedStrings.xml'), 'si').map(el => el.textContent) : [];
-    const rows = [];
-    for (const row of elements(doc, 'row')) {
-      const values = [];
-      for (const cell of elements(row, 'c')) {
-        const col = /^[A-Z]+/.exec(cell.getAttribute('r'))?.[0];
-        const index = col ? 'ABCDE'.indexOf(col) : values.length;
-        if (index < 0 || index > 4) continue;
-        const value = elements(cell, 'v')[0]?.textContent;
-        const type = cell.getAttribute('t');
-        values[index] = type === 'inlineStr' ? cell.textContent : type === 's' ? strings[Number(value)] : value;
-      }
-      if (values.some(v => String(v ?? '').trim())) rows.push(values);
-    }
-    const header = rows.shift() || [];
-    const columns = headers.map((name, i) => header.findIndex(v => [name, keys[i]].includes(String(v).trim())));
-    if (columns.includes(-1)) throw Error('首行缺少必填列，请按 Excel 模板填写。');
-    return rows.map(row => columns.map(i => row[i]));
-  }
-
-  async function parse(file, format) {
-    const excel = format === 'excel';
-    if (!(excel ? /\.xlsx$/i : /\.ya?ml$/i).test(file.name)) throw Error(excel ? '请选择 .xlsx 文件。' : '请选择 .yaml 或 .yml 文件。');
-    if (file.size > 2 * 1024 * 1024) throw Error('文件大小不能超过 2 MB。');
-    let rows;
-    if (excel) {
-      rows = excelRows(await file.arrayBuffer());
-    } else {
-      const doc = jsyaml.load(await file.text(), { schema: jsyaml.JSON_SCHEMA, maxAliasCount: 0 });
-      const items = Array.isArray(doc) ? doc : doc?.scenes;
-      if (!Array.isArray(items)) throw Error('请按 YAML 模板提供 scenes 列表。');
-      if (items.length > maxRows) throw Error('单次最多导入 500 个场景。');
-      rows = items.map(item => keys.map((key, i) => item?.[key] ?? item?.[headers[i]]));
-    }
-    if (!rows.length || rows.length > maxRows) throw Error('请提供 1–500 个测试场景。');
+    const items = Array.isArray(doc) ? doc : doc?.scenes;
+    if (!Array.isArray(items) || !items.length) throw Error('请在 scenes 列表中填写至少一个测试场景。');
+    if (items.length > maxRows) throw Error('最多可配置 500 个场景。');
+    const rows = items.map(item => keys.map((key, i) => item?.[key] ?? item?.[headers[i]]));
     return rows.map((row, i) => row.map((cell, j) => {
       const n = Number(cell);
       const numeric = typeof cell === 'number' || (typeof cell === 'string' && cell.trim() !== '');
       const valid = j === 1 ? n >= 0 && n <= 100 : j === 4 ? n > 0 && n <= 100 : Number.isSafeInteger(n) && n > 0;
-      if (!numeric || !Number.isFinite(n) || !valid) throw Error(`场景 ${i+1} 的「${headers[j]}」无效，请检查模板中的数值。`);
+      if (!numeric || !Number.isFinite(n) || !valid) throw Error(`场景 ${i+1} 的「${headers[j]}」无效，请检查填写的数值。`);
       return n;
     }));
   }
-  return { template, parse, headers };
+  return { dump, parse };
 })();
 
 </script>
@@ -16260,6 +16225,83 @@ const sceneFiles = (() => {
   let mode='synthetic', currentTab='overview';
   const num = (id, fallback=0) => Number($(id)?.value ?? fallback);
   const input = (id,label,value,min=1) => `<label>${label}<input id="${id}" type="number" min="${min}" value="${value}"></label>`;
+  const choices = values => values.map(value => `<option>${value}</option>`).join('');
+  const presetsForConcurrency = [1,2,4,8,16,32,64,128];
+  const advancedDefaults = {
+    endpoint:'/v1/chat/completions', path:'', tokenizer:'', auth:'继承目标服务', credential:'', context:'',
+    affinity:'跟随网关配置', header:'X-Session-ID', start:25, end:75, warmup:'按请求数',
+    requests:10, seconds:60, grace:1800, idle:300, drain:'', counts:'服务端'
+  };
+  const advancedLabels = {
+    address:'服务地址', model:'模型名称', endpoint:'API 路径', tokenizer:'Tokenizer', auth:'鉴权方式',
+    credential:'凭据名称', context:'最大上下文（token）', affinity:'会话路由亲和', header:'路由请求头',
+    datasetVersion:'数据集版本', version:'AgentX 版本', start:'回放起点下限（%）', end:'回放起点上限（%）',
+    warmup:'预热方式', requests:'每通道额外预热请求数', seconds:'预热时长（秒）', grace:'预热最长等待（秒）',
+    idle:'空闲间隔上限（秒）', drain:'在途请求等待时间（秒）', counts:'Token 计数来源'
+  };
+  const field = (key, control, attrs='') => `<label ${attrs}>${advancedLabels[key]}${control}</label>`;
+  const selectField = (key, options, attrs='') => field(key,`<select id="ax-${key}">${choices(options)}</select>`,attrs);
+  const numericField = (key,min=1,attrs='') => field(key,`<input type="number" min="${min}" id="ax-${key}" value="${advancedDefaults[key]}">`,attrs);
+  const agentForm = `
+  <section class="pf-section" id="pfAgent" hidden>
+    <h3>会话回放配置</h3>
+    <div class="pf-grid">
+      <label>数据集规格<select id="pfDataset"><option value="256k">256K 会话数据集</option><option value="full">完整会话数据集（最高约 1M）</option></select></label>
+      <label>运行规格<select id="pfSpec"><option value="standard">标准测量</option><option value="smoke">快速检查</option><option value="custom">自定义测量</option></select></label>
+      ${input('pfDuration','每个并发点测量时长（秒）',3600)}
+    </div>
+    <p class="pf-muted" id="pfSpecNote"></p>
+    <label for="pfConcurrency">并发会话数</label>
+    <div class="ax-tags"><div id="axTags"></div><input id="pfConcurrency" placeholder="输入正整数，按回车或逗号添加" aria-describedby="axTagError"></div>
+    <div id="axTagError" class="pf-error" role="alert"></div>
+    <div class="ax-options" aria-label="常用并发点">${presetsForConcurrency.map(n=>`<button type="button" data-level="${n}">${n}</button>`).join('')}</div>
+    <p class="pf-muted">每个并发点独立预热，按填写顺序执行。并发按会话树计，子 Agent 可同时发出多个请求。</p>
+    <div class="pf-grid">
+      ${input('pfRepeats','每个并发点重复次数',1)}
+      ${input('pfAgentSeed','随机种子',42,0)}
+      <div class="ax-estimate" role="status"><span>预计正式测量时长</span><strong id="axTime"></strong></div>
+    </div>
+    <p class="pf-muted" id="axTotal"></p>
+    <details id="axAdvanced">
+      <summary>高级配置</summary>
+      <h4>服务连接</h4>
+      <div class="pf-grid">
+        ${field('address','<input id="ax-address" readonly>','class="ax-wide"')}
+        ${field('model','<select id="ax-model"></select>','class="ax-model"')}
+        ${selectField('endpoint',['/v1/chat/completions','自定义路径'])}
+        <label id="axPath" hidden>自定义 API 路径<input id="ax-path" placeholder="/v1/chat/completions"></label>
+        ${field('tokenizer','<input id="ax-tokenizer" list="axModels" placeholder="模型仓库 ID 或本地目录"><datalist id="axModels"></datalist>','class="ax-tokenizer"')}
+        ${selectField('auth',['继承目标服务','无需鉴权','指定 API Key'])}
+        ${selectField('credential',['请选择凭据','推理网关 · 测试凭据','模型服务 · 只读凭据'],'id="axKey" hidden')}
+        ${selectField('affinity',['跟随网关配置','关闭','按会话 ID 路由'])}
+        ${selectField('header',['X-Session-ID','X-Dynamo-Session-ID','X-SMG-Routing-Key'],'id="axHeader" hidden')}
+        ${selectField('counts',['服务端','本地 Tokenizer'])}
+        ${numericField('context')}
+      </div>
+      <p class="pf-muted" id="axContextNote"></p>
+      <h4>回放与预热</h4>
+      <div class="pf-grid">
+        <div class="ax-wide"><label for="ax-start">会话回放起点（%）</label>
+          <div class="ax-interval">
+            <input id="ax-start" type="number" min="0" max="99" aria-label="回放起点下限">
+            <div class="ax-slider">
+              <input type="range" min="0" max="99" id="axLow" aria-label="起点下限滑块">
+              <input type="range" min="1" max="100" id="axHigh" aria-label="起点上限滑块">
+            </div>
+            <input id="ax-end" type="number" min="1" max="100" aria-label="回放起点上限">
+          </div>
+        </div>
+        ${selectField('warmup',['按请求数','按时长'])}
+        ${numericField('requests',1,'id="axRequests"')}
+        ${numericField('seconds',1,'id="axSeconds" hidden')}
+        ${numericField('grace')}
+        ${numericField('idle')}
+        ${numericField('drain',0)}
+      </div>
+      <p class="pf-muted">选择自定义测量可调整回放起点和预热方式。</p>
+      <div class="ax-versions">数据集版本 <span id="axDatasetVersion"></span>　·　AgentX 版本 <span id="axVersion"></span></div>
+    </details>
+  </section>`;
   root.className='pf';
   root.innerHTML=`
   <section class="pf-section"><h3>测试方式</h3><div class="pf-modes">${Object.entries(modes).map(([k,v])=>`<button type="button" class="pf-mode ${k==='synthetic'?'active':''}" data-pf-mode="${k}" aria-pressed="${k==='synthetic'}"><strong>${v}</strong><span>${k==='synthetic'?'自定义输入、输出长度等负载信息，测试延迟与吞吐':'回放多轮会话、上下文复用和子 Agent 并行请求。'}</span></button>`).join('')}</div></section>
@@ -16268,22 +16310,16 @@ const sceneFiles = (() => {
       <span>配置方式</span>
       <div class="segmented" role="group" aria-label="测试场景配置方式">
         <button type="button" data-pf-source="page" class="active" aria-pressed="true">页面配置</button>
-        <button type="button" data-pf-source="excel" aria-pressed="false">上传 Excel</button>
-        <button type="button" data-pf-source="yaml" aria-pressed="false">上传 YAML</button>
+        <button type="button" data-pf-source="yaml" aria-pressed="false">填写 YAML</button>
       </div>
     </div>
-    <div id="pfSceneImport" hidden>
-      <div class="pf-import-actions">
-        <button class="btn" type="button" id="pfChooseFile">选择文件</button>
-        <input type="file" id="pfSceneFile" hidden>
-        <span id="pfFileHint" class="pf-muted"></span>
-        <button class="btn text" type="button" id="pfDownloadTemplate">下载模板</button>
-      </div>
-      <div id="pfImportStatus" role="status"></div>
-      <div class="pf-scroll" id="pfImportPreview" hidden></div>
+    <div id="pfSceneYaml" hidden>
+      <p class="pf-muted" id="pfYamlHint">可直接编辑或粘贴 YAML。缓存命中和负载系数按百分比填写，例如 90 表示 90%。</p>
+      <textarea id="pfYamlText" aria-label="测试场景 YAML" aria-describedby="pfYamlHint pfYamlStatus" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      <p id="pfYamlStatus" role="status"></p>
     </div>
-    <div id="pfSceneEditor"><p class="pf-muted">缓存命中 % 为配置比例，非实测命中率；前缀长度＝总输入×比例，取整为 token。正式 RPS＝探测吞吐×负载系数；探测结果不代表最大容量。</p><div class="pf-scroll"><table><thead><tr><th>总输入 token</th><th>缓存命中 %</th><th>输出 token</th><th>正式请求数</th><th>负载系数 %</th><th></th></tr></thead><tbody id="pfScenes"></tbody></table></div><div class="pf-tools"><button class="btn" type="button" data-pf-add>＋ 添加场景</button></div></div><details><summary>探测与执行设置</summary><div class="pf-grid">${input('pfProbeConcurrency','探测请求并发',16)}${input('pfProbeOutput','探测输出 token',1)}${input('pfRequestCap','正式请求并发上限（0 为不限）',0,0)}${input('pfSeed','随机种子',42,0)}</div></details></section>
-  <section class="pf-section" id="pfAgent" hidden><h3>会话回放配置</h3><div class="pf-grid"><label>数据集规格<select id="pfDataset"><option value="256k">256K 会话数据集</option><option value="full">完整会话数据集（最高约 1M）</option></select></label><label>并发会话数（逗号分隔）<input id="pfConcurrency" value="8,16,32,64"></label><label>运行规格<select id="pfSpec"><option value="standard">标准测量</option><option value="smoke">快速检查</option><option value="custom">自定义测量</option></select></label>${input('pfDuration','每个并发点正式测量时长（秒）',3600)}${input('pfRepeats','每个并发点重复次数',1)}${input('pfAgentSeed','随机种子',42,0)}</div><p class="pf-muted">并发单位是会话树，子 Agent 可产生额外请求。每个并发点独立预热和测量，不设置目标 RPS。数据集与 AgentX 预设版本由执行环境绑定并随报告保存。</p><p id="pfSpecNote" class="pf-muted">标准测量：正式窗口 3600 秒；起点范围 25%–75%，每通道额外预热 10 个请求。</p></section>
+    <div id="pfSceneEditor"><p class="pf-muted">缓存命中 % 为配置比例，非实测命中率；前缀长度＝总输入×比例，取整为 token。正式 RPS＝预热吞吐量×负载系数；预热结果不代表最大容量。</p><div class="pf-scroll"><table><thead><tr><th>总输入 token</th><th>缓存命中 %</th><th>输出 token</th><th>正式请求数</th><th>负载系数 %</th><th></th></tr></thead><tbody id="pfScenes"></tbody></table></div><div class="pf-tools"><button class="btn" type="button" data-pf-add>＋ 添加场景</button></div></div><details><summary>预热配置</summary><div class="pf-grid">${input('pfProbeConcurrency','预热请求并发数',16)}${input('pfProbeOutput','单次预热输出长度（token）',1)}${input('pfRequestCap','预热后正式请求并发上限（0 为不限）',0,0)}${input('pfSeed','预热与正式测试随机种子',42,0)}</div></details></section>
+  ${agentForm}
   <section class="pf-section"><h3>SLO验收标准（可选）</h3>
     <div class="pf-slo-item"><label class="pf-check"><input id="pfTtftEnabled" type="checkbox">TTFT · 首 token 延迟</label><div id="pfTtftFields" hidden><label>输入长度口径<select id="pfTtftBasis"><option value="total">总输入 token</option><option value="uncached">未命中输入 token</option></select></label><p class="pf-muted">按左闭右开区间 [起点, 终点) 配置。首行起点为 0，后续起点自动跟随上一行终点；仅最后一行终点可留空表示无上限。每个区间至少填写一项阈值，留空的指标不参与验收。单位：秒。</p><div class="pf-scroll"><table><thead><tr><th>起点 token（含）</th><th>终点 token（不含）</th><th>avg &lt;</th><th>P50 &lt;</th><th>P90 &lt;</th><th>P99 &lt;</th><th>操作</th></tr></thead><tbody id="pfTtftRanges"></tbody></table></div><button class="btn" type="button" data-pf-range-add>＋ 添加区间</button><p class="pf-muted">未命中输入依赖服务端逐请求缓存计数，缺失时不可判定；未覆盖的输入区间不参与 TTFT 验收。</p></div></div>
     <div class="pf-slo-item"><label class="pf-check"><input id="pfTpotEnabled" type="checkbox">TPOT · 每输出 token 耗时</label><div id="pfTpotFields" hidden><p class="pf-muted">至少填写一项阈值，留空的指标不参与验收。单位：ms。</p><div class="pf-grid pf-four">${['avg','P50','P90','P99'].map(k=>input('pfTpot'+k,k+' 上限（ms）','',0).replace('<input ', '<input placeholder="不限制" ')).join('')}</div></div></div>
@@ -16323,11 +16359,31 @@ const sceneFiles = (() => {
   function scenes(rows=presets){$('pfScenes').innerHTML=rows.map(sceneRow).join('');}
 
   let sceneSource = 'page';
-  let imports = {};
+  const yamlText = $('pfYamlText');
+  const yamlStatus = $('pfYamlStatus');
+  let yamlTimer;
+
+  function pageSceneValues() {
+    return [...$('pfScenes').rows].map(row => [...row.querySelectorAll('input')].map(input => input.value));
+  }
+
+  function checkSceneYaml() {
+    clearTimeout(yamlTimer);
+    let rows = [];
+    let error = '';
+    try {
+      rows = sceneYaml.parse(yamlText.value);
+    } catch (e) {
+      error = e.message;
+    }
+    yamlStatus.textContent = error || `已配置 ${rows.length} 个测试场景`;
+    yamlStatus.classList.toggle('pf-error', Boolean(error));
+    yamlText.setAttribute('aria-invalid', String(Boolean(error)));
+    return rows;
+  }
 
   function activeScenes() {
-    if (sceneSource !== 'page') return (imports[sceneSource]?.rows || []).map(sceneFromInputs);
-    return [...$('pfScenes').rows].map(row => sceneFromInputs([...row.querySelectorAll('input')].map(input => input.value)));
+    return (sceneSource === 'yaml' && mode === 'synthetic' ? checkSceneYaml() : pageSceneValues()).map(sceneFromInputs);
   }
 
   function showSceneSource(source) {
@@ -16338,76 +16394,193 @@ const sceneFiles = (() => {
       button.setAttribute('aria-pressed', String(active));
     });
     $('pfSceneEditor').hidden = source !== 'page';
-    $('pfSceneImport').hidden = source === 'page';
+    $('pfSceneYaml').hidden = source === 'page';
     $('pfError').textContent = '';
-    if (source === 'page') return;
-    const excel = source === 'excel';
-    const state = imports[source];
-    $('pfSceneFile').accept = excel ? '.xlsx' : '.yaml,.yml';
-    $('pfFileHint').textContent = excel ? '支持 .xlsx，读取首个工作表，最大 2 MB' : '支持 .yaml、.yml，最大 2 MB';
-    $('pfChooseFile').textContent = state?.rows ? '重新上传' : '选择文件';
-    const status = $('pfImportStatus');
-    status.classList.toggle('pf-error', Boolean(state?.error));
-    status.textContent = state?.error || (state?.rows ? state.name + ' · 已导入 ' + state.rows.length + ' 个场景' : state?.loading ? '正在读取场景…' : '');
-    const preview = $('pfImportPreview');
-    preview.hidden = !state?.rows;
-    preview.replaceChildren();
-    if (!state?.rows) return;
-    const table = document.createElement('table');
-    const header = table.createTHead().insertRow();
-    for (const title of sceneFiles.headers) {
-      const th = document.createElement('th');
-      th.textContent = title;
-      header.append(th);
+    if (source === 'yaml') {
+      if (!yamlText.dataset.edited) yamlText.value = sceneYaml.dump(pageSceneValues());
+      checkSceneYaml();
     }
-    const body = table.createTBody();
-    for (const row of state.rows) {
-      const tr = body.insertRow();
-      row.forEach(value => tr.insertCell().textContent = value);
-    }
-    preview.append(table);
   }
 
   root.querySelectorAll('[data-pf-source]').forEach(button => {
     button.addEventListener('click', () => showSceneSource(button.dataset.pfSource));
   });
-  $('pfChooseFile').addEventListener('click', () => $('pfSceneFile').click());
-  $('pfDownloadTemplate').addEventListener('click', () => {
-    const sample = presets.map(row => [row[0], cachePercent(row), ...row.slice(2)]);
-    const url = URL.createObjectURL(sceneFiles.template(sceneSource, sample));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = '测试场景模板.' + (sceneSource === 'excel' ? 'xlsx' : 'yaml');
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-  $('pfSceneFile').addEventListener('change', async event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    event.target.value = '';
-    const source = sceneSource;
-    const state = imports[source] = {loading:true};
-    showSceneSource(source);
-    try {
-      state.rows = await sceneFiles.parse(file, source);
-      state.name = file.name;
-    } catch (error) {
-      state.error = error.message || '文件读取失败，请使用模板重试。';
-    }
-    state.loading = false;
-    if (imports[source] === state && sceneSource === source) showSceneSource(source);
+  yamlText.addEventListener('input', () => {
+    yamlText.dataset.edited = 'true';
+    $('pfError').textContent = '';
+    clearTimeout(yamlTimer);
+    yamlTimer = setTimeout(checkSceneYaml, 300);
   });
 
-  function read(){return {mode,scenes:activeScenes(),probeConcurrency:num('pfProbeConcurrency'),probeOutput:num('pfProbeOutput'),requestCap:num('pfRequestCap'),seed:num('pfSeed'),dataset:$('pfDataset').value,concurrency:$('pfConcurrency').value.split(/[,，]/).map(v=>Number(v.trim())),spec:$('pfSpec').value,duration:num('pfDuration'),repeats:num('pfRepeats'),agentSeed:num('pfAgentSeed'),slo:readAcceptance().ttft.enabled||readAcceptance().tpot.enabled||readAcceptance().success.enabled,acceptance:readAcceptance()};}
+  const ax = key => $('ax-'+key);
+  const levels = $('pfConcurrency');
+  const sloSection = $('pfTtftEnabled').closest('section');
+  const sloNotice = document.createElement('p');
+  sloNotice.className='pf-muted';
+  sloNotice.textContent='快速检查跳过 SLO 验收。切换到标准或自定义测量后可继续配置。';
+  sloSection.querySelector('h3').after(sloNotice);
+  const coverage = document.createElement('p');
+  coverage.className='ax-warning';
+  $('pfTtftFields').append(coverage);
+  let points = [8,16,32,64];
+
+  function concurrencyValues(){
+    const draft=levels.value.trim();
+    return draft ? points.concat(draft.split(/[,，\s]+/).map(v=>/^\d+$/.test(v)?Number(v):NaN)) : points.slice();
+  }
+  function pointError(values){
+    if(!values.length)return '请至少添加一个并发点。';
+    if(values.some(n=>!Number.isSafeInteger(n)||n<1))return '请输入正整数，多个并发点用逗号分隔。';
+    if(new Set(values).size!==values.length)return '并发会话数不能重复。';
+    return '';
+  }
+  function paintPoints(){
+    $('axTags').innerHTML=points.map(n=>`<span>${n}<button type="button" data-remove-level="${n}" aria-label="移除并发 ${n}">×</button></span>`).join('');
+    root.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(points.includes(Number(b.dataset.level)))));
+  }
+  function commitPoints(){
+    const draft=levels.value.trim().replace(/[,，]+$/,'');
+    levels.value=draft;
+    if(draft && !pointError(concurrencyValues())){
+      points=concurrencyValues();
+      levels.value='';
+      paintPoints();
+    }
+    update();
+  }
+  levels.addEventListener('keydown',e=>{
+    if(e.isComposing)return;
+    if(['Enter',',','，'].includes(e.key)){
+      e.preventDefault();
+      commitPoints();
+    }else if(e.key==='Backspace'&&!levels.value){
+      points.pop();
+      paintPoints();
+      update();
+    }
+  });
+  levels.addEventListener('blur',commitPoints);
+  $('pfAgent').addEventListener('click',e=>{
+    const b=e.target.closest('[data-level],[data-remove-level]');
+    if(!b)return;
+    const n=Number(b.dataset.level||b.dataset.removeLevel);
+    points=points.includes(n)?points.filter(v=>v!==n):[...points,n];
+    paintPoints();
+    update();
+  });
+
+  function bindService(saved){
+    const service=serviceById(newTestService.value);
+    const model=service?requestModelName(service):'';
+    ax('address').value=saved?.address||service?.endpoint||'';
+    ax('model').replaceChildren(new Option(saved?.model||model,saved?.model||model));
+    $('axModels').replaceChildren(new Option(service?.model||model,service?.model||model));
+    ax('tokenizer').value=saved?.tokenizer||service?.model||model;
+    ax('context').value=saved?.context??service?.contextLength??'';
+    ax('context').placeholder='继承服务配置';
+  }
+  newTestService.addEventListener('change',()=>{bindService();update();});
+  function fillAgent(c){
+    points=[...(c?.concurrency??[8,16,32,64])];
+    levels.value='';
+    paintPoints();
+    $('axAdvanced').open=false;
+    for(const [key,value] of Object.entries(advancedDefaults))ax(key).value=c?.advanced?.[key]??value;
+    bindService(c?.advanced);
+    ax('drain').placeholder='继承执行环境';
+    $('pfRepeats').max=10;
+    $('pfSuccess').max=100;
+    $('pfSuccess').step='any';
+  }
+  function readAdvanced(){
+    const values={address:ax('address').value,model:ax('model').value,datasetVersion:$('axDatasetVersion').textContent,version:$('axVersion').textContent};
+    for(const key of Object.keys(advancedDefaults)){
+      const el=ax(key);
+      if(el.parentElement.hidden)continue;
+      values[key]=el.type==='number'?optionalValue(el):el.value.trim();
+    }
+    return values;
+  }
+  function advancedError(a){
+    if(a.endpoint==='自定义路径'&&!/^\/(?!\/)[^\s]+$/.test(a.path))return '请填写以 / 开头的 API 路径。';
+    if(!a.tokenizer)return '请指定 Tokenizer。';
+    if(a.auth==='指定 API Key'&&!a.credential)return '请选择 API Key 凭据。';
+    for(const [key,value] of Object.entries(a)){
+      if(ax(key)?.type!=='number')continue;
+      if(value===null && ['context','drain'].includes(key))continue;
+      if(!Number.isSafeInteger(value)||value<Number(ax(key).min))return advancedLabels[key]+'须为大于等于 '+ax(key).min+' 的整数。';
+    }
+    if(a.start>=a.end||a.end>100)return '回放起点须满足 0% ≤ 下限 < 上限 ≤ 100%。';
+    if(a.warmup==='按时长'&&a.seconds>a.grace)return '预热时长不能超过预热最长等待时间。';
+    return '';
+  }
+  function elapsed(seconds){
+    return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map((n,i)=>n?n+[' 小时',' 分钟',' 秒'][i]:'').filter(Boolean).join(' ');
+  }
+  function updateAgent(){
+    const smoke=mode==='agentx'&&$('pfSpec').value==='smoke', custom=$('pfSpec').value==='custom';
+    sloNotice.hidden=!smoke;
+    sloSection.querySelectorAll('.pf-slo-item, .pf-muted:last-child').forEach(el=>el.hidden=smoke);
+    const values=concurrencyValues(),error=pointError(values);
+    if($('pfError').textContent)$('pfError').textContent='';
+    $('axTagError').textContent=error;
+    levels.setAttribute('aria-invalid',String(!!error));
+    const rounds=values.length*num('pfRepeats'),seconds=rounds*num('pfDuration');
+    const valid=!error && Number.isSafeInteger(seconds) && num('pfDuration')>0 && num('pfRepeats')>=1 && num('pfRepeats')<=10 && Number.isInteger(num('pfRepeats')) && Number.isInteger(num('pfDuration'));
+    $('axTime').textContent=valid?elapsed(seconds):'—';
+    $('axTotal').textContent=valid?`${values.length} 个并发点 × ${num('pfRepeats')} 次，共 ${rounds} 轮。另需预留数据准备、预热和等待在途请求的时间。`:'填写有效的并发点、时长和重复次数后可预估耗时。';
+    $('axPath').hidden=ax('endpoint').value!=='自定义路径';
+    $('axKey').hidden=ax('auth').value!=='指定 API Key';
+    $('axHeader').hidden=ax('affinity').value!=='按会话 ID 路由';
+    if(!custom){
+      for(const key of ['start','end','warmup','requests'])ax(key).value=advancedDefaults[key];
+    }
+    for(const k of ['start','end','warmup','requests','seconds'])ax(k).disabled=!custom;
+    $('axRequests').hidden=ax('warmup').value!=='按请求数';
+    $('axSeconds').hidden=!$('axRequests').hidden;
+    $('axLow').disabled=$('axHigh').disabled=!custom;
+    $('axLow').value=ax('start').value;
+    $('axHigh').value=ax('end').value;
+    $('axLow').parentElement.style.background='linear-gradient(to right, var(--border) '+$('axLow').value+'%, var(--pf-blue) '+$('axLow').value+'% '+$('axHigh').value+'%, var(--border) '+$('axHigh').value+'%)';
+    const full=$('pfDataset').value==='full';
+    $('axDatasetVersion').textContent=(full?'Full':'256K')+' · 执行环境绑定';
+    $('axVersion').textContent='待执行环境采集';
+    const shortWindow=num('ax-context')>0&&num('ax-context')<(full?1000000:262144);
+    $('axContextNote').classList.toggle('ax-warning',shortWindow);
+    $('axContextNote').textContent=shortWindow?'上下文窗口小于所选数据集上限，过滤超长会话会影响结果可比性。':'请确认服务支持所选数据集的上下文长度。';
+    const last=$('pfTtftRanges').rows.length?$('pfTtftRanges').rows[$('pfTtftRanges').rows.length-1].cells[1].firstElementChild.value:'';
+    coverage.hidden=!last||Number(last)>=(full?1000000:262144);
+    coverage.textContent=`输入长度 ≥ ${Number(last).toLocaleString()} token 的请求将跳过 TTFT 验收。可清空末行终点以覆盖更长输入。`;
+  }
+  $('axLow').oninput=e=>ax('start').value=Math.min(+e.target.value,num('ax-end')-1);
+  $('axHigh').oninput=e=>ax('end').value=Math.max(+e.target.value,num('ax-start')+1);
+  function advancedDetails(c){
+    if(!c.advanced)return '';
+    const entries=Object.entries(c.advanced).filter(([key])=>advancedLabels[key]);
+    return `<h3>服务与回放参数</h3><dl class="pf-config-grid">${entries.map(([key,v])=>`<div><dt>${advancedLabels[key]}</dt><dd>${esc(v??'继承默认配置')}</dd></div>`).join('')}</dl>`;
+  }
+
+  function read(){
+    const skip=mode==='agentx'&&$('pfSpec').value==='smoke';
+    const acceptance=readAcceptance();
+    if(skip)for(const rule of Object.values(acceptance))rule.enabled=false;
+    return {mode,scenes:activeScenes(),probeConcurrency:num('pfProbeConcurrency'),probeOutput:num('pfProbeOutput'),requestCap:num('pfRequestCap'),seed:num('pfSeed'),dataset:$('pfDataset').value,concurrency:concurrencyValues(),advanced:mode==='agentx'?readAdvanced():undefined,spec:$('pfSpec').value,duration:num('pfDuration'),repeats:num('pfRepeats'),agentSeed:num('pfAgentSeed'),slo:Object.values(acceptance).some(rule=>rule.enabled),acceptance};}
   function validate(c){
     const positive=v=>Number.isFinite(v)&&v>0;
     const integer=v=>Number.isInteger(v)&&v>0;
     if(c.mode==='synthetic'){
-      if (sceneSource !== 'page' && !c.scenes.length) return imports[sceneSource]?.loading ? '正在读取文件，请稍后提交。' : '请先上传有效的测试场景文件。';
+      if (sceneSource === 'yaml' && !c.scenes.length) return yamlStatus.textContent;
       if(!c.scenes.length) return '请至少添加一个场景。';
       if(c.scenes.some(r=>!r.every(Number.isFinite)||!r.slice(0,4).every(Number.isInteger)||r[0]<=0||r[1]<0||r[1]>r[0]||r[2]<=0||r[3]<=0||r[4]<=0||r[4]>100)) return '请输入有效场景：长度和请求数为正整数，缓存命中为 0–100%，负载系数为 0–100%（不含 0）。';
-      if(!integer(c.probeConcurrency)||!integer(c.probeOutput)||!Number.isInteger(c.requestCap)||c.requestCap<0||!Number.isInteger(c.seed)||c.seed<0) return '请检查探测并发、输出长度、正式并发上限和随机种子。';
+      if(!integer(c.probeConcurrency)||!integer(c.probeOutput)||!Number.isInteger(c.requestCap)||c.requestCap<0||!Number.isInteger(c.seed)||c.seed<0) return '请检查预热请求并发数、预热输出长度、正式请求并发上限和随机种子。';
     }else if(!c.concurrency.length||c.concurrency.some(v=>!integer(v))||new Set(c.concurrency).size!==c.concurrency.length||!integer(c.duration)||!integer(c.repeats)||c.repeats>10||!Number.isInteger(c.agentSeed)||c.agentSeed<0) return '并发点必须为不重复的正整数；时长为正整数，重复次数为 1–10。';
+    if(c.mode==='agentx'){
+      if(pointError(c.concurrency))return pointError(c.concurrency);
+      if(!Number.isSafeInteger(c.duration*c.repeats*c.concurrency.length))return '测量总时长过大，请调低时长或并发点数量。';
+      if(!$('pfAgentSeed').value||!Number.isSafeInteger(c.agentSeed))return '随机种子须为非负整数。';
+      const issue=advancedError(c.advanced);
+      if(issue){$('axAdvanced').open=true;return issue;}
+    }
     const sloError=validateAcceptance(c.acceptance);if(sloError)return sloError;
     return '';
   }
@@ -16415,36 +16588,83 @@ const sceneFiles = (() => {
     $('pfSynthetic').hidden=mode!=='synthetic';$('pfAgent').hidden=mode!=='agentx';syncAcceptance();
     const spec=$('pfSpec').value;$('pfDuration').disabled=spec!=='custom';
     if(spec==='standard')$('pfDuration').value=3600;if(spec==='smoke')$('pfDuration').value=60;
-    $('pfSpecNote').textContent=spec==='smoke'?'快速检查：60 秒检查窗口，仅用于检查流程，不用于正式性能比较。':spec==='custom'?'自定义测量：修改时长后，不视为标准配置等价成绩。':'标准测量：正式窗口 3600 秒；起点范围 25%–75%，每通道额外预热 10 个请求。';
+    $('pfSpecNote').textContent=spec==='smoke'?'快速检查：60 秒检查窗口，仅用于检查流程，不用于正式性能比较。':spec==='custom'?'自定义测量可调整时长、回放起点和预热方式，报告将标记为自定义。':'标准测量从会话的 25%–75% 处开始回放，每条通道额外预热 10 个请求。';
+    updateAgent();
     root.querySelectorAll('[data-pf-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.pfMode===mode);b.setAttribute('aria-pressed',String(b.dataset.pfMode===mode));});
   }
   root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pfMode){mode=b.dataset.pfMode;}if(b.hasAttribute('data-pf-add'))$('pfScenes').insertAdjacentHTML('beforeend',sceneRow([6000,5400,1000,200,25]));if(b.hasAttribute('data-pf-copy')){const row=b.closest('tr'),clone=row.cloneNode(true);clone.querySelectorAll('input').forEach((el,i)=>el.value=row.querySelectorAll('input')[i].value);row.after(clone);}if(b.hasAttribute('data-pf-range-add'))addRange();if(b.hasAttribute('data-pf-range-remove'))b.closest('tr').remove();if(b.hasAttribute('data-pf-remove'))b.closest('tr').remove();update();});
-  root.addEventListener('input',update);root.addEventListener('change',update);scenes();update();
-  function fill(c){imports={};showSceneSource('page');mode=c?.mode||'synthetic';scenes(c?.scenes||presets);const defaults={probeConcurrency:16,probeOutput:1,requestCap:0,seed:42,dataset:'256k',concurrency:[8,16,32,64],spec:'standard',duration:3600,repeats:1,agentSeed:42,slo:false,ttft:10,tpot:33.33,success:99};Object.entries(defaults).forEach(([k,v])=>{const el=$('pf'+k[0].toUpperCase()+k.slice(1));if(!el)return;const value=c?.[k]??v;if(el.type==='checkbox')el.checked=value;else el.value=Array.isArray(value)?value.join(','):value;});fillAcceptance(c);$('pfError').textContent='';update();}
+  root.addEventListener('input',update);root.addEventListener('change',update);scenes();fillAgent();update();
+  function fill(c){clearTimeout(yamlTimer);delete yamlText.dataset.edited;yamlText.value='';showSceneSource('page');mode=c?.mode||'synthetic';scenes(c?.scenes||presets);const defaults={probeConcurrency:16,probeOutput:1,requestCap:0,seed:42,dataset:'256k',concurrency:[8,16,32,64],spec:'standard',duration:3600,repeats:1,agentSeed:42,slo:false,ttft:10,tpot:33.33,success:99};Object.entries(defaults).forEach(([k,v])=>{const el=$('pf'+k[0].toUpperCase()+k.slice(1));if(!el)return;const value=c?.[k]??v;if(el.type==='checkbox')el.checked=value;else el.value=Array.isArray(value)?value.join(','):value;});fillAgent(c);fillAcceptance(c);$('pfError').textContent='';update();}
   const originalOpen=openNewTest;
   openNewTest=function(serviceId,options={}){originalOpen(serviceId,options);fill(options.performance);};
   // Capture only performance submissions; functional listener remains untouched.
   submitNewTest.addEventListener('click',e=>{
     if(newTestType.value!=='performance')return;e.stopImmediatePropagation();e.preventDefault();
-    const c=read(),error=validate(c);$('pfError').textContent=error;if(error){$('pfError').scrollIntoView({block:'center'});return;}
+    if(mode==='agentx')commitPoints();
+    const c=read(),error=validate(c);$('pfError').textContent=error;if(error){
+      if(mode==='agentx'&&pointError(c.concurrency))levels.focus();
+      else $('pfError').scrollIntoView({block:'center'});
+      return;
+    }
     const name=newTestName.value.trim();if(!name){$('pfError').textContent='请填写测试名称。';newTestName.focus();return;}
     if(serviceById(newTestService.value)?.serviceState?.[0]!=='可用'){$('pfError').textContent='请选择可用服务。';return;}
-    const id='perf-'+Date.now();const payload={...c,id,phase:0,finished:false};
+    const id='perf-'+Date.now();
+    const payload={...c,id,phase:0,finished:false};
     const old=editingTestRow;const config={name,service:newTestService.value};
     if(old){const existing=old.dataset.performance?JSON.parse(old.dataset.performance):null;if(existing)document.querySelectorAll('tr[data-performance]').forEach(r=>{if(JSON.parse(r.dataset.performance).id===existing.id)r.remove();});else old.remove();editingTestRow=null;}
     addRow(payload,config);showView('model-tests');applyModelTestFilters();
   },true);
   function addRow(c,meta){const service=serviceById(meta.service);const row=document.createElement('tr');row.dataset.performance=JSON.stringify(c);row.dataset.cases='';row.innerHTML=`<td><span class="test-name-link">${esc(meta.name)}</span></td><td>${testServiceLink(meta.service)}</td><td>${esc(service?.cluster||'-')}</td><td>${esc(service?.namespace||'-')}</td><td>性能测试</td><td><span class="tag amber">进行中</span></td><td>-</td><td>${currentMinuteText(true)}</td><td class="col-act">${testActions('进行中')}</td>`;modelTestRows.prepend(row);setTestRowResult(row,verdict(c));updateTestTableTotal(row);if(meta.service===activeDetailService)renderDetailTestRows(meta.service);return row;}
   function rowsFor(id){return [...document.querySelectorAll('tr[data-performance]')].filter(r=>JSON.parse(r.dataset.performance).id===id);}
-  function resultRows(c){return c.mode==='synthetic'?c.scenes.map((s,i)=>({name:`${s[0].toLocaleString()} / ${s[2]}`,rps:[2.17,1.45,1.60,1.43,.74,.38][i%6],ttft:[1.11,1.8,6.8,9.2,12.68,50.37][i%6],tpot:[71.82,58.62,69.69,67.02,56.18,43.52][i%6]})):c.concurrency.map((n,i)=>({name:`${n} 会话`,rps:Number((n*.22/(1+i*.13)).toFixed(2)),ttft:1.2+i*2.3,tpot:24+i*11}));}
+  function resultRows(c){return c.mode==='synthetic'?c.scenes.map((s,i)=>({name:`${s[0].toLocaleString()} / ${s[2]}`,rps:[2.17,1.45,1.60,1.43,.74,.38][i%6],ttft:[1.11,1.8,6.8,9.2,12.68,50.37][i%6],tpot:[71.82,58.62,69.69,67.02,56.18,43.52][i%6]})):c.concurrency.flatMap((n,i)=>Array.from({length:c.repeats},(_,j)=>({
+      name:`${n} 会话${c.repeats>1?' · 第 '+(j+1)+' 轮':''}`,
+      rps:Number((n*.22/(1+i*.13)).toFixed(2)),ttft:1.2+i*2.3,tpot:24+i*11
+    })));}
+  // Example request samples let the prototype apply the user's own TTFT boundaries.
+  function ttftGroups(c,row){
+    const rule=normalizeAcceptance(c).ttft;
+    if(c.mode!=='agentx'||!rule.enabled||c.spec==='smoke'||c.id?.startsWith('performance-sample-'))return [];
+    const lengths=[3200,10000,24000,48000,96000,164000,245000];
+    if(c.dataset==='full')lengths.push(320000,640000,960000);
+    const bins=new Map();
+    for(const length of lengths){
+      if(c.advanced?.context && length+row.output>c.advanced.context)continue;
+      const tokens=rule.basis==='uncached'?Math.round(length*.08):length;
+      const range=rule.ranges.find(v=>tokens>=v.min&&(v.max===null||tokens<v.max));
+      if(!range)continue;
+      if(!bins.has(range))bins.set(range,[]);
+      const base=row.ttft*Math.sqrt(length/100000);
+      for(const scale of [.52,.63,.71,.85,1,1.12,1.26,1.37,1.45,1.8])bins.get(range).push(base*scale);
+    }
+    return Array.from(bins,([range,times])=>{
+      times.sort((x,y)=>x-y);
+      const percentile=p=>times[Math.ceil(times.length*p)-1];
+      return {min:range.min,max:range.max,count:times.length,metrics:{
+        avg:times.reduce((a,b)=>a+b,0)/times.length,P50:percentile(.5),P90:percentile(.9),P99:percentile(.99)
+      }};
+    });
+  }
+  function groupedTable(c,rows){
+    if(c.mode!=='agentx'||!c.acceptance?.ttft.enabled||c.spec==='smoke')return '';
+    const data=rows.flatMap((row,i)=>itemState(c,i)==='已完成'?row.ttftGroups.map(g=>
+      `<tr><td>${esc(row.name)}</td><td>[${g.min}, ${g.max??'∞'})</td><td>${g.count}</td>${sloMetrics.map(k=>`<td>${g.metrics[k].toFixed(2)}</td>`).join('')}</tr>`):[]);
+    if(!data.length)return '';
+    return `<details><summary>TTFT 分段明细 · ${c.acceptance.ttft.basis==='uncached'?'未命中输入':'总输入'}（秒）</summary><div class="pf-scroll"><table><thead><tr><th>并发会话</th><th>输入区间（token）</th><th>示例请求数</th><th>平均值</th><th>P50</th><th>P90</th><th>P99</th></tr></thead><tbody>${data.join('')}</tbody></table></div></details>`;
+  }
   // All generated values below are deterministic prototype examples, not service measurements.
   function metricRows(c){return resultRows(c).map((r,i)=>{const input=c.mode==='synthetic'?c.scenes[i][0]:[88000,112000,142000,180000][i%4],output=c.mode==='synthetic'?c.scenes[i][2]:400;
-    return {...r,input,output,totalThroughput:r.rps*(input+output),inputThroughput:r.rps*input,outputThroughput:r.rps*output,actualRps:r.rps*1.03,qpm:r.rps*1.03*60,successRate:100,ttftStats:{avg:r.ttft*.72,P50:r.ttft*.65,P90:c.demoSloFailure&&i===2?18:r.ttft,P99:c.demoSloFailure&&i===2?25.56:r.ttft*1.42},tpotStats:{avg:r.tpot*.78,P50:r.tpot*.8,P90:r.tpot*.94,P99:r.tpot}};});}
-  function itemState(c,i){if(c.finished||c.retainedPassed?.includes(i))return '已完成';if(c.error)return '错误';if(c.paused)return '暂停';if(c.stopped)return '已停止';const measuring=c.phase>=(c.mode==='synthetic'?3:2);const firstPending=metricRows(c).findIndex((_,index)=>!c.retainedPassed?.includes(index));return measuring&&i===firstPending?'执行中':'未开始';}
+    return {...r,input,output,ttftGroups:ttftGroups(c,{...r,output}),totalThroughput:r.rps*(input+output),inputThroughput:r.rps*input,outputThroughput:r.rps*output,actualRps:r.rps*1.03,qpm:r.rps*1.03*60,successRate:100,ttftStats:{avg:r.ttft*.72,P50:r.ttft*.65,P90:c.demoSloFailure&&i===2?18:r.ttft,P99:c.demoSloFailure&&i===2?25.56:r.ttft*1.42},tpotStats:{avg:r.tpot*.78,P50:r.tpot*.8,P90:r.tpot*.94,P99:r.tpot}};});}
+  function itemState(c,i){if(c.finished||c.retainedPassed?.includes(i))return '已完成';if(c.error)return '错误';if(c.paused)return '暂停';if(c.stopped)return '已停止';const measuring=c.phase>=(c.mode==='synthetic'?3:2);const firstPending=resultRows(c).findIndex((_,index)=>!c.retainedPassed?.includes(index));return measuring&&i===firstPending?'执行中':'未开始';}
   function itemSlo(c,r,i){if(itemState(c,i)!=='已完成')return {label:'-',note:c.error?'执行失败，未获得有效测量数据':c.paused?'任务已暂停':'正式测量尚未完成'};if(c.mode==='agentx'&&c.spec==='smoke')return {label:'不可判定',note:'快速检查不进行 SLO 验收'};
     const a=normalizeAcceptance(c),fail=[],missing=[];if(!a.ttft.enabled&&!a.tpot.enabled&&!a.success.enabled)return {label:'不可判定',note:'未配置 SLO'};
-    function check(values,limits,prefix,strict=false){for(const [k,limit] of Object.entries(limits)){if(limit===null)continue;if(values?.[k]==null)missing.push(prefix+' '+k+' 缺少数据');else if(strict?values[k]>=limit:values[k]>limit)fail.push(`${prefix} ${k}：${values[k].toFixed(2)} ${prefix==='TTFT'?'秒':'ms'}（要求 ${strict?'<':'≤'} ${limit} ${prefix==='TTFT'?'秒':'ms'}）`);}}
-    if(a.ttft.enabled){if(a.ttft.basis==='uncached')missing.push('缺少逐请求未命中输入长度');else if(c.mode==='agentx')missing.push('缺少会话请求按输入长度分组的 TTFT');else {const range=a.ttft.ranges.find(v=>r.input>=v.min&&(v.max===null||r.input<v.max));if(range)check(r.ttftStats,range.metrics,'TTFT',a.ttft.comparison==='lt');else missing.push('输入长度未被 TTFT 区间覆盖');}}
+    function check(values,limits,prefix,strict=false){for(const [k,limit] of Object.entries(limits)){if(limit===null)continue;if(values?.[k]==null)missing.push(prefix+' '+k+' 缺少数据');else if(strict?values[k]>=limit:values[k]>limit)fail.push(`${prefix} ${k}：${values[k].toFixed(2)} ${prefix.startsWith('TTFT')?'秒':'ms'}（要求 ${strict?'<':'≤'} ${limit} ${prefix.startsWith('TTFT')?'秒':'ms'}）`);}}
+    if(a.ttft.enabled){
+      if(r.ttftGroups.length){
+        for(const group of r.ttftGroups){
+          const rule=a.ttft.ranges.find(range=>range.min===group.min);
+          check(group.metrics,rule.metrics,`TTFT [${group.min}, ${group.max??'∞'})`,true);
+        }
+      }else if(a.ttft.basis==='uncached')missing.push('缺少逐请求未命中输入长度');else if(c.mode==='agentx')missing.push('缺少会话请求按输入长度分组的 TTFT');else {const range=a.ttft.ranges.find(v=>r.input>=v.min&&(v.max===null||r.input<v.max));if(range)check(r.ttftStats,range.metrics,'TTFT',a.ttft.comparison==='lt');else missing.push('输入长度未被 TTFT 区间覆盖');}}
     if(a.tpot.enabled)check(r.tpotStats,a.tpot.metrics,'TPOT');if(a.success.enabled&&r.successRate<a.success.min)fail.push(`请求成功率：${r.successRate}%（要求 ≥ ${a.success.min}%）`);
     return {label:fail.length?'不通过':missing.length?'不可判定':'通过',note:[...fail,...missing].join('；')};}
   function verdict(c){const rows=metricRows(c),labels=rows.map((r,i)=>itemSlo(c,r,i).label);if(!c.finished)return '-';if(labels.length&&labels.every(x=>x==='通过'))return '通过';if(labels.includes('通过'))return '部分通过';if(labels.includes('不通过'))return '不通过';if(labels.includes('不可判定'))return '不可判定';return labels[0]||'不可判定';}
@@ -16454,25 +16674,25 @@ const sceneFiles = (() => {
   try{const saved=JSON.parse(localStorage.getItem('performance-result-columns-v2'));if(Array.isArray(saved))visibleColumns=new Set(saved.filter(k=>resultColumns.some(([key])=>key===k)));}catch{}
   function saveColumns(){try{localStorage.setItem('performance-result-columns-v2',JSON.stringify([...visibleColumns]));}catch{}}
   function badge(value){return `<span class="tag ${value==='通过'||value==='已完成'?'green':value==='不通过'?'red':value==='执行中'?'blue':value==='部分通过'?'amber':''}">${esc(value)}</span>`;}
-  function resultsTable(c,all=false){const rows=metricRows(c),cols=resultColumns.filter(([k])=>all||visibleColumns.has(k));return `<div class="pf-results-heading"><h3>测试项执行结果</h3>${all?'':`<div class="pf-result-actions"><button type="button" class="btn" data-pf-config-details>配置详情</button><details class="pf-column-picker"><summary>显示列 · ${cols.length}/${resultColumns.length}</summary><div class="pf-column-panel"><div class="pf-tools"><button class="btn" type="button" data-pf-columns="all">全选</button><button class="btn" type="button" data-pf-columns="default">恢复默认</button><button class="btn" type="button" data-pf-columns="none">仅显示状态与结果</button></div><p class="pf-muted">输入、输出、执行状态和 SLO 结果固定显示。</p>${resultColumns.map(([k,label])=>`<label class="pf-check"><input type="checkbox" data-pf-column="${k}" ${visibleColumns.has(k)?'checked':''}>${label}</label>`).join('')}</div></details></div>`}</div><p class="pf-muted">以下为原型示例数据。吞吐按完整正式运行统计，输入吞吐含可复用输入；TTFT 单位为秒，TPOT 单位为 ms。</p><div class="pf-scroll pf-result-table"><table><thead><tr><th>输入（token）</th><th>输出（token）</th><th>执行状态</th>${cols.map(([,label])=>`<th>${label}</th>`).join('')}<th>是否满足 SLO</th></tr></thead><tbody>${rows.map((r,i)=>{const complete=itemState(c,i)==='已完成',slo=itemSlo(c,r,i);return `<tr><td><strong>${r.input.toLocaleString()}</strong><span class="pf-input-breakdown">${c.mode==='synthetic'?`缓存命中 ${cachePercent(c.scenes[i])}% · 新增 ${(r.input-c.scenes[i][1]).toLocaleString()}`:`${esc(r.name)} · 前缀与新增按会话轨迹`}</span></td><td>${r.output.toLocaleString()}</td><td>${badge(itemState(c,i))}</td>${cols.map(([key])=>{const [type,stat]=key.split('.'),v=stat?r[type+'Stats'][stat]:r[key];return `<td>${complete?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</td>`;}).join('')}<td>${badge(slo.label)}${slo.note?`<span class="pf-slo-note">${esc(slo.note)}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>`;}
+  function resultsTable(c,all=false){const rows=metricRows(c),cols=resultColumns.filter(([k])=>all||visibleColumns.has(k));return `<div class="pf-results-heading"><h3>测试项执行结果</h3>${all?'':`<div class="pf-result-actions"><button type="button" class="btn" data-pf-config-details>配置详情</button><details class="pf-column-picker"><summary>显示列 · ${cols.length}/${resultColumns.length}</summary><div class="pf-column-panel"><div class="pf-tools"><button class="btn" type="button" data-pf-columns="all">全选</button><button class="btn" type="button" data-pf-columns="default">恢复默认</button><button class="btn" type="button" data-pf-columns="none">仅显示状态与结果</button></div><p class="pf-muted">输入、输出、执行状态和 SLO 结果固定显示。</p>${resultColumns.map(([k,label])=>`<label class="pf-check"><input type="checkbox" data-pf-column="${k}" ${visibleColumns.has(k)?'checked':''}>${label}</label>`).join('')}</div></details></div>`}</div><p class="pf-muted">以下为原型示例数据。吞吐按完整正式运行统计，输入吞吐含可复用输入；TTFT 单位为秒，TPOT 单位为 ms。</p><div class="pf-scroll pf-result-table"><table><thead><tr><th>输入（token）</th><th>输出（token）</th><th>执行状态</th>${cols.map(([,label])=>`<th>${label}</th>`).join('')}<th>是否满足 SLO</th></tr></thead><tbody>${rows.map((r,i)=>{const complete=itemState(c,i)==='已完成',slo=itemSlo(c,r,i);return `<tr><td><strong>${r.input.toLocaleString()}</strong><span class="pf-input-breakdown">${c.mode==='synthetic'?`缓存命中 ${cachePercent(c.scenes[i])}% · 新增 ${(r.input-c.scenes[i][1]).toLocaleString()}`:`${esc(r.name)} · 前缀与新增按会话轨迹`}</span></td><td>${r.output.toLocaleString()}</td><td>${badge(itemState(c,i))}</td>${cols.map(([key])=>{const [type,stat]=key.split('.'),v=stat?r[type+'Stats'][stat]:r[key];return `<td>${complete?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</td>`;}).join('')}<td>${badge(slo.label)}${slo.note?`<span class="pf-slo-note">${esc(slo.note)}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>${groupedTable(c,rows)}`;}
 
   function render(c,tab){const results=resultRows(c);if(tab==='config')return `<h3>配置与环境</h3><p class="pf-muted">原型保存任务参数；服务版本快照、真实工具版本和数据集修订号待接入执行服务采集。</p><pre>${esc(JSON.stringify(c,null,2))}</pre>`;
     return resultsTable(c);
   }
 
-  function acceptanceHtml(c){const a=normalizeAcceptance(c);const metrics=(m,unit,comparison='≤')=>Object.entries(m).filter(([,v])=>v!==null).map(([k,v])=>`${k} ${comparison} ${esc(v)} ${unit}`).join('，');const rules=[];if(a.ttft.enabled)for(const r of a.ttft.ranges)rules.push(`<tr><td>TTFT</td><td>${a.ttft.basis==='uncached'?'未命中输入':'总输入'} [${esc(r.min)}, ${r.max===null?'∞':esc(r.max)}) token</td><td>${metrics(r.metrics,'秒',a.ttft.comparison==='lt'?'&lt;':'≤')}</td></tr>`);if(a.tpot.enabled)rules.push(`<tr><td>TPOT</td><td>全部有效请求</td><td>${metrics(a.tpot.metrics,'ms')}</td></tr>`);if(a.success.enabled)rules.push(`<tr><td>请求成功率</td><td>正式测量请求</td><td>≥ ${esc(a.success.min)}%</td></tr>`);return rules.length?`<div class="pf-scroll"><table><thead><tr><th>验收项</th><th>范围</th><th>阈值</th></tr></thead><tbody>${rules.join('')}</tbody></table></div>`:'<p class="pf-muted">未配置业务验收。</p>';}
+  function acceptanceHtml(c){if(c.mode==='agentx'&&c.spec==='smoke')return '<p>快速检查跳过 SLO 验收。</p>';const a=normalizeAcceptance(c);const metrics=(m,unit,comparison='≤')=>Object.entries(m).filter(([,v])=>v!==null).map(([k,v])=>`${k} ${comparison} ${esc(v)} ${unit}`).join('，');const rules=[];if(a.ttft.enabled)for(const r of a.ttft.ranges)rules.push(`<tr><td>TTFT</td><td>${a.ttft.basis==='uncached'?'未命中输入':'总输入'} [${esc(r.min)}, ${r.max===null?'∞':esc(r.max)}) token</td><td>${metrics(r.metrics,'秒',a.ttft.comparison==='lt'?'&lt;':'≤')}</td></tr>`);if(a.tpot.enabled)rules.push(`<tr><td>TPOT</td><td>全部有效请求</td><td>${metrics(a.tpot.metrics,'ms')}</td></tr>`);if(a.success.enabled)rules.push(`<tr><td>请求成功率</td><td>正式测量请求</td><td>≥ ${esc(a.success.min)}%</td></tr>`);return rules.length?`<div class="pf-scroll"><table><thead><tr><th>验收项</th><th>范围</th><th>阈值</th></tr></thead><tbody>${rules.join('')}</tbody></table></div>`:'<p class="pf-muted">未配置业务验收。</p>';}
   function syncPerformanceResult(c){const result=verdict(c);rowsFor(c.id).forEach(row=>{if(getTestConfigFromRow(row).result!==result)setTestRowResult(row,result);});return result;}
   function sloSummaryNote(c){if(!c.finished)return '';const labels=metricRows(c).map((r,i)=>itemSlo(c,r,i).label);return ['通过','不通过','不可判定'].map(label=>{const count=labels.filter(x=>x===label).length;return count?`${label} ${count} 项`:'';}).filter(Boolean).join('，');}
   function performanceSummary(row,target){const c=JSON.parse(row.dataset.performance),rows=metricRows(c),completed=rows.filter((r,i)=>itemState(c,i)==='已完成').length,running=rows.filter((r,i)=>itemState(c,i)==='执行中').length,waiting=rows.filter((r,i)=>itemState(c,i)==='未开始').length,result=syncPerformanceResult(c);target.innerHTML=`<div class="test-result-meta"><div><strong>${badge(c.status||(c.stopped?'已停止':c.finished?'已完成':'进行中'))}</strong><span>状态</span></div><div><strong>${modes[c.mode]}</strong><span>测试方式</span></div><div><strong>${c.finished?'已生成':'—'}</strong><span>报告状态</span></div></div><div class="report-summary"><div><span>测试结果 · SLO</span><strong>${badge(result)}</strong><p>${esc(sloSummaryNote(c))}</p></div><div><span>执行进度</span><strong>${rows.length} 项</strong><p>已完成：${completed}　执行中：${running}　未开始：${waiting}${c.paused?'　暂停：'+(rows.length-completed):''}${c.error?'　错误：'+(rows.length-completed):''}${c.stopped?'　已停止：'+(rows.length-completed):''}</p></div></div><div class="pf"><details><summary>查看验收规则</summary>${acceptanceHtml(c)}</details></div>`;}
 
   function performanceDetail(row,target){const c=JSON.parse(row.dataset.performance);target.innerHTML=`<div class="pf"><section class="pf-section">${resultsTable(c)}</section></div>`;}
-  function configurationDetails(c){const number=v=>Number(v).toLocaleString();const body=c.mode==='synthetic'?`<div class="pf-scroll"><table><thead><tr><th>总输入 token</th><th>缓存命中 %</th><th>新增 token</th><th>输出 token</th><th>请求数</th><th>负载系数</th></tr></thead><tbody>${c.scenes.map(r=>`<tr><td>${number(r[0])}</td><td>${cachePercent(r)}%</td><td>${number(r[0]-r[1])}</td><td>${number(r[2])}</td><td>${number(r[3])}</td><td>${r[4]}%</td></tr>`).join('')}</tbody></table></div><p class="pf-muted">探测并发：${c.probeConcurrency} · 探测输出：${c.probeOutput} token · 正式并发上限：${c.requestCap||'不限'} · 随机种子：${c.seed}</p>`:`<dl class="pf-config-grid"><div><dt>数据集</dt><dd>${c.dataset==='256k'?'256K 会话数据集':'完整会话数据集'}</dd></div><div><dt>并发会话数</dt><dd>${esc(c.concurrency.join('、'))}</dd></div><div><dt>测量时长</dt><dd>${c.duration} 秒 / 并发点</dd></div><div><dt>重复次数</dt><dd>${c.repeats}</dd></div><div><dt>随机种子</dt><dd>${c.agentSeed}</dd></div><div><dt>运行规格</dt><dd>${({standard:'标准测量',smoke:'快速检查',custom:'自定义测量'})[c.spec]||'—'}</dd></div></dl>`;return `<p class="pf-muted">${modes[c.mode]} · 只读配置</p>${body}<h3>业务验收</h3>${acceptanceHtml(c)}`;}
+  function configurationDetails(c){const number=v=>Number(v).toLocaleString();const body=c.mode==='synthetic'?`<div class="pf-scroll"><table><thead><tr><th>总输入 token</th><th>缓存命中 %</th><th>新增 token</th><th>输出 token</th><th>请求数</th><th>负载系数</th></tr></thead><tbody>${c.scenes.map(r=>`<tr><td>${number(r[0])}</td><td>${cachePercent(r)}%</td><td>${number(r[0]-r[1])}</td><td>${number(r[2])}</td><td>${number(r[3])}</td><td>${r[4]}%</td></tr>`).join('')}</tbody></table></div><p class="pf-muted">预热请求并发数：${c.probeConcurrency} · 单次预热输出长度：${c.probeOutput} token · 预热后正式请求并发上限：${c.requestCap||'不限'} · 预热与正式测试随机种子：${c.seed}</p>`:`<dl class="pf-config-grid"><div><dt>数据集</dt><dd>${c.dataset==='256k'?'256K 会话数据集':'完整会话数据集'}</dd></div><div><dt>并发会话数</dt><dd>${esc(c.concurrency.join('、'))}</dd></div><div><dt>测量时长</dt><dd>${c.duration} 秒 / 并发点</dd></div><div><dt>重复次数</dt><dd>${c.repeats}</dd></div><div><dt>随机种子</dt><dd>${c.agentSeed}</dd></div><div><dt>运行规格</dt><dd>${({standard:'标准测量',smoke:'快速检查',custom:'自定义测量'})[c.spec]||'—'}</dd></div></dl>`;return `<p class="pf-muted">${modes[c.mode]} · 只读配置</p>${body}${advancedDetails(c)}<h3>业务验收</h3>${acceptanceHtml(c)}`;}
   document.addEventListener('click',e=>{if(!e.target.closest('[data-pf-config-details]'))return;if(!activeTestDetailRow?.dataset.performance)return;const c=JSON.parse(activeTestDetailRow.dataset.performance);let dialog=$('pfConfigDialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='pfConfigDialog';dialog.className='pf pf-config-dialog';document.body.append(dialog);}dialog.innerHTML=`<div class="pf-results-heading"><h3>配置详情</h3><button class="btn text" type="button" data-pf-config-close aria-label="关闭配置详情">✕</button></div>${configurationDetails(c)}<div class="pf-config-footer"><button class="btn" type="button" data-pf-config-close>关闭</button></div>`;dialog.querySelectorAll('[data-pf-config-close]').forEach(b=>b.onclick=()=>dialog.close());if(!dialog.open)dialog.showModal();});
 
   const originalConfig=renderTestConfigContent,originalSummary=renderTestResultSummary,originalReport=renderTestReportContent;
   renderTestConfigContent=function(row,target=testConfigBody){if(!row?.dataset.performance)return originalConfig(row,target);performanceDetail(row,target);};
   renderTestResultSummary=function(row,target=modelTestResultSummary){if(!row?.dataset.performance)return originalSummary(row,target);performanceSummary(row,target);};
-  renderTestReportContent=function(row,target=currentYamlPreview){if(!row?.dataset.performance)return originalReport(row,target);const c=JSON.parse(row.dataset.performance);target.className='report-preview';activeTestReportFileName='performance-report.html';target.innerHTML=`<div class="pf"><h2>${esc(getTestConfigFromRow(row).name)} · 测试报告</h2>${resultsTable(c,true)}</div>`;return target.innerHTML;};
+  renderTestReportContent=function(row,target=currentYamlPreview){if(!row?.dataset.performance)return originalReport(row,target);const c=JSON.parse(row.dataset.performance);target.className='report-preview';activeTestReportFileName='performance-report.html';target.innerHTML=`<div class="pf"><h2>${esc(getTestConfigFromRow(row).name)} · 测试报告</h2>${resultsTable(c,true)}${c.mode==='agentx'?configurationDetails(c):''}</div>`;return target.innerHTML;};
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pf-tab],[data-pf-next],[data-pf-stop],[data-pf-download]');if(!b||!activeTestDetailRow?.dataset.performance)return;const row=activeTestDetailRow,c=JSON.parse(row.dataset.performance);
     if(b.dataset.pfTab){currentTab=b.dataset.pfTab;performanceDetail(row,modelTestDetailProgress);return;}
     if(b.hasAttribute('data-pf-download')){const blob=new Blob([JSON.stringify({notice:'示例数据，非真实测试结果',config:c,results:c.finished?metricRows(c).map((r,i)=>({...r,slo:itemSlo(c,r,i)})):[]},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='performance-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return;}
@@ -16517,8 +16737,12 @@ const sceneFiles = (() => {
     templates.forEach(([name,kind,status,outcome],index)=>{
       const c={...read(),mode:kind,id:'performance-sample-'+index,phase:kind==='synthetic'?3:2,finished:status==='已完成',status,paused:status==='暂停',error:status==='错误',demoSloFailure:outcome==='partial'};
       c.acceptance.ttft.enabled=['partial','unknown'].includes(outcome);c.acceptance.tpot.enabled=['pass','fail'].includes(outcome);c.acceptance.tpot.metrics={avg:null,P50:null,P90:null,P99:outcome==='fail'?1:100};c.acceptance.success.enabled=outcome==='pass';
+      if(kind==='agentx')c.advanced={...readAdvanced(),address:demoService.endpoint,model:requestModelName(demoService),tokenizer:demoService.model};
       const row=addRow(c,{name,service:demoService.id});setTestRowStatus(row,status);setTestRowResult(row,verdict(c));
     });
+  }
+  if(location.hash==='#agentx'){
+    openNewTest(demoService?.id,{type:'性能测试',performance:{mode:'agentx'}});
   }
 })();
 
