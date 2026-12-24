@@ -1886,27 +1886,7 @@
       color: var(--text);
     }
 
-    #deploy .kv-cache-config { display: grid; gap: 16px; --kv-tier-label: 150px; }
-    #deploy .kv-cache-config .kv-tier-item .kv-tier-head {
-      display: grid;
-      grid-template-columns: var(--kv-tier-label) minmax(0, 1fr);
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 0;
-    }
-    #deploy .kv-tier-head .adv-title { color: var(--fg-2); font-weight: 500; }
-    #deploy .kv-tier-card {
-      margin: 12px 0 0;
-      padding: 20px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    #deploy .kv-tier-card .kv-offload-target {
-      grid-template-columns: minmax(128px, 160px) minmax(0, 1fr) !important;
-      gap: 16px 18px !important;
-      margin: 0;
-    }
+    #deploy .kv-cache-config { --kv-tier-label: 150px; }
     #deploy .kv-cache-config .kv-direct-form {
       grid-template-columns: var(--kv-tier-label) minmax(0, 1fr) !important;
       gap: 12px !important;
@@ -1919,87 +1899,8 @@
     #deploy .kv-direct-form .num-field { width: 100%; max-width: 400px; }
     #deploy .kv-offload-target > .field { display: contents; }
     #deploy .kv-offload-target .label { text-align: right; }
-    #deploy .kv-offload-target .num-field, #deploy .kv-offload-target .kv-check { grid-column: 2; }
-    #deploy .kv-tier-card .kv-offload-target .field > input,
-    #deploy .kv-tier-card .kv-offload-target .field > select,
-    #deploy .kv-tier-card .num-field { width: 100%; max-width: 400px; }
-    #deploy .kv-tier-card .kv-storage-control { display: grid; grid-column: 2; width: 100%; max-width: 400px; min-width: 0; }
-    #deploy .kv-tier-card .kv-pvc-picker { grid-template-columns: minmax(0, 1fr) 24px auto; }
-    #deploy .kv-pvc-picker [data-kv-pvc-refresh] { width: 24px; border: 0; background: transparent; }
-    #deploy .kv-pvc-picker [data-kv-pvc-create] { white-space: nowrap; }
-    #deploy .kv-tier-card .kv-storage-tabs { grid-column: 2; width: 100%; max-width: 400px; }
-    #deploy .kv-storage-tabs button { flex: 1; white-space: nowrap; }
-    #deploy .kv-storage-tabs button.active { color: var(--info); }
-
-    #deploy .kv-tier-card .kv-remote-modes, #deploy .kv-label-control { grid-column: 2; }
-    #deploy .kv-tier-card .kv-remote-modes { width: max-content; max-width: 100%; }
-    #deploy .kv-remote-panel { margin-top: 16px; }
-    #deploy .kv-label-control { display: grid; justify-items: start; gap: 6px; max-width: 500px; }
-    #deploy .kv-schedule-rows { display: grid; gap: 8px; width: 100%; }
-    #deploy .kv-label-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(116px, auto) minmax(0, 1fr) 24px; align-items: center; gap: 8px; }
-    #deploy .kv-label-row [data-kv-label-value], #deploy .kv-label-row [data-kv-label-number] { grid-column: 3; width: 100%; min-width: 0; }
-    #deploy .kv-label-row [data-kv-remove-row] { grid-column: 4; }
-    #deploy .kv-label-row select, #deploy .kv-node-table select, #deploy .kv-node-table td > input { width: 100%; min-width: 0; }
-    #deploy .kv-node-table { max-width: var(--kv-node-content-width); overflow-x: auto; margin-bottom: 8px; }
-    #deploy .kv-node-table table { width: 100%; min-width: 540px; table-layout: fixed; }
-    #deploy .kv-node-table th:nth-child(1) { width: 39%; }
-    #deploy .kv-node-table th:nth-child(2) { width: 24%; }
-    #deploy .kv-node-table td, #deploy .kv-node-table th { padding: 8px; }
-    #deploy .kv-node-table .num-field { max-width: none; }
-    #deploy .kv-node-capacity-control { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 8px; }
-    #deploy .kv-node-capacity-control .btn.text { width: 24px; height: 30px; font-size: 16px; }
-    #deploy .kv-remote-total { display: flex; gap: 10px 24px; flex-wrap: wrap; padding-top: 12px; margin-top: 14px; border-top: 1px solid var(--border-soft); }
-    #deploy .kv-remote-total strong { margin-left: 4px; }
-    #deploy .kv-remote-error { color: var(--red); margin: 8px 0 0; }
-    #deploy [data-kv-remote] { --kv-remote-field-offset: 0px; --kv-node-content-width: 640px; }
-    #deploy [data-kv-remote-panel="nodes"],
-    #deploy [data-kv-remote]:has(> [data-kv-remote-panel="nodes"]:not([hidden])) > :is(.kv-remote-total, .kv-remote-error) {
-      margin-inline-start: var(--kv-remote-field-offset);
-      max-width: var(--kv-node-content-width);
-    }
-    @media (min-width: 761px) {
-      #deploy [data-kv-remote] {
-        --kv-remote-label-width: 120px;
-        --kv-remote-column-gap: 10px;
-        --kv-remote-field-offset: calc(var(--kv-remote-label-width) + var(--kv-remote-column-gap));
-      }
-      #deploy .kv-tier-card[data-kv-remote] .kv-offload-target {
-        grid-template-columns: var(--kv-remote-label-width) minmax(0, 1fr) !important;
-        column-gap: var(--kv-remote-column-gap) !important;
-      }
-    }
-    @media (max-width: 760px) {
-      #deploy .kv-tier-card .kv-remote-modes, #deploy .kv-label-control { grid-column: auto; }
-    }
-    #deploy .kv-check { display: inline-flex; gap: 6px; align-items: center; min-height: 30px; cursor: pointer; }
-    #deploy .kv-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); }
-    #deploy .kv-advanced { margin-top: 0; }
-    #deploy .kv-advanced summary { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--fg-2); cursor: pointer; list-style: none; }
-    #deploy .kv-advanced summary::-webkit-details-marker { display: none; }
-    #deploy .kv-advanced summary::after { content: ""; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid var(--meta); }
-    #deploy .kv-advanced[open] summary::after { transform: rotate(90deg); }
-    #deploy .kv-advanced[open] summary { margin-bottom: 16px; }
+    #deploy .kv-offload-target .num-field { grid-column: 2; }
     #deploy .kv-cache-config .label-help { flex: none; }
-    .modal-shell.compact.kv-pvc-modal { width: min(660px, calc(100vw - 56px)); }
-    #kvPvcCreateForm .field {
-      display: grid;
-      grid-template-columns: 102px minmax(0, 1fr);
-      align-items: start;
-      gap: 10px;
-    }
-    #kvPvcCreateForm .field > .label { justify-content: flex-end; padding-top: 6px; margin: 0; }
-    #kvPvcCreateForm .radio-row { gap: 8px 18px; flex-wrap: wrap; }
-    #kvPvcCreateForm .radio-item { white-space: nowrap; }
-    #kvPvcCreateForm .kv-pvc-method-control .hint { margin: 3px 0 0; }
-    #kvPvcCreateForm .field > select,
-    #kvPvcCreateForm .field > input,
-    #kvPvcCreateForm .field > .num-field { max-width: 400px; }
-    @media (max-width: 540px) {
-      #kvPvcCreateForm .field { grid-template-columns: 1fr; gap: 5px; }
-      #kvPvcCreateForm .field > .label { justify-content: flex-start; padding-top: 0; }
-    }
-    #deploy .kv-offload-target input[readonly] { background: var(--bg-subtle); color: var(--meta); }
-
     #deploy .kv-offload-help::after {
       max-width: 360px;
       text-align: left;
@@ -7305,15 +7206,107 @@
 
 @media (max-width: 760px) {
   #deploy .kv-cache-config { --kv-tier-label: 134px; }
-  #deploy .kv-tier-card { margin-left: 0; padding: 16px; }
-  #deploy .kv-tier-card .kv-offload-target,
   #deploy .kv-cache-config .kv-direct-form { grid-template-columns: 1fr !important; gap: 8px !important; }
-  #deploy .kv-direct-form .field > input, #deploy .kv-direct-form .field > select, #deploy .kv-direct-form .hint, #deploy .kv-tier-card .kv-storage-control, #deploy .kv-tier-card .kv-storage-tabs { grid-column: auto; }
+  #deploy .kv-direct-form .field > input, #deploy .kv-direct-form .field > select, #deploy .kv-direct-form .hint { grid-column: auto; }
   #deploy .kv-offload-target .label { text-align: left; justify-content: flex-start; }
-  #deploy .kv-offload-target .num-field, #deploy .kv-offload-target .kv-check { grid-column: auto; }
+  #deploy .kv-offload-target .num-field { grid-column: auto; }
 }
   </style>
-  <link rel="stylesheet" href="performance.css">
+  <style>
+/* Performance UI is scoped to preserve existing functional tests. */
+.pf { --pf-blue: #226bdb; font-size: 13px; color: var(--fg); }
+.pf [hidden] { display:none !important; }
+.pf .pf-section { padding:20px; margin:16px 0; border:1px solid var(--border); background:var(--surface); border-radius:8px; }
+.pf h3 { font-size:14px; margin:0 0 14px; }
+.pf .pf-muted { color:var(--muted); line-height:1.7; margin:6px 0 12px; }
+.pf .pf-banner { background:#edf4ff; color:#28568e; border:1px solid #d1e2fc; border-radius:6px; padding:12px 16px; line-height:1.7; }
+.pf .pf-modes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.pf .pf-mode { text-align:left; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--surface); cursor:pointer; color:var(--fg); }
+.pf .pf-mode.active { border-color:var(--pf-blue); background:#f2f7ff; box-shadow:inset 0 0 0 1px var(--pf-blue); }
+.pf .pf-mode strong,.pf .pf-mode span { display:block; }
+.pf .pf-mode span { color:var(--muted); margin-top:8px; line-height:1.6; }
+.pf .pf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.pf label { display:grid; gap:7px; align-content:start; }
+.pf input,.pf select { width:100%; min-width:0; border:1px solid var(--border); border-radius:4px; padding:7px 9px; background:var(--surface); color:var(--fg); }
+.pf .pf-check { display:flex; align-items:center; gap:8px; margin:12px 0; }
+.pf input[type=checkbox] { width:auto; }
+.pf .pf-scroll { overflow:auto; }
+.pf table { width:100%; border-collapse:collapse; white-space:nowrap; font-size:12px; }
+.pf th { background:#f7f9fc; color:var(--muted); text-align:left; font-weight:500; }
+.pf th,.pf td { border-bottom:1px solid var(--border); padding:10px 8px; }
+.pf td input { min-width:80px; }
+.pf .pf-tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+.pf .pf-error { color:#c93636; line-height:1.6; }
+.pf .pf-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
+.pf .pf-stat { padding:16px; border:1px solid var(--border); border-radius:6px; }
+.pf .pf-stat strong { display:block; font-size:20px; margin-top:8px; }
+.pf pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f7f9fc; padding:16px; border-radius:6px; font-size:12px; line-height:1.8; }
+.pf .pf-bars { display:grid; gap:14px; }
+.pf .pf-bar { display:grid; grid-template-columns:100px 1fr 100px; align-items:center; gap:12px; }
+.pf .pf-bar-track { height:14px; background:#edf1f7; border-radius:3px; }
+.pf .pf-bar-fill { height:100%; background:#5087dd; border-radius:3px; }
+.pf details { margin-top:14px; }
+.pf summary { cursor:pointer; color:var(--pf-blue); padding:8px 0; }
+@media(max-width:800px){.pf .pf-grid,.pf .pf-modes{grid-template-columns:1fr}.pf .pf-stats{grid-template-columns:1fr 1fr}}
+
+.pf #pfError:empty { display: none; }
+.pf .pf-slo-item { border-top:1px solid var(--border); padding:10px 0 16px; }
+.pf .pf-four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.pf #pfTtftFields > label { max-width:260px; }
+.pf #pfSuccessFields { max-width:260px; }
+.pf #pfTtftRanges input { min-width:85px; }
+.pf #pfRangeError:empty { display:none; }
+.pf [data-pf-range-add] { margin-top:12px; }
+@media(max-width:800px){.pf .pf-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep scene actions visually separated without changing table layout. */
+.pf #pfScenes [data-pf-copy] + [data-pf-remove] { margin-left: 12px; }
+
+.pf #pfTtftRanges input:disabled { background: var(--bg-subtle, #f8fafc); color: var(--muted); cursor: not-allowed; }
+
+.pf #pfTpotFields input::placeholder { color: var(--meta, #999); opacity: 1; }
+.pf .pf-results-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:12px; }
+.pf .pf-results-heading h3 { margin:0; }
+.pf .pf-counts { display:flex; gap:16px; flex-wrap:wrap; padding:8px 0 16px; }
+.pf .pf-slo-note { display:block; white-space:normal; min-width:180px; max-width:300px; color:var(--muted); font-size:11px; line-height:1.6; margin-top:5px; }
+.pf .pf-column-picker { position:relative; margin:0; }
+.pf .pf-column-panel { position:absolute; right:0; top:100%; width:340px; max-height:420px; overflow:auto; padding:16px; z-index:30; border:1px solid var(--border); border-radius:8px; background:var(--surface); box-shadow:0 6px 20px #20354826; }
+.pf .pf-result-table { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+.pf .pf-result-table th { position:sticky; top:0; }
+.pf .pf-result-table td:first-child { min-width:210px; }
+.pf .pf-result-table td,.pf .pf-result-table th { padding:12px; }
+.pf .pf-input-breakdown { display:block; color:var(--muted); font-size:11px; line-height:1.7; margin-top:4px; font-weight:400; }
+.pf .pf-result-table td:first-child { min-width:220px; }
+.pf .pf-result-table td:nth-child(2) { min-width:90px; }
+.pf .pf-result-actions { display:flex; align-items:center; gap:12px; }
+.pf-config-dialog { width:min(880px,calc(100vw - 48px)); max-height:85vh; overflow:auto; box-sizing:border-box; border:1px solid var(--border); border-radius:10px; padding:24px; background:var(--surface); box-shadow:0 12px 48px #20354833; }
+.pf-config-dialog::backdrop { background:rgb(15 23 42 / 35%); }
+.pf .pf-config-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:20px 0; }
+.pf .pf-config-grid dt { color:var(--muted); margin-bottom:6px; }
+.pf .pf-config-grid dd { margin:0; }
+.pf .pf-config-footer { display:flex; justify-content:flex-end; margin-top:24px; }
+
+#modelTestResultSummary .pf-summary-note { display:block; color:var(--muted); font-size:12px; line-height:1.6; margin-top:6px; }
+
+.pf .pf-scene-method, .pf .pf-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.pf .pf-scene-method { margin-bottom: 16px; font-weight: 600; }
+.pf .pf-scene-method .segmented button.active { color: var(--pf-blue); }
+.pf .pf-import-actions { padding: 16px; background: var(--bg-subtle); border: 1px dashed var(--border-soft); border-radius: 6px; }
+.pf .pf-import-actions .pf-muted { margin: 0; font-size: 12px; }
+.pf #pfDownloadTemplate { margin-left: auto; }
+.pf #pfImportStatus:not(:empty) { margin: 12px 0; overflow-wrap: anywhere; }
+.pf #pfImportPreview { max-height: 320px; }
+.pf #pfImportPreview th { position: sticky; top: 0; }
+@media (max-width: 540px) {
+  .pf .pf-scene-method .segmented button { padding: 0 8px; }
+}
+
+</style>
 </head>
 <body>
   <header class="global-topbar" data-od-id="topbar">
@@ -8006,8 +7999,7 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                       <div class="adv-acc-panel" id="adv-kv-offload-panel" hidden="">
                       <div class="kv-cache-config" data-kv-config>
                         <div class="form-grid kv-offload-target kv-direct-form">
-                        <label class="field"><span class="label"><span class="required">*</span> Redis 实例 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="Redhare 使用 Redis 保存 KV 缓存的位置、有效期等元数据，并通过 Redis 自动发现 Cache Node。" aria-label="Redis 实例说明">?</i></span><input data-kv-field="redis" value="redhare-kvcache-prod" required></label>
-                        <label class="field"><span class="label">缓存有效期 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="每个 Redhare 缓存对象的默认有效期，单位为分钟。到期后可被清理；容量不足也可能提前淘汰。" aria-label="缓存有效期说明">?</i></span><span class="num-field"><input type="number" data-kv-field="ttl" min="1" value="30" required><span class="num-unit">分钟</span></span></label>
+                        <label class="field"><span class="label"><span class="required">*</span> Redis 实例 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="Redhare 使用 Redis 保存 KV 缓存的位置、有效期等元数据。" aria-label="Redis 实例说明">?</i></span><input data-kv-field="redis" value="redhare-kvcache-prod" required></label>
                           <label class="field"><span class="label"><span class="required">*</span> 每卡本地缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="配置每张 GPU 卡可卸载到本地 CPU 内存中的 KV 缓存容量。本地内存通常比远程内存和磁盘提供更快的缓存访问速度。配置容量 × 单实例 GPU 卡数应小于单实例内存，并为推理运行预留足够空间。" aria-label="每卡本地缓存说明">?</i></span>
                             <span class="num-field">
                               <input id="kvLocalCacheCapacityInput" data-kv-field="localCapacity" type="number" min="1" step="1" inputmode="numeric" value="16" required>
@@ -8015,119 +8007,6 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                             </span>
                           </label>
                         </div>
-                        <section class="kv-tier-item" data-adv="">
-                          <div class="nest-head kv-tier-head"><span class="adv-title">跨节点CPU内存缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="启用后允许推理 Worker 将本地 CPU 内存无法容纳的 KV 缓存放置到已发现的远程 Cache Node。" aria-label="跨节点CPU内存缓存说明">?</i></span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="跨节点CPU内存缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-field="remote"><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
-                          <div class="nest nest--compact kv-tier-card" data-adv-body="" data-kv-remote hidden>
-                            <div class="form-grid kv-offload-target">
-                              <div class="field">
-                                <span class="label">调度方式</span>
-                                <span class="segmented kv-remote-modes" role="group" aria-label="Cache Node 调度方式">
-                                  <button type="button" class="active" data-kv-remote-mode="labels" aria-pressed="true">按节点标签调度</button>
-                                  <button type="button" data-kv-remote-mode="nodes" aria-pressed="false">指定节点部署</button>
-                                </span>
-                                <input type="hidden" data-kv-field="remoteMode" value="labels">
-                              </div>
-                            </div>
-                            <div class="kv-remote-panel" data-kv-remote-panel="labels">
-                              <div class="form-grid kv-offload-target">
-                                <div class="field">
-                                  <span class="label">节点标签</span>
-                                  <div class="kv-label-control">
-                                    <div class="kv-schedule-rows" data-kv-label-rows></div>
-                                    <button type="button" class="btn text" data-kv-add-row="labels">+ 添加匹配条件</button>
-                                  </div>
-                                </div>
-                                <label class="field"><span class="label">部署节点数 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="平台从匹配标签且容量充足的节点中选择指定数量的部署目标，并为每个目标至少分配一个实例。" aria-label="部署节点数说明">?</i></span><input data-kv-field="remoteNodeCount" type="number" min="1" value="3" aria-describedby="kvMatchedNodesHint" required></label>
-                                <p class="hint" id="kvMatchedNodesHint">匹配节点数：<output data-kv-matched-count>0 个</output></p>
-                                <label class="field"><span class="label">Cache Node 总实例数</span><input data-kv-field="remoteReplicas" type="number" min="1" value="6" required></label>
-                                <label class="field"><span class="label">单实例缓存容量</span><span class="num-field"><input data-kv-field="remoteCapacity" type="number" min="1" value="128" required><span class="num-unit">GiB</span></span></label>
-                              </div>
-                            </div>
-                            <div class="kv-remote-panel" data-kv-remote-panel="nodes" hidden>
-                              <div class="kv-node-table">
-                                <table>
-                                  <thead><tr><th>节点</th><th>Cache Node 实例数</th><th>单实例缓存容量</th></tr></thead>
-                                  <tbody data-kv-node-rows></tbody>
-                                </table>
-                              </div>
-                              <button type="button" class="btn text" data-kv-add-row="nodes">+ 添加节点</button>
-                            </div>
-                            <div class="kv-remote-total" role="status">
-                              <span>部署节点数 <strong data-kv-total-nodes>3 个</strong></span>
-                              <span>Cache Node 总实例数 <strong data-kv-total-replicas>6 个</strong></span>
-                              <span>总缓存容量 <strong data-kv-total-capacity>768 GiB</strong></span>
-                            </div>
-                            <p class="kv-remote-error" data-kv-remote-error role="alert" hidden></p>
-                            <template data-kv-label-template>
-                              <div class="kv-label-row" data-kv-label-row>
-                                <select data-kv-label-key aria-label="节点标签键" required></select>
-                                <select data-kv-label-operator aria-label="节点标签操作符">
-                                  <option>In</option><option>NotIn</option><option>Exists</option><option>DoesNotExist</option><option>Gt</option><option>Lt</option>
-                                </select>
-                                <select data-kv-label-value aria-label="节点标签值" required></select>
-                                <input type="number" step="1" data-kv-label-number aria-label="节点标签比较值" placeholder="请输入整数" hidden>
-                                <button type="button" class="btn text" data-kv-remove-row aria-label="删除匹配条件">×</button>
-                              </div>
-                            </template>
-                            <template data-kv-node-template>
-                              <tr data-kv-node-row>
-                                <td><select data-kv-node-name aria-label="部署节点" required></select></td>
-                                <td><input data-kv-node-replicas aria-label="节点实例数" type="number" min="1" value="1" required></td>
-                                <td>
-                                  <div class="kv-node-capacity-control">
-                                    <span class="num-field"><input data-kv-node-capacity aria-label="节点单实例缓存容量" type="number" min="1" value="128" required><span class="num-unit">GiB</span></span>
-                                    <button type="button" class="btn text" data-kv-remove-row aria-label="删除节点" title="删除节点">×</button>
-                                  </div>
-                                </td>
-                              </tr>
-                            </template>
-                          </div>
-                        </section>
-                        <section class="kv-tier-item" data-adv="">
-                          <div class="nest-head kv-tier-head"><span class="adv-title">存储缓存 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="启用后可将缓存进一步放置到本地 SSD 或共享文件系统，增加可用缓存容量。" aria-label="存储缓存说明">?</i></span><span class="switch-row"><button type="button" class="switch" role="switch" aria-checked="false" aria-label="存储缓存" data-dao="switch" data-switch="" data-switch-wording="enable" data-kv-cold-toggle=""><span class="switch-knob" aria-hidden="true"></span></button><span class="switch-text">未启用</span></span></div>
-                          <div class="nest nest--compact kv-tier-card" data-adv-body="" data-kv-cold hidden>
-                            <div class="form-grid kv-offload-target">
-                              <div class="field">
-                                <span class="label">存储类型 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="选择本地 SSD/NVMe 或共享文件系统作为存储缓存。同一 Redhare 客户端只能启用一种存储缓存类型。" aria-label="存储类型说明">?</i></span>
-                                <span class="segmented kv-storage-tabs" role="tablist" aria-label="存储类型">
-                                  <button type="button" role="tab" class="active" data-kv-storage-tab="local" aria-selected="true">本地 SSD / NVMe</button>
-                                  <button type="button" role="tab" data-kv-storage-tab="shared" aria-selected="false" tabindex="-1">共享文件系统</button>
-                                </span>
-                                <input type="hidden" data-kv-field="cold" value="none">
-                              </div>
-                                <div class="field">
-                                  <span class="label">数据卷声明（PVC） <i class="label-help kv-offload-help" tabindex="0" data-tooltip="选择当前命名空间中符合存储类型的 PVC，用于存储缓存数据。所选 PVC 的访问模式必须为 RWX（ReadWriteMany）。" aria-label="数据卷声明说明">?</i><span class="required">*</span></span>
-                                  <div class="kv-storage-control">
-                                    <div class="select-refresh-row kv-pvc-picker">
-                                      <select data-kv-field="existingPvc" aria-label="数据卷声明（PVC）" required><option value="" disabled hidden>请选择数据卷声明</option><option value="kv-cache-local-nvme" data-kv-pvc-type="local" data-access-mode="ReadWriteMany" data-capacity="1024">kv-cache-local-nvme</option><option value="kv-cache-shared" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany" data-capacity="1024">kv-cache-shared</option></select>
-                                      <button type="button" class="field-icon-button" aria-label="刷新可选 PVC" title="刷新可选 PVC" data-kv-pvc-refresh><span class="field-refresh-icon" aria-hidden="true">↻</span></button>
-                                      <button type="button" class="btn text" aria-haspopup="dialog" data-kv-pvc-create>创建数据卷声明</button>
-                                    </div>
-                                  </div>
-                                </div>
-                                <label class="field">
-                                  <span class="label">容器路径（mountPath） <span class="required">*</span></span>
-                                  <span class="kv-storage-control">
-                                    <input data-kv-field="mountPath" value="/mnt/kv-cache" placeholder="请输入挂载路径，例如：/tmp" required pattern="/.*">
-                                  </span>
-                                </label>
-                                <label class="field" data-kv-shared hidden><span class="label">存储访问方式 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="共享文件系统支持 POSIX 或 GDS。GDS 需要运行环境及 Redhare 构建支持。" aria-label="存储访问方式说明">?</i></span><select data-kv-field="backend"><option value="posix">POSIX</option><option value="gds">GDS</option></select></label>
-                                <label class="field"><span class="label"><span class="required">*</span> 缓存容量上限 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="本地 SSD 为目录池内所有 Worker 共享的逻辑容量上限；共享文件系统由 Cleaner 按该上限进行清理。" aria-label="缓存容量上限说明">?</i></span><span class="num-field"><input data-kv-field="coldCapacity" type="number" min="1" value="800" required><span class="num-unit">Gi</span></span></label>
-                                <p class="hint" data-kv-storage-hint></p>
-                                <label class="field"><span class="label">缓存清理周期 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="本地磁盘或共享文件系统的 Cleaner 定期清理间隔，单位为秒。" aria-label="缓存清理周期说明">?</i></span><span class="num-field"><input type="number" data-kv-field="cleanInterval" min="1" value="5" required><span class="num-unit">秒</span></span></label>
-                            </div>
-                          </div>
-                        </section>
-                        <details class="kv-advanced">
-                          <summary>高级配置</summary>
-                          <div class="form-grid kv-offload-target kv-direct-form">
-                          <label class="field"><span class="label">传输协议 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="Redhare 节点间数据传输协议。NIXL 用于受支持的高性能传输环境，TCP 用于通用网络传输。" aria-label="传输协议说明">?</i></span><select data-kv-field="transport"><option value="nixl">NIXL</option><option value="tcp">TCP</option></select></label>
-                          <label class="field"><span class="label">热副本容量上限比例 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="本地 CPU 内存缓存中，允许存储缓存读回副本占用的最大容量比例。0% 表示不保留读回副本。" aria-label="热副本容量上限比例说明">?</i></span><span class="num-field"><input type="number" data-kv-field="hotFraction" min="0" max="100" value="20" required><span class="num-unit">%</span></span></label>
-                          <label class="field"><span class="label">存储缓存回填读取次数 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="同一存储缓存对象至少被读取多少次后，才有资格在本地 CPU 内存中保留热副本；实际回填还受容量和准入策略限制。" aria-label="存储缓存回填读取次数说明">?</i></span><input data-kv-field="hotReads" type="number" min="1" value="2" required></label>
-                          <label class="field"><span class="label">缓存块聚合因子 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="将多少个连续的 vLLM KV 块聚合为一个 Redhare 缓存对象。更大的值增加传输粒度，也会降低前缀匹配粒度。" aria-label="缓存块聚合因子说明">?</i></span><input data-kv-field="aggregation" type="number" min="1" value="1" required></label>
-                          <label class="field"><span class="label">异步加载 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="开启后，允许异步加载外部 KV 缓存，以便与部分推理计算重叠。" aria-label="异步加载说明">?</i></span><span class="kv-check"><input data-kv-field="async" type="checkbox" checked> 启用</span></label>
-                          </div>
-                        </details>
                       </div>
                       </div>
                     </div>
@@ -9644,48 +9523,6 @@ llm-d-modelservice:
           </div>
         </section>
 
-        <section id="kvPvcCreateModal" class="modal" aria-hidden="true">
-          <div class="modal-backdrop" data-close-modal=""></div>
-          <div class="modal-shell compact kv-pvc-modal" role="dialog" aria-modal="true" aria-labelledby="kvPvcCreateTitle">
-            <div class="modal-head">
-              <h1 id="kvPvcCreateTitle">创建 PVC</h1>
-              <button class="btn" type="button" data-close-modal="">关闭</button>
-            </div>
-            <form id="kvPvcCreateForm">
-              <div class="form-grid">
-                <label class="field wide"><span class="label"><span class="required">*</span> PVC 名称</span><input name="claimName" placeholder="请输入 PVC 名称" required maxlength="253" pattern="[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)*"></label>
-                <div class="field wide kv-pvc-method">
-                  <span class="label" id="kvPvcMethodLabel">创建方式 <span class="required">*</span></span>
-                  <div class="kv-pvc-method-control">
-                    <div class="radio-row" role="radiogroup" aria-labelledby="kvPvcMethodLabel" aria-describedby="kvPvcMethodHint">
-                      <label class="radio-item"><input type="radio" name="sourceType" value="sc" checked> 使用存储池 (SC)</label>
-                      <label class="radio-item"><input type="radio" name="sourceType" value="pv"> 使用数据卷 (PV)</label>
-                    </div>
-                    <p class="hint" id="kvPvcMethodHint">从已有存储池动态创建数据卷声明，并设置申请容量。</p>
-                  </div>
-                </div>
-                <label class="field wide">
-                  <span class="label"><span data-kv-pvc-source-label>存储池</span> <span class="required">*</span></span>
-                  <select name="sourceName" required>
-                    <option value="" disabled selected>请选择存储池</option>
-                    <option value="local-nvme" data-source-type="sc" data-kv-pvc-type="local" data-access-mode="ReadWriteMany">local-nvme</option>
-                    <option value="shared-nfs" data-source-type="sc" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany">shared-nfs</option>
-                    <option value="cephfs" data-source-type="sc" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany">cephfs</option>
-                    <option value="kv-cache-nvme-pv" data-source-type="pv" data-kv-pvc-type="local" data-access-mode="ReadWriteMany" hidden>kv-cache-nvme-pv</option>
-                    <option value="kv-cache-shared-pv" data-source-type="pv" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany" hidden>kv-cache-shared-pv</option>
-                  </select>
-                </label>
-                <label class="field wide"><span class="label">容量 <span class="required">*</span></span><span class="num-field"><input name="capacity" type="number" min="1" value="1024" required><span class="num-unit">Gi</span></span></label>
-                <label class="field wide"><span class="label">访问模式</span><input name="accessMode" value="ReadWriteMany (RWX)" disabled></label>
-              </div>
-              <div class="footer-actions">
-                <button class="btn" type="button" data-close-modal="">取消</button>
-                <button class="btn primary" type="submit">创建</button>
-              </div>
-            </form>
-          </div>
-        </section>
-
         <section id="scaleServiceModal" class="modal" aria-hidden="true">
           <div class="modal-backdrop" data-close-modal=""></div>
           <div class="modal-shell compact update-modal" role="dialog" aria-modal="true" aria-labelledby="scaleServiceTitle">
@@ -10334,7 +10171,6 @@ llm-d-modelservice:
     const serviceConfigDrafts = new Map();
     const serviceYamlDrafts = new Map();
     const roleAdvancedStates = {};
-    const createdKvPvcs = new Map();
     function normalizeSharedAdvancedOrder() {
       const stack = resourceAdvanced?.querySelector(".advanced-stack");
       if (!stack) return;
@@ -14054,186 +13890,6 @@ spec:
       };
     }
 
-    const kvCacheNodes = [
-      { name: "cpu-node-01", hostname: "cpu-node-01", pool: "cpu-cache", zone: "zone-a", memory: 512 },
-      { name: "cpu-node-02", hostname: "cpu-node-02", pool: "cpu-cache", zone: "zone-a", memory: 384 },
-      { name: "cpu-node-03", hostname: "cpu-node-03", pool: "cpu-cache", zone: "zone-b", memory: 512 },
-      { name: "cpu-node-04", hostname: "cpu-node-04", pool: "cpu-cache", zone: "zone-b", memory: 256 },
-      { name: "cpu-node-05", hostname: "cpu-node-05", pool: "cpu-cache", zone: "zone-c", memory: 256 },
-      { name: "cpu-node-06", hostname: "cpu-node-06", pool: "general", zone: "zone-c", memory: 192 }
-    ];
-    const kvNodeLabels = {
-      "node-pool": "pool",
-      "topology.kubernetes.io/zone": "zone",
-      "kubernetes.io/hostname": "hostname",
-      "cache-memory-gib": "memory"
-    };
-    const kvInstanceOverhead = 8;
-
-    function setKvLabelValues(row, value) {
-      const key = row.querySelector("[data-kv-label-key]").value;
-      const select = row.querySelector("[data-kv-label-value]");
-      const choices = [...new Set(kvCacheNodes.map(node => String(node[kvNodeLabels[key]])))];
-      select.replaceChildren(...choices.map(choice => new Option(choice, choice)));
-      if (choices.includes(value)) select.value = value;
-    }
-
-    function kvLabelValueKind(operator) {
-      if (operator === "Exists" || operator === "DoesNotExist") return "presence";
-      return operator === "Gt" || operator === "Lt" ? "number" : "label";
-    }
-
-    function syncKvLabelOperator(row) {
-      const kind = kvLabelValueKind(row.querySelector("[data-kv-label-operator]").value);
-      const select = row.querySelector("[data-kv-label-value]");
-      const number = row.querySelector("[data-kv-label-number]");
-      select.hidden = kind !== "label";
-      select.required = !select.hidden;
-      number.hidden = kind !== "number";
-      number.required = !number.hidden;
-    }
-
-    function addKvScheduleRow(config, mode, values = {}) {
-      const labels = mode === "labels";
-      const template = config.querySelector(labels ? "[data-kv-label-template]" : "[data-kv-node-template]");
-      const row = template.content.firstElementChild.cloneNode(true);
-      if (labels) {
-        const key = row.querySelector("[data-kv-label-key]");
-        key.replaceChildren(...Object.keys(kvNodeLabels).map(label => new Option(label, label)));
-        key.value = values.key || "node-pool";
-        const operator = values.operator || "In";
-        row.querySelector("[data-kv-label-operator]").value = operator;
-        setKvLabelValues(row, values.value || "cpu-cache");
-        if (kvLabelValueKind(operator) === "number") row.querySelector("[data-kv-label-number]").value = values.value ?? "";
-        syncKvLabelOperator(row);
-      } else {
-        const node = row.querySelector("[data-kv-node-name]");
-        node.add(new Option("请选择节点", ""));
-        kvCacheNodes.forEach(item => node.add(new Option(`${item.name} · ${item.memory} GiB 可用`, item.name)));
-        node.value = values.name || "";
-        row.querySelector("[data-kv-node-replicas]").value = values.replicas ?? 1;
-        row.querySelector("[data-kv-node-capacity]").value = values.capacity ?? 128;
-      }
-      const container = config.querySelector(labels ? "[data-kv-label-rows]" : "[data-kv-node-rows]");
-      row.querySelectorAll("select, input").forEach(control => control.classList.add(control.tagName === "SELECT" ? "mini-select" : "mini-input"));
-      if (config.closest(".is-template-locked")) {
-        row.querySelectorAll("select, input, button").forEach(control => control.disabled = true);
-      }
-      container.append(row);
-      return row;
-    }
-
-    function readKvScheduleRows(config) {
-      return {
-        labelConditions: [...config.querySelectorAll("[data-kv-label-row]")].map(row => {
-          const operator = row.querySelector("[data-kv-label-operator]").value;
-          const kind = kvLabelValueKind(operator);
-          const value = kind === "presence" ? "" : row.querySelector(kind === "number" ? "[data-kv-label-number]" : "[data-kv-label-value]").value;
-          return { key: row.querySelector("[data-kv-label-key]").value, operator, value };
-        }),
-        nodePlacements: [...config.querySelectorAll("[data-kv-node-row]")].map(row => ({
-          name: row.querySelector("[data-kv-node-name]").value,
-          replicas: row.querySelector("[data-kv-node-replicas]").value,
-          capacity: row.querySelector("[data-kv-node-capacity]").value
-        }))
-      };
-    }
-
-    function isKvLabelInteger(value) {
-      return value !== "" && Number.isSafeInteger(Number(value));
-    }
-
-    function matchesKvNodeLabel(node, {key, operator = "In", value}) {
-      const label = node[kvNodeLabels[key]];
-      switch (operator) {
-        case "Exists": return label != null;
-        case "DoesNotExist": return label == null;
-        case "NotIn": return label == null || String(label) !== value;
-        case "Gt":
-        case "Lt":
-          if (label == null || !/^-?\d+$/.test(String(label)) || !isKvLabelInteger(value)) return false;
-          return operator === "Gt" ? Number(label) > Number(value) : Number(label) < Number(value);
-        default: return label != null && String(label) === value;
-      }
-    }
-
-    function kvScheduleSummary(fields, rows) {
-      const positive = value => Number.isSafeInteger(Number(value)) && Number(value) > 0;
-      const matched = kvCacheNodes.filter(node => rows.labelConditions.every(condition => matchesKvNodeLabel(node, condition)));
-      let error = "";
-      if (fields.remoteMode.value === "labels") {
-        const nodes = Number(fields.remoteNodeCount.value);
-        const replicas = Number(fields.remoteReplicas.value);
-        const capacity = Number(fields.remoteCapacity.value);
-        if (rows.labelConditions.some(({operator, value}) => kvLabelValueKind(operator) === "number" && !isKvLabelInteger(value))) {
-          error = "Gt 和 Lt 操作符需要输入整数。";
-        } else if (![nodes, replicas, capacity].every(positive)) error = "请输入大于 0 的整数。";
-        else if (nodes > matched.length) error = "部署节点数不能超过匹配节点数。";
-        else if (replicas < nodes) error = "总实例数不能少于部署节点数。";
-        else {
-          const slots = matched.map(node => Math.floor(node.memory / (capacity + kvInstanceOverhead)))
-            .filter(count => count > 0).sort((a, b) => b - a).slice(0, nodes);
-          if (slots.length < nodes || slots.reduce((sum, count) => sum + count, 0) < replicas) {
-            error = "匹配节点的可用内存不足，请调整部署规模或单实例容量。";
-          }
-        }
-        return { matched: matched.length, nodes, replicas, capacity: replicas * capacity, error };
-      }
-      const selected = new Set();
-      let replicas = 0;
-      let capacity = 0;
-      for (const placement of rows.nodePlacements) {
-        const node = kvCacheNodes.find(item => item.name === placement.name);
-        const count = Number(placement.replicas);
-        const size = Number(placement.capacity);
-        if (!node) error ||= "请选择每行的部署节点。";
-        else if (selected.has(node.name)) error ||= "同一节点只能选择一次。";
-        else if (!positive(count) || !positive(size)) error ||= "实例数和单实例容量必须为正整数。";
-        else {
-          selected.add(node.name);
-          replicas += count;
-          capacity += count * size;
-          if (count * (size + kvInstanceOverhead) > node.memory) {
-            error ||= `${node.name} 的可用内存不足。缓存和运行开销共需 ${count * (size + kvInstanceOverhead)} GiB，可用 ${node.memory} GiB。`;
-          }
-        }
-      }
-      return { matched: matched.length, nodes: rows.nodePlacements.length, replicas, capacity, error };
-    }
-
-    function syncKvRemoteSchedule(config, fields) {
-      if (!config.querySelector("[data-kv-label-row]")) addKvScheduleRow(config, "labels");
-      if (!config.querySelector("[data-kv-node-row]")) addKvScheduleRow(config, "nodes");
-      const mode = fields.remoteMode.value;
-      config.querySelectorAll("[data-kv-remote-mode]").forEach(button => {
-        const active = button.dataset.kvRemoteMode === mode;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", String(active));
-      });
-      config.querySelectorAll("[data-kv-remote-panel]").forEach(panel => panel.hidden = panel.dataset.kvRemotePanel !== mode);
-      const rows = readKvScheduleRows(config);
-      const summary = kvScheduleSummary(fields, rows);
-      const selected = new Set(rows.nodePlacements.map(row => row.name).filter(Boolean));
-      config.querySelectorAll("[data-kv-node-row]").forEach((row, index) => {
-        const { name } = rows.nodePlacements[index];
-        const node = row.querySelector("[data-kv-node-name]");
-        for (const option of node.options) option.disabled = option.value !== name && selected.has(option.value);
-      });
-      for (const type of ["label", "node"]) {
-        const group = [...config.querySelectorAll(`[data-kv-${type}-row]`)];
-        group.forEach(row => row.querySelector("[data-kv-remove-row]").hidden = group.length === 1);
-      }
-      config.querySelector("[data-kv-add-row='nodes']").hidden = rows.nodePlacements.length >= kvCacheNodes.length;
-      config.querySelector("[data-kv-matched-count]").textContent = `${summary.matched} 个`;
-      config.querySelector("[data-kv-total-nodes]").textContent = `${summary.nodes} 个`;
-      config.querySelector("[data-kv-total-replicas]").textContent = `${summary.replicas} 个`;
-      config.querySelector("[data-kv-total-capacity]").textContent = `${summary.capacity} GiB`;
-      const error = config.querySelector("[data-kv-remote-error]");
-      error.textContent = summary.error;
-      error.hidden = !summary.error;
-      return summary.error;
-    }
-
     function kvCacheYaml(cache) {
       if (!cache) return "";
       if (!cache.enabled) return "\n  kvCacheOffload:\n    enabled: false";
@@ -14244,48 +13900,8 @@ spec:
         "    enabled: true",
         `    redisInstance: ${quote(cache.redis)}`,
         "    connectorExtraConfig:",
-        `      capacity_bytes: ${quote(cache.localCapacity + cache.localUnit + "B")}`,
-        `      default_ttl_ms: ${Number(cache.ttl) * 60000}`,
-        `      transport: ${quote(cache.transport)}`,
-        `      enable_remote_dram: ${cache.remote}`,
-        `      hot_cache_fraction: ${Number(cache.hotFraction) / 100}`,
-        `      hot_cache_min_shared_fs_reads: ${Number(cache.hotReads)}`,
-        `      block_aggregation_factor: ${Number(cache.aggregation)}`,
-        `      load_async: ${cache.async}`
+        `      capacity_bytes: ${quote(cache.localCapacity + cache.localUnit + "B")}`
       ];
-      if (cache.cold === "local") {
-        lines.push(`      local_disk_dirs: [${quote(cache.mountPath)}]`, `      local_disk_capacity_bytes: ${quote(cache.coldCapacity + "GiB")}`);
-      } else if (cache.cold === "shared") {
-        lines.push(`      shared_fs_root: ${quote(cache.mountPath)}`, `      shared_fs_backend: ${quote(cache.backend)}`);
-      }
-      if (cache.remote) {
-        lines.push("    cacheNode:");
-        if (cache.remoteMode === "nodes") {
-          lines.push("      placement: explicitNodes", "      nodes:");
-          for (const node of cache.nodePlacements) {
-            const hostname = kvCacheNodes.find(item => item.name === node.name)?.hostname || "";
-            lines.push(`        - node: ${quote(node.name)}`, "          nodeSelector:",
-              `            kubernetes.io/hostname: ${quote(hostname)}`,
-              `          replicas: ${Number(node.replicas)}`, `          capacity: ${quote(node.capacity + "GiB")}`);
-          }
-        } else {
-          lines.push("      placement: nodeLabels", `      nodeCount: ${Number(cache.remoteNodeCount || 1)}`,
-            `      replicas: ${Number(cache.remoteReplicas)}`, `      capacity: ${quote(cache.remoteCapacity + "GiB")}`, "      matchExpressions:");
-          for (const {key, operator = "In", value} of cache.labelConditions || [{key: "node-pool", value: "cpu-cache"}]) {
-            const kind = kvLabelValueKind(operator);
-            lines.push(`        - key: ${quote(key)}`, `          operator: ${operator}`);
-            if (kind !== "presence") {
-              const operand = kind === "number" && isKvLabelInteger(value) ? String(Number(value)) : value;
-              lines.push(`          values: [${quote(operand)}]`);
-            }
-          }
-        }
-      }
-      if (cache.cold !== "none") {
-        lines.push("    pvc:", "      create: false", `      claimName: ${quote(cache.existingPvc)}`, `      mountPath: ${quote(cache.mountPath)}`);
-        lines.push("    cleaner:", `      intervalSeconds: ${Number(cache.cleanInterval)}`);
-        if (cache.cold === "shared") lines.push(`      capacityBytes: ${quote(cache.coldCapacity + "GiB")}`);
-      }
       return "\n" + lines.join("\n");
     }
 
@@ -14393,248 +14009,34 @@ llm-d-modelservice:
       return Object.fromEntries([...config?.querySelectorAll("[data-kv-field]") || []].map(field => [field.dataset.kvField, field]));
     }
 
-    function setKvTierSwitch(button, enabled) {
-      button.classList.toggle("is-checked", enabled);
-      button.setAttribute("aria-checked", String(enabled));
-      button.parentElement.querySelector(".switch-text").textContent = enabled ? "启用" : "未启用";
-    }
-
-    function syncKvPvcOptions(select) {
-      for (const claim of createdKvPvcs.values()) {
-        if ([...select.options].some(option => option.value === claim.name)) continue;
-        const option = new Option(claim.name, claim.name);
-        option.dataset.kvPvcType = claim.type;
-        option.dataset.capacity = String(claim.capacity);
-        option.dataset.accessMode = "ReadWriteMany";
-        select.add(option);
-      }
-    }
-
-    function syncKvCacheConfig() {
-      const config = document.querySelector("[data-kv-config]");
-      if (!config) return;
-      const fields = kvCacheFields();
-      const coldToggle = config.querySelector("[data-kv-cold-toggle]");
-      const remoteEnabled = fields.remote.classList.contains("is-checked");
-      const coldEnabled = coldToggle.classList.contains("is-checked");
-      config.querySelector("[data-kv-remote]").hidden = !remoteEnabled;
-      config.querySelector("[data-kv-cold]").hidden = !coldEnabled;
-      if (coldEnabled && fields.cold.value === "none") {
-        fields.cold.value = config.dataset.kvLastCold || "local";
-      }
-      if (!coldEnabled) {
-        if (fields.cold.value !== "none") config.dataset.kvLastCold = fields.cold.value;
-        fields.cold.value = "none";
-      }
-      const cold = fields.cold.value;
-      const shared = cold === "shared";
-      if (coldEnabled) config.dataset.kvLastCold = cold;
-      config.querySelectorAll("[data-kv-storage-tab]").forEach(tab => {
-        const active = tab.dataset.kvStorageTab === (coldEnabled ? cold : config.dataset.kvLastCold || "local");
-        tab.classList.toggle("active", active);
-        tab.setAttribute("aria-selected", String(active));
-        tab.tabIndex = active ? 0 : -1;
-      });
-      config.querySelectorAll("[data-kv-shared]").forEach(row => row.hidden = !shared);
-      syncKvPvcOptions(fields.existingPvc);
-      if (cold !== "none") {
-        const select = fields.existingPvc;
-        for (const option of select.options) option.hidden = option.dataset.kvPvcType !== cold || option.dataset.accessMode !== "ReadWriteMany";
-        if (!select.selectedOptions[0] || select.selectedOptions[0].hidden) {
-          select.value = [...select.options].find(option => !option.hidden)?.value || "";
-        }
-        const capacity = select.selectedOptions[0]?.dataset.capacity;
-        config.querySelector("[data-kv-storage-hint]").textContent = capacity ? `所选 PVC 容量：${capacity} Gi` : "";
-        if (config.dataset.kvCold !== cold) fields.cleanInterval.value = shared ? "60" : "5";
-      }
-      if (coldEnabled) config.dataset.kvCold = cold;
-      syncKvRemoteSchedule(config, fields);
-    }
-
     function readKvCacheConfig() {
       const panel = document.querySelector("#adv-kv-offload");
       if (!panel || resourceAdvanced.hidden || panel.closest(".is-command-config")) return null;
       const fields = kvCacheFields();
       return {
         enabled: true,
-        ...readKvScheduleRows(panel.querySelector("[data-kv-config]")),
-        ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [
-          key, field.matches("[role='switch']") ? field.classList.contains("is-checked") : field.type === "checkbox" ? field.checked : field.value
-        ]))
+        ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value]))
       };
     }
 
     function restoreKvCacheConfig(values) {
-      const panel = document.querySelector("#adv-kv-offload");
-      if (!panel) return;
-      const fields = kvCacheFields();
-      syncKvPvcOptions(fields.existingPvc);
-      for (const [key, field] of Object.entries(fields)) {
-        if (values[key] == null) continue;
-        if (field.matches("[role='switch']")) setKvTierSwitch(field, Boolean(values[key]));
-        else if (field.type === "checkbox") field.checked = values[key];
-        else field.value = values[key];
+      for (const [key, field] of Object.entries(kvCacheFields())) {
+        if (values[key] != null) field.value = values[key];
       }
-      setKvTierSwitch(panel.querySelector("[data-kv-cold-toggle]"), Boolean(values.enabled && values.cold && values.cold !== "none"));
-      const config = panel.querySelector("[data-kv-config]");
-      config.dataset.kvCold = values.cold;
-      for (const [mode, rows] of [["labels", values.labelConditions], ["nodes", values.nodePlacements]]) {
-        if (!rows) continue;
-        config.querySelector(mode === "labels" ? "[data-kv-label-rows]" : "[data-kv-node-rows]").replaceChildren();
-        rows.forEach(row => addKvScheduleRow(config, mode, row));
-      }
-      syncKvCacheConfig();
-      syncAdvAccState(panel);
     }
 
     function validateKvCacheConfig() {
       const config = document.querySelector("[data-kv-config]");
       if (!config || resourceAdvanced.hidden || config.closest(".is-command-config")) return true;
-      const fields = kvCacheFields();
-      fields.coldCapacity.setCustomValidity("");
-      if (fields.cold.value !== "none") {
-        const pvcCapacity = Number(fields.existingPvc.selectedOptions[0]?.dataset.capacity);
-        if (Number(fields.coldCapacity.value) > pvcCapacity) fields.coldCapacity.setCustomValidity("缓存容量上限不能超过 PVC 容量。");
-      }
-      const remoteError = fields.remote.classList.contains("is-checked") && syncKvRemoteSchedule(config, fields);
-      const invalid = Object.values(fields).find(field => !field.closest("label[hidden], [data-adv-body][hidden], [data-kv-remote-panel][hidden]") && field.validity?.valid === false);
-      if (!invalid && !remoteError) return true;
+      const invalid = Object.values(kvCacheFields()).find(field => !field.validity.valid);
+      if (!invalid) return true;
       const panel = config.closest(".adv-acc");
       panel.classList.add("is-open");
       panel.querySelector("[data-adv-acc-toggle]").setAttribute("aria-expanded", "true");
       panel.querySelector(".adv-acc-panel").hidden = false;
-      const details = invalid?.closest("details");
-      if (details) details.open = true;
-      if (invalid) invalid.reportValidity();
-      else config.querySelector("[data-kv-remote-error]").scrollIntoView({ block: "nearest" });
+      invalid.reportValidity();
       return false;
     }
-
-    document.addEventListener("change", event => {
-      if (event.target.closest("[data-kv-config]")) {
-        if (event.target.matches("[data-kv-label-key]")) setKvLabelValues(event.target.closest("[data-kv-label-row]"));
-        if (event.target.matches("[data-kv-label-operator]")) syncKvLabelOperator(event.target.closest("[data-kv-label-row]"));
-        kvCacheFields().coldCapacity.setCustomValidity("");
-        syncKvCacheConfig();
-      }
-    });
-
-    document.addEventListener("input", event => {
-      if (!event.target.matches("[data-kv-remote] input[type='number']")) return;
-      syncKvRemoteSchedule(event.target.closest("[data-kv-config]"), kvCacheFields());
-    });
-
-    document.addEventListener("click", event => {
-      const button = event.target.closest("[data-kv-remote-mode], [data-kv-add-row], [data-kv-remove-row]");
-      if (!button || button.disabled) return;
-      const config = button.closest("[data-kv-config]");
-      const fields = kvCacheFields();
-      if (button.dataset.kvRemoteMode) fields.remoteMode.value = button.dataset.kvRemoteMode;
-      else if (button.dataset.kvAddRow) addKvScheduleRow(config, button.dataset.kvAddRow).querySelector("select").focus();
-      else button.closest("[data-kv-label-row], [data-kv-node-row]").remove();
-      syncKvRemoteSchedule(config, fields);
-    });
-
-    const kvPvcCreateForm = document.querySelector("#kvPvcCreateForm");
-    const kvPvcCreateModal = document.querySelector("#kvPvcCreateModal");
-
-    const kvPvcSourceDetails = {
-      sc: { label: "存储池", hint: "从已有存储池动态创建数据卷声明，并设置申请容量。" },
-      pv: { label: "数据卷", hint: "绑定已有数据卷，并设置数据卷声明容量。" }
-    };
-
-    function syncKvPvcSource() {
-      const { sourceType, sourceName } = kvPvcCreateForm.elements;
-      const type = sourceType.value;
-      const { label, hint } = kvPvcSourceDetails[type];
-      kvPvcCreateForm.querySelector("[data-kv-pvc-source-label]").textContent = label;
-      kvPvcCreateForm.querySelector("#kvPvcMethodHint").textContent = hint;
-      sourceName.options[0].textContent = `请选择${label}`;
-      for (const option of [...sourceName.options].slice(1)) {
-        option.hidden = option.dataset.sourceType !== type
-          || option.dataset.kvPvcType !== kvPvcCreateForm.dataset.cold
-          || option.dataset.accessMode !== "ReadWriteMany";
-        option.disabled = option.hidden;
-      }
-      sourceName.value = "";
-    }
-
-    function openKvPvcCreate() {
-      const fields = kvCacheFields();
-      const type = fields.cold.value;
-      if (!kvPvcCreateForm || type === "none") return;
-      kvPvcCreateForm.reset();
-      kvPvcCreateForm.dataset.cold = type;
-      const { claimName } = kvPvcCreateForm.elements;
-      claimName.setCustomValidity("");
-      syncKvPvcSource();
-      openModal(kvPvcCreateModal);
-      claimName.focus();
-    }
-
-    kvPvcCreateForm?.addEventListener("input", event => {
-      if (event.target.name === "claimName") event.target.setCustomValidity("");
-    });
-
-    kvPvcCreateForm?.addEventListener("change", event => {
-      if (event.target.name === "sourceType") syncKvPvcSource();
-    });
-
-    kvPvcCreateForm?.addEventListener("submit", event => {
-      event.preventDefault();
-      const { claimName, sourceType, sourceName, capacity } = kvPvcCreateForm.elements;
-      const fields = kvCacheFields();
-      const name = claimName.value.trim();
-      if ([...fields.existingPvc.options].some(option => option.value === name) || createdKvPvcs.has(name)) {
-        claimName.setCustomValidity("PVC 名称已存在，请使用其他名称。");
-        claimName.reportValidity();
-        return;
-      }
-      createdKvPvcs.set(name, {
-        name,
-        type: kvPvcCreateForm.dataset.cold,
-        capacity: Number(capacity.value),
-        sourceType: sourceType.value,
-        sourceName: sourceName.value
-      });
-      syncKvPvcOptions(fields.existingPvc);
-      fields.existingPvc.value = name;
-      fields.coldCapacity.setCustomValidity("");
-      syncKvCacheConfig();
-      closeModals();
-      fields.existingPvc.focus();
-    });
-
-    document.addEventListener("click", event => {
-      const storageTab = event.target.closest("[data-kv-storage-tab]");
-      if (storageTab && !storageTab.disabled) {
-        const cold = kvCacheFields().cold;
-        cold.value = storageTab.dataset.kvStorageTab;
-        cold.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      const create = event.target.closest("[data-kv-pvc-create]");
-      if (create && !create.disabled) openKvPvcCreate();
-      const refresh = event.target.closest("[data-kv-pvc-refresh]");
-      if (!refresh || refresh.disabled || refresh.classList.contains("is-refreshing")) return;
-      refresh.classList.add("is-refreshing");
-      refresh.setAttribute("aria-label", "正在刷新可选 PVC");
-      syncKvCacheConfig();
-      window.setTimeout(() => {
-        refresh.classList.remove("is-refreshing");
-        refresh.setAttribute("aria-label", "刷新可选 PVC");
-      }, 600);
-    });
-
-    document.addEventListener("keydown", event => {
-      const tab = event.target.closest("[data-kv-storage-tab]");
-      if (!tab || tab.disabled || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      const tabs = [...tab.parentElement.querySelectorAll("[data-kv-storage-tab]")];
-      const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) : tabs.find(item => item !== tab);
-      if (!next || next.disabled) return;
-      event.preventDefault();
-      next.click();
-      next.focus();
-    });
 
     function currentFormValues() {
       return {
@@ -15247,7 +14649,6 @@ llm-d-modelservice:
       }
       resourceAdvanced.innerHTML = roleAdvancedStates[role];
       normalizeSharedAdvancedOrder();
-      syncKvCacheConfig();
     }
 
     function setAdvancedConfigOff() {
@@ -15265,7 +14666,6 @@ llm-d-modelservice:
       resourceAdvanced.querySelectorAll("[data-adv-summary]").forEach(summary => {
         summary.hidden = false;
       });
-      syncKvCacheConfig();
       resourceAdvanced.querySelectorAll("[data-adv-acc]").forEach(acc => {
         acc.classList.remove("is-open");
         const head = acc.querySelector("[data-adv-acc-toggle]");
@@ -15386,7 +14786,6 @@ llm-d-modelservice:
         if (role === "decode") decodeReplicasValue = replicasInput.value;
       }
       activeResourceRole = role;
-      syncKvCacheConfig();
       setMemoryUnits(defaultMemoryUnitForRole(role));
       syncDistributedInference();
       syncRoleInstanceLock();
@@ -16361,7 +15760,6 @@ llm-d-modelservice:
         const rdmaConfig = document.querySelector("[data-rdma-config]");
         if (rdmaConfig) rdmaConfig.hidden = !on;
       }
-      if (sw.closest("[data-kv-config]")) syncKvCacheConfig();
       syncAdvAccState(sw.closest("[data-adv-acc]"));
     });
 
@@ -16700,5 +16098,429 @@ llm-d-modelservice:
   </script>
 
 
-  <script src="performance.js"></script>
+  <script>
+/*! fflate
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.*/
+!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";_e.deflate=zt,_e.deflateSync=kt,_e.inflate=At,_e.inflateSync=Tt,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut,_e.gunzip=Zt,_e.gunzipSync=qt,_e.zlib=Lt,_e.zlibSync=Bt,_e.unzlib=Nt,_e.unzlibSync=Pt,_e.gzip=It,_e.compress=It,_e.decompress=Jt,_e.decompressSync=Kt,_e.strToU8=nn,_e.strFromU8=rn,_e.zip=dn,_e.zipSync=gn,_e.unzip=zn,_e.unzipSync=kn;var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,r,t,n=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads"),r=e.Worker,t=e.isMarkedAsUntransferable}catch(e){}exports.default=r?function(e,o,a,s,u){var i=!1,l=new r(e+n,{eval:!0}).on("error",function(e){return u(e,null)}).on("message",function(e){return u(null,e)}).on("exit",function(e){e&&!i&&u(Error("exited with code "+e),null)});return t&&(s=s.filter(function(e){return!t(e)})),l.postMessage(a,s),l.terminate=function(){return i=!0,r.prototype.terminate.call(l)},l}:function(e,r,t,n,o){setImmediate(function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)});var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,i=Int32Array,e=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var e=new r(31),o=0;o<31;++o)e[o]=n+=1<<t[o-1];var s=new i(e[30]);for(o=1;o<30;++o)for(var a=e[o];a<e[o+1];++a)s[a]=a-e[o]<<5|o;return{b:e,r:s}},u=a(e,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var c=a(o,0),l=c.b,p=c.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,i){for(var e=t.length,o=0,s=new r(n);o<e;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(i){a=new r(1<<n);var h=15-n;for(o=0;o<e;++o)if(t[o])for(var f=o<<4|t[o],c=n-t[o],l=u[t[o]-1]++<<c,p=l|(1<<c)-1;l<=p;++l)a[v[l]>>h]=f}else for(a=new r(e),o=0;o<e;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var i=n/8|0;return(t[i]|t[i+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,i){return(null==r||r<0)&&(r=0),(null==i||i>t.length)&&(i=t.length),new n(t.subarray(r,i))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var i=Error(n||C[t]);if(i.code=t,Error.captureStackTrace&&Error.captureStackTrace(i,I),!r)throw i;return i},U=function(t,r,i,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return i||new n(0);var c=!i,p=c||2!=r.i,v=r.i;c&&(i=new n(3*u));var d=function(t){var r=i.length;if(t>r){var e=new n(Math.max(2*r,t));e.set(i),i=e}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(Y=T(m)+4)-4]|t[Y-3]<<8,q=Y+Z;if(q>u){v&&I(0);break}p&&d(b+Z),i.set(t.subarray(Y,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var B=new n(L),H=new n(19),j=0;j<G;++j)H[s[j]]=S(t,m+3*j,7);m+=3*G;var N=M(H),P=(1<<N)-1,V=y(H,N,1);for(j=0;j<L;){var Y,J=V[S(t,m,P)];if(m+=15&J,(Y=J>>4)<16)B[j++]=Y;else{var K=0,Q=0;for(16==Y?(Q=3+S(t,m,3),m+=2,K=B[j-1]):17==Y?(Q=3+S(t,m,7),m+=3):18==Y&&(Q=11+S(t,m,127),m+=7);Q--;)B[j++]=K}}var R=B.subarray(0,O),W=B.subarray(O);C=M(R),U=M(W),w=y(R,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(K=w[A(t,m)&X])>>4;if((m+=15&K)>F){v&&I(0);break}if(K||I(2),tt<256)i[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(et=e[j=tt-257]))-1)+h[j],m+=et);var rt=z[A(t,m)&$],it=rt>>4;if(rt||I(3),m+=15&rt,W=l[it],it>3){var et=o[it];W+=A(t,m)&(1<<et)-1,m+=et}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)i[b]=a[st+b]}for(;b<ot;++b)i[b]=i[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=i.length&&c?D(i,0,b):i.subarray(0,b)},F=function(t,n,r){var i=n/8|0;t[i]|=r<<=7&n,t[i+1]|=r>>8},E=function(t,n,r){var i=n/8|0;t[i]|=r<<=7&n,t[i+1]|=r>>8,t[i+2]|=r>>16},Z=function(t,i){for(var e=[],o=0;o<t.length;++o)t[o]&&e.push({s:o,f:t[o]});var s=e.length,a=e.slice();if(!s)return{t:j,l:0};if(1==s){var u=new n(e[0].s+1);return u[e[0].s]=1,{t:u,l:1}}e.sort(function(t,n){return t.f-n.f}),e.push({s:-1,f:25001});var h=e[0],f=e[1],c=0,l=1,p=2;for(e[0]={s:-1,f:h.f+f.f,l:h,r:f};l!=s-1;)h=e[e[c].f<e[p].f?c++:p++],f=e[c!=l&&e[c].f<e[p].f?c++:p++],e[l++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(e[l-1],d,0);if(g>i){o=0;var y=0,m=g-i,b=1<<m;for(a.sort(function(t,n){return d[n.s]-d[t.s]||t.f-n.f});o<s;++o){var w=a[o].s;if(!(d[w]>i))break;y+=b-(1<<g-d[w]),d[w]=i}for(y>>=m;y>0;){var x=a[o].s;d[x]<i?y-=1<<i-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==i&&(--d[z],++y)}g=i}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var i=new r(++n),e=0,o=t[0],s=1,a=function(t){i[e++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:i.subarray(0,e),n:n}},G=function(t,n){for(var r=0,i=0;i<n.length;++i)r+=t[i]*n[i];return r},L=function(t,n,r){var i=r.length,e=T(n+2);t[e]=255&i,t[e+1]=i>>8,t[e+2]=255^t[e],t[e+3]=255^t[e+1];for(var o=0;o<i;++o)t[e+o+4]=r[o];return 8*(e+4+i)},B=function(t,n,i,a,u,h,f,c,l,p,v){F(n,v++,i),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),B=0;B<T.length;++B)++q[31&T[B]];for(B=0;B<I.length;++B)++q[31&I[B]];for(var H=Z(q,7),j=H.t,N=H.l,P=19;P>4&&!j[s[P-1]];--P);var V,Y,J,K,Q=p+5<<3,R=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*P+G(q,j)+2*q[16]+3*q[17]+7*q[18];if(l>=0&&Q<=R&&Q<=W)return L(n,v,t.subarray(l,l+p));if(F(n,v,1+(W<R)),v+=2,W<R){V=y(g,x,0),Y=g,J=y(M,S,0),K=M;var X=y(j,N,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,P-4),v+=14,B=0;B<P;++B)F(n,v+3*B,j[s[B]]);v+=3*P;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(B=0;B<tt.length;++B)F(n,v,X[rt=31&tt[B]]),v+=j[rt],rt>15&&(F(n,v,tt[B]>>5&127),v+=tt[B]>>12)}}else V=w,Y=m,J=z,K=b;for(B=0;B<c;++B){var nt=a[B];if(nt>255){var rt;E(n,v,V[257+(rt=nt>>18&31)]),v+=Y[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=e[rt]);var it=31&nt;E(n,v,J[it]),v+=K[it],it>3&&(E(n,v,nt>>5&8191),v+=o[it])}else E(n,v,V[nt]),v+=Y[nt]}return E(n,v,V[256]),v+Y[256]},H=new i([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),j=new n(0),N=function(t,s,a,u,h,c){var l=c.z||t.length,v=new n(u+l+5*(1+Math.ceil(l/7e3))+h),d=v.subarray(u,v.length-h),g=c.l,y=7&(c.r||0);if(s){y&&(d[0]=c.r>>3);for(var m=H[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=c.p||new r(32768),k=c.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new i(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=c.i||0,q=0,O=c.w||0,G=0;Z+2<l;++Z){var j=A(Z),N=32767&Z,P=k[j];if(z[N]=P,k[j]=N,O<=Z){var V=l-Z;if((F>7e3||q>24576)&&(V>423||!g)){y=B(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var Y=0;Y<286;++Y)I[Y]=0;for(Y=0;Y<30;++Y)U[Y]=0}var J=2,K=0,Q=w,R=N-P&32767;if(V>2&&j==A(Z-R))for(var W=Math.min(b,V)-1,X=Math.min(32767,Z),$=Math.min(258,V);R<=X&&--Q&&N!=P;){if(t[Z+J]==t[Z+J-R]){for(var _=0;_<$&&t[Z+_]==t[Z+_-R];++_);if(_>J){if(J=_,K=R,_>W)break;var tt=Math.min(R,_-2),nt=0;for(Y=0;Y<tt;++Y){var rt=Z-R+Y&32767,it=rt-z[rt]&32767;it>nt&&(nt=it,P=rt)}}}R+=(N=P)-(P=z[N])&32767}if(K){C[q++]=268435456|f[J]<<18|p[K];var et=31&f[J],ot=31&p[K];E+=e[et]+o[ot],++I[257+et],++U[ot],O=Z+J,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<l;++Z)C[q++]=t[Z],++I[t[Z]];y=B(t,d,g,C,I,U,E,q,G,Z-G,y),g||(c.r=7&y|d[y/8|0]<<3,y-=7,c.h=k,c.p=z,c.i=Z,c.w=O)}else{for(Z=c.w||0;Z<l+g;Z+=65535){var st=Z+65535;st>=l&&(d[y/8|0]=g,st=l),y=L(d,y+1,t.subarray(Z,st))}c.i=l}return D(v,0,u+T(y)+h)},P=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,i=9;--i;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),V=function(){var t=-1;return{p:function(n){for(var r=t,i=0;i<n.length;++i)r=P[255&r^n[i]]^r>>>8;t=r},d:function(){return~t}}},Y=function(){var t=1,n=0;return{p:function(r){for(var i=t,e=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)e+=i+=r[s];i=(65535&i)+15*(i>>16),e=(65535&e)+15*(e>>16)}t=i,n=e},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},J=function(t,r,i,e,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return N(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,i,e,o)},K=function(t,n){var r={};for(var i in t)r[i]=t[i];for(var i in n)r[i]=n[i];return r},Q=function(t,n,r){for(var i=t(),e=""+t,o=e.slice(e.indexOf("[")+1,e.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<i.length;++s){var a=i[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var c in n+=h,a.prototype)n+=";"+u+".prototype."+c+"="+a.prototype[c];else n+=h}else r[u]=a}return n},R=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,i,e){if(!R[i]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=Q(n[u],o,s);R[i]={c:Q(n[a],o,s),e:s}}var h=K({},R[i].e);return(0,t.default)(R[i].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",i,h,W(h),e)},$=function(){return[n,r,i,e,o,s,h,l,x,k,v,C,y,M,S,A,T,D,I,U,Tt,et,ot]},_=function(){return[n,r,i,e,o,s,f,p,w,m,z,b,v,H,j,y,F,E,Z,q,O,G,L,B,T,D,N,J,kt,et]},tt=function(){return[pt,gt,lt,V,P]},nt=function(){return[vt,dt]},rt=function(){return[yt,lt,Y]},it=function(){return[mt]},et=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,i,e,o){var s=X(r,i,e,function(t,n){s.terminate(),o(t,n)});return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data[0]?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush(n.data[1])}},ut=function(t,n,r,i,e,o,s){var a,u=X(t,i,e,function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)});u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],t.buffer instanceof ArrayBuffer?[t.buffer]:[])},n.terminate=function(){u.terminate()},o&&(n.flush=function(t){u.postMessage([0,t])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},ct=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},lt=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&lt(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var i=0;i<=r.length;++i)t[i+10]=r.charCodeAt(i)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var i=(n>>3&1)+(n>>4&1);i>0;i-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,i=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=i<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var e=Y();e.p(n.dictionary),lt(t,2,e.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var i=this.o.dictionary.subarray(-32768);this.b.set(i,32768-i.length),this.s.i=32768-i.length}}return t.prototype.p=function(t,n){this.ondata(J(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var i=t.length+this.s.z;if(i>this.b.length){if(i>2*this.b.length-32768){var e=new n(-32768&i);e.set(this.b.subarray(0,this.s.z)),this.b=e}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2),r&&(this.s=this.o={},this.b=j)},t.prototype.flush=function(t){if(this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2,t){var r=new n(6);r[0]=this.s.r>>3;var i=L(r,this.s.r,j);this.s.r=0,this.ondata(r.subarray(0,i>>3),!1)}},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),function(t){var n=new wt(t.data);onmessage=at(n)},6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],function(t){return et(kt(t.data[0],t.data[1]))},0,r)}function kt(t,n){return J(t,n||{},0,0)}_e.AsyncDeflate=xt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var i=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:i?i.length:0},this.o=new n(32768),this.p=new n(0),i&&this.o.set(i)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),function(t){var n=new Mt(t.data);onmessage=at(n)},7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],function(t){return et(Tt(t.data[0],ot(t.data[1])))},1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St;var Dt=function(){function t(t,n){this.c=V(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=J(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(lt(r,r.length-8,this.c.d()),lt(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(t){wt.prototype.flush.call(this,t)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),function(t){var n=new Dt(t.data);onmessage=at(n)},8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],function(t){return et(Ut(t.data[0],t.data[1]))},2,r)}function Ut(t,n){n||(n={});var r=V(),i=t.length;r.p(t);var e=J(t,n,gt(n),8),o=e.length;return pt(e,n),lt(e,o-8,r.d()),lt(e,o-4,i),e}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var i=this.p.subarray(this.v-1),e=i.length>3?vt(i):4;if(e>i.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-i.length);this.p=i.subarray(e),this.v=0}Mt.prototype.c.call(this,0),this.s.f&&!this.s.l?(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r)):r&&Mt.prototype.c.call(this,r)},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)},9,0,function(t){return r.onmember&&r.onmember(t)})}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],function(t){return et(qt(t.data[0],t.data[1]))},3,r)}function qt(t,r){var i=vt(t);return i+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(i,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et;var Ot=function(){function t(t,n){this.c=Y(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=J(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&lt(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(t){wt.prototype.flush.call(this,t)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),function(t){var n=new Ot(t.data);onmessage=at(n)},10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Bt]}],function(t){return et(Bt(t.data[0],t.data[1]))},4,r)}function Bt(t,n){n||(n={});var r=Y();r.p(t);var i=J(t,n,n.dictionary?6:2,4);return yt(i,n),lt(i,i.length-4,r.d()),i}_e.AsyncZlib=Gt;var Ht=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=Ht;var jt=function(){return function(t,n){ut([$,it,function(){return[at,Mt,Ht]}],this,bt.call(this,t,n),function(t){var n=new Ht(t.data);onmessage=at(n)},11,0)}}();function Nt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,it,function(){return[Pt]}],function(t){return et(Pt(t.data[0],ot(t.data[1])))},5,r)}function Pt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=jt;var Vt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=Ht}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var i=new n(this.p.length+t.length);i.set(this.p),i.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Vt;var Yt=function(){function t(t,n){Vt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,i){t.ondata(n,r,i)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Vt.prototype.push.call(this,t,n)},t}();function Jt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Nt(t,n,r)}function Kt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Pt(t,n)}_e.AsyncDecompress=Yt;var Qt=function(t,r,i,e){for(var o in t){var s=t[o],a=r+o,u=e;Array.isArray(s)&&(u=K(e,s[1]),s=s[0]),ArrayBuffer.isView(s)?i[a]=[s,u]:(i[a+="/"]=[new n(0),u],Qt(s,a,i,e))}},Rt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(j,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var i=t[r++],e=(i>127)+(i>223)+(i>239);if(r+e>t.length)return{s:n,r:D(t,r-1)};e?3==e?(i=((15&i)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|i>>10,56320|1023&i)):n+=String.fromCharCode(1&e?(31&i)<<6|63&t[r++]:(15&i)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(i)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=j}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var i=new n(this.p.length+t.length);i.set(this.p),i.set(t,this.p.length);var e=$t(i),o=e.s,s=e.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var i=new n(t.length),e=0;e<t.length;++e)i[e]=t.charCodeAt(e);return i}if(Rt)return Rt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(e=0;e<o;++e){if(a+5>s.length){var h=new n(a+8+(o-e<<1));h.set(s),s=h}var f=t.charCodeAt(e);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++e))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",i=0;i<t.length;i+=16384)r+=String.fromCharCode.apply(null,t.subarray(i,i+16384));return r}if(Wt)return Wt.decode(t);var e=$t(t),o=e.s;return(r=e.r).length&&I(8),o}_e.EncodeUTF8=tn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var i=ht(t,n+28),e=ht(t,n+30),o=rn(t.subarray(n+46,n+46+i),!(2048&ht(t,n+8))),s=n+46+i,a=an(t,s,e,r,ft(t,n+20),ft(t,n+24),ft(t,n+42)),u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,o,s+e+ht(t,n+32),f]},an=function(t,n,r,i,e,o,s){var a=4294967295==e,u=4294967295==o,h=4294967295==s,f=n+r;if(i&&a+u+h){for(;n+4<f;n+=4+ht(t,n+2))if(1==ht(t,n))return[a?ct(t,n+4+8*u):e,u?ct(t,n+4):o,h?ct(t,n+4+8*(u+a)):s,1];i<2&&I(13)}return[e,o,s,0]},un=function(t){var n=0;if(t)for(var r in t){var i=t[r].length;i>65535&&I(9),n+=i+4}return n},hn=function(t,n,r,i,e,o,s,a){var u=i.length,h=r.extra,f=a&&a.length,c=un(h);lt(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=e&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var l=new Date(null==r.mtime?Date.now():r.mtime),p=l.getFullYear()-1980;if((p<0||p>119)&&I(10),lt(t,n,p<<25|l.getMonth()+1<<21|l.getDate()<<16|l.getHours()<<11|l.getMinutes()<<5|l.getSeconds()>>1),n+=4,-1!=o&&(lt(t,n,r.crc),lt(t,n+4,o<0?-o-2:o),lt(t,n+8,r.size)),lt(t,n+12,u),lt(t,n+14,c),n+=16,null!=s&&(lt(t,n,f),lt(t,n+6,r.attrs),lt(t,n+10,s),n+=14),t.set(i,n),n+=u,c)for(var v in h){var d=h[v],g=d.length;lt(t,n,+v),lt(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,i,e){lt(t,n,101010256),lt(t,n+8,r),lt(t,n+10,r),lt(t,n+12,i),lt(t,n+16,e)},cn=function(){function t(t){this.filename=t,this.c=V(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=cn;var ln=function(){function t(t,n){var r=this;n||(n={}),cn.call(this,t),this.d=new wt(n,function(t,n){r.ondata(null,t,n)}),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){cn.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=ln;var pn=function(){function t(t,n){var r=this;n||(n={}),cn.call(this,t),this.d=new xt(n,function(t,n,i){r.ondata(t,n,i)}),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){cn.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var i=nn(t.filename),e=i.length,o=t.comment,s=o&&nn(o),a=e!=t.filename.length||s&&o.length!=s.length,u=e+un(t.extra)+30;e>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,i,a,-1);var f=[h],c=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},l=this.d;this.d=0;var p=this.u.length,v=K(t,{f:i,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(c(),l){var t=r.u[p+1];t?t.r():r.d=1}l=1}}),d=0;t.ondata=function(i,e,o){if(i)r.ondata(i,e,o),r.terminate();else if(d+=e.length,f.push(e),o){var s=new n(16);lt(s,0,134695760),lt(s,4,t.crc),lt(s,8,d),lt(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,l&&v.r(),l=1}else l&&c()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,i=0,e=0,o=this.u;e<o.length;e++)i+=46+(h=o[e]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(i+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,i,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,i){i||(i=r,r={}),"function"!=typeof i&&I(7);var e={};Qt(t,"",e,r);var o=Object.keys(e),s=o.length,a=0,u=0,h=s,f=Array(s),c=[],l=function(){for(var t=0;t<c.length;++t)c[t]()},p=function(t,n){xn(function(){i(t,n)})};xn(function(){p=i});var v=function(){var t=new n(u+22),r=a,i=u-a;u=0;for(var e=0;e<h;++e){var o=f[e];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var c=30+o.f.length+un(o.extra),l=u+c;t.set(o.c,l),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+c+(o.m?o.m.length:0),u=l+s}catch(t){return p(t,null)}}fn(t,a,f.length,i,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=e[n],i=r[0],h=r[1],d=V(),g=i.length;d.p(i);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,i){if(r)l(),p(r,null);else{var e=i.length;f[t]=K(h,{size:g,crc:d.d(),c:i,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+e,u+=76+2*(m+z)+(x||0)+e,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(i,h))}catch(t){M(t,null)}else c.push(zt(i,h,M));else M(null,i)},g=0;g<h;++g)d(g);return l}function gn(t,r){r||(r={});var i={},e=[];Qt(t,"",i,r);var o=0,s=0;for(var a in i){var u=i[a],h=u[0],f=u[1],c=0==f.level?0:8,l=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);l>65535&&I(11);var y=c?kt(h,f):h,m=y.length,b=V();b.p(h),e.push(K(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:l!=a.length||v&&p.length!=d,o:o,compression:c})),o+=30+l+g+m,s+=76+2*(l+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<e.length;++k){var M;hn(w,(M=e[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,e.length,z,x),w}_e.Zip=vn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt(function(n,r){t.ondata(null,n,r)})}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt(function(t,n){r.ondata(null,t,n)}):(this.i=new St(function(t,n,i){r.ondata(t,n,i)}),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=j}return t.prototype.push=function(t,r){var i=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var e=Math.min(this.c,t.length),o=t.subarray(0,e);if(this.c-=e,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(e)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,c=this.c,l=c&&this.d,p=function(){var t=ft(h,a);if(67324752==t){s=1,u=a,v.d=null,v.c=0;var n=ht(h,a+6),r=ht(h,a+8),e=2048&n,o=8&n,l=ht(h,a+26),p=ht(h,a+28);if(f>a+30+l+p){var d=[];v.k.unshift(d),s=2;var g,y=ft(h,a+18),m=ft(h,a+22),b=rn(h.subarray(a+30,a+=30+l),!e),w=an(h,a,p,2,y,m,0),x=w[0],z=w[1];o&&(x=-1-w[3]),a+=p,v.c=x;var k={name:b,compression:r,start:function(){if(k.ondata||I(5),x){var t=i.o[r];t||k.ondata(I(14,"unknown compression type "+r,1),null,!1),(g=x<0?new t(b):new t(b,x,z)).ondata=function(t,n,r){k.ondata(t,n,r)};for(var n=0,e=d;n<e.length;n++)g.push(e[n],!1);i.k[0]==d&&i.c?i.d=g:g.push(j,!0)}else k.ondata(null,j,!0)},terminate:function(){g&&g.terminate&&g.terminate()}};x>=0&&(k.size=x,k.originalSize=z),v.onfile(k)}return"break"}if(c){if(134695760==t)return u=a+=12+(-2==c&&8),s=3,v.c=0,"break";if(33639248==t)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=j,c<0){var d=h.subarray(0,s?u-12-(-2==c&&8)-(134695760==ft(h,u-16)&&4):a);l?l.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,i){i||(i=r,r={}),"function"!=typeof i&&I(7);var e=[],o=function(){for(var t=0;t<e.length;++t)e[t]()},s={},a=function(t,n){xn(function(){i(t,n)})};xn(function(){a=i});for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,c=ft(t,u+16),l=117853008==ft(t,u-20);if(l){var p=ft(t,u-12);(l=101075792==ft(t,p))&&(f=h=ft(t,p+32),c=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var i=sn(t,c,l),u=i[0],f=i[1],p=i[2],d=i[3],g=i[4],y=on(t,i[5]);c=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else e.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var i={},e=t.length-22;101010256!=ft(t,e);--e)(!e||t.length-e>65558)&&I(13);var o=ht(t,e+8);if(!o)return{};var s=ft(t,e+16),a=117853008==ft(t,e-20);if(a){var u=ft(t,e-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var c=sn(t,s,a),l=c[0],p=c[1],v=c[2],d=c[3],g=c[4],y=on(t,c[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:l})||(l?8==l?i[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+l):i[d]=D(t,y,y+p))}return i}return _e});
+</script>
+  <script>
+/*! js-yaml
+(The MIT License)
+
+Copyright (C) 2011-2015 by Vitaly Puzrin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).jsyaml={})}(this,function(e){"use strict";function t(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var n,r,i,o,a,l,u,c,s,p,f,d,h,m,g,y,v,b,A,k,w,x,C,S,I,T,O,j,M,F,E,N,L,_,D,U,q,Y,K,R,H,P,B,W,$={},G={},Z={};function V(){if(n)return Z;function e(t){return(e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e})(t)}function t(e){return null==e}return n=1,Z.isNothing=t,Z.isObject=function(t){return"object"===e(t)&&null!==t},Z.toArray=function(e){return Array.isArray(e)?e:t(e)?[]:[e]},Z.repeat=function(e,t){for(var n="",r=0;r<t;r+=1)n+=e;return n},Z.isNegativeZero=function(e){return 0===e&&Number.NEGATIVE_INFINITY===1/e},Z.extend=function(e,t){if(t)for(var n=Object.keys(t),r=0,i=n.length;r<i;r+=1){var o=n[r];e[o]=t[o]}return e},Z}function J(){if(i)return r;function e(e,t){var n="",r=e.reason||"(unknown reason)";return e.mark?(e.mark.name&&(n+='in "'+e.mark.name+'" '),n+="("+(e.mark.line+1)+":"+(e.mark.column+1)+")",!t&&e.mark.snippet&&(n+="\n\n"+e.mark.snippet),r+" "+n):r}function t(t,n){Error.call(this),this.name="YAMLException",this.reason=t,this.mark=n,this.message=e(this,!1),Error.captureStackTrace?Error.captureStackTrace(this,this.constructor):this.stack=(new Error).stack||""}return i=1,t.prototype=Object.create(Error.prototype),t.prototype.constructor=t,t.prototype.toString=function(t){return this.name+": "+e(this,t)},r=t}function z(){if(u)return l;u=1;var e=J(),t=["kind","multi","resolve","construct","instanceOf","predicate","represent","representName","defaultStyle","styleAliases"],n=["scalar","sequence","mapping"];return l=function(r,i){var o,a;if(i=i||{},Object.keys(i).forEach(function(n){if(-1===t.indexOf(n))throw new e('Unknown option "'+n+'" is met in definition of "'+r+'" YAML type.')}),this.options=i,this.tag=r,this.kind=i.kind||null,this.resolve=i.resolve||function(){return!0},this.construct=i.construct||function(e){return e},this.instanceOf=i.instanceOf||null,this.predicate=i.predicate||null,this.represent=i.represent||null,this.representName=i.representName||null,this.defaultStyle=i.defaultStyle||null,this.multi=i.multi||!1,this.styleAliases=(o=i.styleAliases||null,a={},null!==o&&Object.keys(o).forEach(function(e){o[e].forEach(function(t){a[String(t)]=e})}),a),-1===n.indexOf(this.kind))throw new e('Unknown kind "'+this.kind+'" is specified for "'+r+'" YAML type.')}}function Q(){if(s)return c;s=1;var e=J(),t=z();function n(e,t){var n=[];return e[t].forEach(function(e){var t=n.length;n.forEach(function(n,r){n.tag===e.tag&&n.kind===e.kind&&n.multi===e.multi&&(t=r)}),n[t]=e}),n}function r(e){return this.extend(e)}return r.prototype.extend=function(i){var o=[],a=[];if(i instanceof t)a.push(i);else if(Array.isArray(i))a=a.concat(i);else{if(!i||!Array.isArray(i.implicit)&&!Array.isArray(i.explicit))throw new e("Schema.extend argument should be a Type, [ Type ], or a schema definition ({ implicit: [...], explicit: [...] })");i.implicit&&(o=o.concat(i.implicit)),i.explicit&&(a=a.concat(i.explicit))}o.forEach(function(n){if(!(n instanceof t))throw new e("Specified list of YAML types (or a single Type object) contains a non-Type object.");if(n.loadKind&&"scalar"!==n.loadKind)throw new e("There is a non-scalar type in the implicit list of a schema. Implicit resolving of such types is not supported.");if(n.multi)throw new e("There is a multi type in the implicit list of a schema. Multi tags can only be listed as explicit.")}),a.forEach(function(n){if(!(n instanceof t))throw new e("Specified list of YAML types (or a single Type object) contains a non-Type object.")});var l=Object.create(r.prototype);return l.implicit=(this.implicit||[]).concat(o),l.explicit=(this.explicit||[]).concat(a),l.compiledImplicit=n(l,"implicit"),l.compiledExplicit=n(l,"explicit"),l.compiledTypeMap=function(){var e={scalar:{},sequence:{},mapping:{},fallback:{},multi:{scalar:[],sequence:[],mapping:[],fallback:[]}};function t(t){t.multi?(e.multi[t.kind].push(t),e.multi.fallback.push(t)):e[t.kind][t.tag]=e.fallback[t.tag]=t}for(var n=0,r=arguments.length;n<r;n+=1)arguments[n].forEach(t);return e}(l.compiledImplicit,l.compiledExplicit),l},c=r}function X(){if(f)return p;f=1;var e=z();return p=new e("tag:yaml.org,2002:str",{kind:"scalar",construct:function(e){return null!==e?e:""}})}function ee(){if(h)return d;h=1;var e=z();return d=new e("tag:yaml.org,2002:seq",{kind:"sequence",construct:function(e){return null!==e?e:[]}})}function te(){if(g)return m;g=1;var e=z();return m=new e("tag:yaml.org,2002:map",{kind:"mapping",construct:function(e){return null!==e?e:{}}})}function ne(){if(v)return y;v=1;var e=Q();return y=new e({explicit:[X(),ee(),te()]})}function re(){if(A)return b;A=1;var e=z();return b=new e("tag:yaml.org,2002:null",{kind:"scalar",resolve:function(e){if(null===e)return!0;var t=e.length;return 1===t&&"~"===e||4===t&&("null"===e||"Null"===e||"NULL"===e)},construct:function(){return null},predicate:function(e){return null===e},represent:{canonical:function(){return"~"},lowercase:function(){return"null"},uppercase:function(){return"NULL"},camelcase:function(){return"Null"},empty:function(){return""}},defaultStyle:"lowercase"})}function ie(){if(w)return k;w=1;var e=z();return k=new e("tag:yaml.org,2002:bool",{kind:"scalar",resolve:function(e){if(null===e)return!1;var t=e.length;return 4===t&&("true"===e||"True"===e||"TRUE"===e)||5===t&&("false"===e||"False"===e||"FALSE"===e)},construct:function(e){return"true"===e||"True"===e||"TRUE"===e},predicate:function(e){return"[object Boolean]"===Object.prototype.toString.call(e)},represent:{lowercase:function(e){return e?"true":"false"},uppercase:function(e){return e?"TRUE":"FALSE"},camelcase:function(e){return e?"True":"False"}},defaultStyle:"lowercase"})}function oe(){if(C)return x;C=1;var e=V(),t=z();function n(e){return e>=48&&e<=57||e>=65&&e<=70||e>=97&&e<=102}function r(e){return e>=48&&e<=55}function i(e){return e>=48&&e<=57}function o(e){var t=e,n=1,r=t[0];if("-"!==r&&"+"!==r||("-"===r&&(n=-1),r=(t=t.slice(1))[0]),"0"===t)return 0;if("0"===r){if("b"===t[1])return n*parseInt(t.slice(2),2);if("x"===t[1])return n*parseInt(t.slice(2),16);if("o"===t[1])return n*parseInt(t.slice(2),8)}return n*parseInt(t,10)}return x=new t("tag:yaml.org,2002:int",{kind:"scalar",resolve:function(e){if(null===e)return!1;var t=e.length,a=0,l=!1;if(!t)return!1;var u=e[a];if("-"!==u&&"+"!==u||(u=e[++a]),"0"===u){if(a+1===t)return!0;if("b"===(u=e[++a])){for(a++;a<t;a++){if("0"!==(u=e[a])&&"1"!==u)return!1;l=!0}return l&&isFinite(o(e))}if("x"===u){for(a++;a<t;a++){if(!n(e.charCodeAt(a)))return!1;l=!0}return l&&isFinite(o(e))}if("o"===u){for(a++;a<t;a++){if(!r(e.charCodeAt(a)))return!1;l=!0}return l&&isFinite(o(e))}}for(;a<t;a++){if(!i(e.charCodeAt(a)))return!1;l=!0}return!!l&&isFinite(o(e))},construct:function(e){return o(e)},predicate:function(t){return"[object Number]"===Object.prototype.toString.call(t)&&t%1==0&&!e.isNegativeZero(t)},represent:{binary:function(e){return e>=0?"0b"+e.toString(2):"-0b"+e.toString(2).slice(1)},octal:function(e){return e>=0?"0o"+e.toString(8):"-0o"+e.toString(8).slice(1)},decimal:function(e){return e.toString(10)},hexadecimal:function(e){return e>=0?"0x"+e.toString(16).toUpperCase():"-0x"+e.toString(16).toUpperCase().slice(1)}},defaultStyle:"decimal",styleAliases:{binary:[2,"bin"],octal:[8,"oct"],decimal:[10,"dec"],hexadecimal:[16,"hex"]}})}function ae(){if(I)return S;I=1;var e=V(),t=z(),n=new RegExp("^(?:[-+]?(?:[0-9]+)(?:\\.[0-9]*)?(?:[eE][-+]?[0-9]+)?|\\.[0-9]+(?:[eE][-+]?[0-9]+)?|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$"),r=new RegExp("^(?:[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$");var i=/^[-+]?[0-9]+e/;return S=new t("tag:yaml.org,2002:float",{kind:"scalar",resolve:function(e){return null!==e&&(!!n.test(e)&&(!!isFinite(parseFloat(e,10))||r.test(e)))},construct:function(e){var t=e.toLowerCase(),n="-"===t[0]?-1:1;return"+-".indexOf(t[0])>=0&&(t=t.slice(1)),".inf"===t?1===n?Number.POSITIVE_INFINITY:Number.NEGATIVE_INFINITY:".nan"===t?NaN:n*parseFloat(t,10)},predicate:function(t){return"[object Number]"===Object.prototype.toString.call(t)&&(t%1!=0||e.isNegativeZero(t))},represent:function(t,n){if(isNaN(t))switch(n){case"lowercase":return".nan";case"uppercase":return".NAN";case"camelcase":return".NaN"}else if(Number.POSITIVE_INFINITY===t)switch(n){case"lowercase":return".inf";case"uppercase":return".INF";case"camelcase":return".Inf"}else if(Number.NEGATIVE_INFINITY===t)switch(n){case"lowercase":return"-.inf";case"uppercase":return"-.INF";case"camelcase":return"-.Inf"}else if(e.isNegativeZero(t))return"-0.0";var r=t.toString(10);return i.test(r)?r.replace("e",".e"):r},defaultStyle:"lowercase"})}function le(){return O?T:(O=1,T=ne().extend({implicit:[re(),ie(),oe(),ae()]}))}function ue(){return M?j:(M=1,j=le())}function ce(){if(E)return F;E=1;var e=z(),t=new RegExp("^([0-9][0-9][0-9][0-9])-([0-9][0-9])-([0-9][0-9])$"),n=new RegExp("^([0-9][0-9][0-9][0-9])-([0-9][0-9]?)-([0-9][0-9]?)(?:[Tt]|[ \\t]+)([0-9][0-9]?):([0-9][0-9]):([0-9][0-9])(?:\\.([0-9]*))?(?:[ \\t]*(Z|([-+])([0-9][0-9]?)(?::([0-9][0-9]))?))?$");return F=new e("tag:yaml.org,2002:timestamp",{kind:"scalar",resolve:function(e){return null!==e&&(null!==t.exec(e)||null!==n.exec(e))},construct:function(e){var r=0,i=null,o=t.exec(e);if(null===o&&(o=n.exec(e)),null===o)throw new Error("Date resolve error");var a=+o[1],l=+o[2]-1,u=+o[3];if(!o[4])return new Date(Date.UTC(a,l,u));var c=+o[4],s=+o[5],p=+o[6];if(o[7]){for(r=o[7].slice(0,3);r.length<3;)r+="0";r=+r}o[9]&&(i=6e4*(60*+o[10]+ +(o[11]||0)),"-"===o[9]&&(i=-i));var f=new Date(Date.UTC(a,l,u,c,s,p,r));return i&&f.setTime(f.getTime()-i),f},instanceOf:Date,represent:function(e){return e.toISOString()}})}function se(){if(L)return N;L=1;var e=z();return N=new e("tag:yaml.org,2002:merge",{kind:"scalar",resolve:function(e){return"<<"===e||null===e}})}function pe(){if(D)return _;D=1;var e=z(),t="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\n\r";return _=new e("tag:yaml.org,2002:binary",{kind:"scalar",resolve:function(e){if(null===e)return!1;for(var n=0,r=e.length,i=t,o=0;o<r;o++){var a=i.indexOf(e.charAt(o));if(!(a>64)){if(a<0)return!1;n+=6}}return n%8==0},construct:function(e){for(var n=e.replace(/[\r\n=]/g,""),r=n.length,i=t,o=0,a=[],l=0;l<r;l++)l%4==0&&l&&(a.push(o>>16&255),a.push(o>>8&255),a.push(255&o)),o=o<<6|i.indexOf(n.charAt(l));var u=r%4*6;return 0===u?(a.push(o>>16&255),a.push(o>>8&255),a.push(255&o)):18===u?(a.push(o>>10&255),a.push(o>>2&255)):12===u&&a.push(o>>4&255),new Uint8Array(a)},predicate:function(e){return"[object Uint8Array]"===Object.prototype.toString.call(e)},represent:function(e){for(var n="",r=0,i=e.length,o=t,a=0;a<i;a++)a%3==0&&a&&(n+=o[r>>18&63],n+=o[r>>12&63],n+=o[r>>6&63],n+=o[63&r]),r=(r<<8)+e[a];var l=i%3;return 0===l?(n+=o[r>>18&63],n+=o[r>>12&63],n+=o[r>>6&63],n+=o[63&r]):2===l?(n+=o[r>>10&63],n+=o[r>>4&63],n+=o[r<<2&63],n+=o[64]):1===l&&(n+=o[r>>2&63],n+=o[r<<4&63],n+=o[64],n+=o[64]),n}})}function fe(){if(q)return U;q=1;var e=z(),t=Object.prototype.hasOwnProperty,n=Object.prototype.toString;return U=new e("tag:yaml.org,2002:omap",{kind:"sequence",resolve:function(e){if(null===e)return!0;for(var r={},i=e,o=0,a=i.length;o<a;o+=1){var l=i[o],u=!1;if("[object Object]"!==n.call(l))return!1;var c=void 0;for(c in l)if(t.call(l,c)){if(u)return!1;u=!0}if(!u)return!1;if(t.call(r,c))return!1;Object.defineProperty(r,c,{value:!0})}return!0},construct:function(e){return null!==e?e:[]}})}function de(){if(K)return Y;K=1;var e=z(),t=Object.prototype.toString;return Y=new e("tag:yaml.org,2002:pairs",{kind:"sequence",resolve:function(e){if(null===e)return!0;for(var n=e,r=new Array(n.length),i=0,o=n.length;i<o;i+=1){var a=n[i];if("[object Object]"!==t.call(a))return!1;var l=Object.keys(a);if(1!==l.length)return!1;r[i]=[l[0],a[l[0]]]}return!0},construct:function(e){if(null===e)return[];for(var t=e,n=new Array(t.length),r=0,i=t.length;r<i;r+=1){var o=t[r],a=Object.keys(o);n[r]=[a[0],o[a[0]]]}return n}})}function he(){if(H)return R;H=1;var e=z(),t=Object.prototype.hasOwnProperty;return R=new e("tag:yaml.org,2002:set",{kind:"mapping",resolve:function(e){if(null===e)return!0;var n=e;for(var r in n)if(t.call(n,r)&&null!==n[r])return!1;return!0},construct:function(e){return null!==e?e:{}}})}function me(){return B?P:(B=1,P=ue().extend({implicit:[ce(),se()],explicit:[pe(),fe(),de(),he()]}))}function ge(){if(W)return G;function e(t){return(e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e})(t)}W=1;var t=V(),n=J(),r=function(){if(a)return o;a=1;var e=V();function t(e,t,n,r,i){var o="",a="",l=Math.floor(i/2)-1;return r-t>l&&(t=r-l+(o=" ... ").length),n-r>l&&(n=r+l-(a=" ...").length),{str:o+e.slice(t,n).replace(/\t/g,"→")+a,pos:r-t+o.length}}function n(t,n){return e.repeat(" ",n-t.length)+t}return o=function(r,i){if(i=Object.create(i||null),!r.buffer)return null;i.maxLength||(i.maxLength=79),"number"!=typeof i.indent&&(i.indent=1),"number"!=typeof i.linesBefore&&(i.linesBefore=3),"number"!=typeof i.linesAfter&&(i.linesAfter=2);for(var o,a=/\r?\n|\r|\0/g,l=[0],u=[],c=-1;o=a.exec(r.buffer);)u.push(o.index),l.push(o.index+o[0].length),r.position<=o.index&&c<0&&(c=l.length-2);c<0&&(c=l.length-1);for(var s="",p=Math.min(r.line+i.linesAfter,u.length).toString().length,f=i.maxLength-(i.indent+p+3),d=1;d<=i.linesBefore&&!(c-d<0);d++){var h=t(r.buffer,l[c-d],u[c-d],r.position-(l[c]-l[c-d]),f);s=e.repeat(" ",i.indent)+n((r.line-d+1).toString(),p)+" | "+h.str+"\n"+s}var m=t(r.buffer,l[c],u[c],r.position,f);s+=e.repeat(" ",i.indent)+n((r.line+1).toString(),p)+" | "+m.str+"\n",s+=e.repeat("-",i.indent+p+3+m.pos)+"^\n";for(var g=1;g<=i.linesAfter&&!(c+g>=u.length);g++){var y=t(r.buffer,l[c+g],u[c+g],r.position-(l[c]-l[c+g]),f);s+=e.repeat(" ",i.indent)+n((r.line+g+1).toString(),p)+" | "+y.str+"\n"}return s.replace(/\n$/,"")}}(),i=me(),l=Object.prototype.hasOwnProperty,u=/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x84\x86-\x9F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/,c=/[\x85\u2028\u2029]/,s=/[,\[\]{}]/,p=/^(?:!|!!|![0-9A-Za-z-]+!)$/,f=/^(?:!|[^,\[\]{}])(?:%[0-9a-f]{2}|[0-9a-z\-#;/?:@&=+$,_.!~*'()\[\]])*$/i;function d(e){return Object.prototype.toString.call(e)}function h(e){return 10===e||13===e}function m(e){return 9===e||32===e}function g(e){return 9===e||32===e||10===e||13===e}function y(e){return 44===e||91===e||93===e||123===e||125===e}function v(e){if(e>=48&&e<=57)return e-48;var t=32|e;return t>=97&&t<=102?t-97+10:-1}function b(e){return 120===e?2:117===e?4:85===e?8:0}function A(e){return e>=48&&e<=57?e-48:-1}function k(e){switch(e){case 48:return"\0";case 97:return"";case 98:return"\b";case 116:case 9:return"\t";case 110:return"\n";case 118:return"\v";case 102:return"\f";case 114:return"\r";case 101:return"";case 32:return" ";case 34:return'"';case 47:return"/";case 92:return"\\";case 78:return"";case 95:return" ";case 76:return"\u2028";case 80:return"\u2029";default:return""}}function w(e){return e<=65535?String.fromCharCode(e):String.fromCharCode(55296+(e-65536>>10),56320+(e-65536&1023))}function x(e,t,n){"__proto__"===t?Object.defineProperty(e,t,{configurable:!0,enumerable:!0,writable:!0,value:n}):e[t]=n}for(var C=new Array(256),S=new Array(256),I=0;I<256;I++)C[I]=k(I)?1:0,S[I]=k(I);function T(e,t){this.input=e,this.filename=t.filename||null,this.schema=t.schema||i,this.onWarning=t.onWarning||null,this.legacy=t.legacy||!1,this.json=t.json||!1,this.listener=t.listener||null,this.maxDepth="number"==typeof t.maxDepth?t.maxDepth:100,this.maxTotalMergeKeys="number"==typeof t.maxTotalMergeKeys?t.maxTotalMergeKeys:1e4,this.implicitTypes=this.schema.compiledImplicit,this.typeMap=this.schema.compiledTypeMap,this.length=e.length,this.position=0,this.line=0,this.lineStart=0,this.lineIndent=0,this.depth=0,this.totalMergeKeys=0,this.firstTabInLine=-1,this.documents=[],this.anchorMapTransactions=[]}function O(e,t){var i={name:e.filename,buffer:e.input.slice(0,-1),position:e.position,line:e.line,column:e.position-e.lineStart};return i.snippet=r(i),new n(t,i)}function j(e,t){throw O(e,t)}function M(e,t){e.onWarning&&e.onWarning.call(null,O(e,t))}function F(e,t,n){var r=e.anchorMapTransactions;if(0!==r.length){var i=r[r.length-1];l.call(i,t)||(i[t]={existed:l.call(e.anchorMap,t),value:e.anchorMap[t]})}e.anchorMap[t]=n}function E(e){return{position:e.position,line:e.line,lineStart:e.lineStart,lineIndent:e.lineIndent,firstTabInLine:e.firstTabInLine,tag:e.tag,anchor:e.anchor,kind:e.kind,result:e.result}}function N(e,t){e.position=t.position,e.line=t.line,e.lineStart=t.lineStart,e.lineIndent=t.lineIndent,e.firstTabInLine=t.firstTabInLine,e.tag=t.tag,e.anchor=t.anchor,e.kind=t.kind,e.result=t.result}var L={YAML:function(e,t,n){null!==e.version&&j(e,"duplication of %YAML directive"),1!==n.length&&j(e,"YAML directive accepts exactly one argument");var r=/^([0-9]+)\.([0-9]+)$/.exec(n[0]);null===r&&j(e,"ill-formed argument of the YAML directive");var i=parseInt(r[1],10),o=parseInt(r[2],10);1!==i&&j(e,"unacceptable YAML version of the document"),e.version=n[0],e.checkLineBreaks=o<2,1!==o&&2!==o&&M(e,"unsupported YAML version of the document")},TAG:function(e,t,n){var r;2!==n.length&&j(e,"TAG directive accepts exactly two arguments");var i=n[0];r=n[1],p.test(i)||j(e,"ill-formed tag handle (first argument) of the TAG directive"),l.call(e.tagMap,i)&&j(e,'there is a previously declared suffix for "'+i+'" tag handle'),f.test(r)||j(e,"ill-formed tag prefix (second argument) of the TAG directive");try{r=decodeURIComponent(r)}catch(t){j(e,"tag prefix is malformed: "+r)}e.tagMap[i]=r}};function _(e,t,n,r){if(t<n){var i=e.input.slice(t,n);if(r)for(var o=0,a=i.length;o<a;o+=1){var l=i.charCodeAt(o);9===l||l>=32&&l<=1114111||j(e,"expected valid JSON character")}else u.test(i)&&j(e,"the stream contains non-printable characters");e.result+=i}}function D(e){e.totalMergeKeys++,-1!==e.maxTotalMergeKeys&&e.totalMergeKeys>e.maxTotalMergeKeys&&j(e,"merge keys exceeded maxTotalMergeKeys ("+e.maxTotalMergeKeys+")")}function U(e,n,r,i){t.isObject(r)||j(e,"cannot merge mappings; the provided source object is unacceptable"),D(e);for(var o=Object.keys(r),a=0,u=o.length;a<u;a+=1){var c=o[a];D(e),l.call(n,c)||(x(n,c,r[c]),i[c]=!0)}}function q(t,n,r,i,o,a,u,c,s){if(Array.isArray(o))for(var p=0,f=(o=Array.prototype.slice.call(o)).length;p<f;p+=1)Array.isArray(o[p])&&j(t,"nested arrays are not supported inside keys"),"object"===e(o)&&"[object Object]"===d(o[p])&&(o[p]="[object Object]");if("object"===e(o)&&"[object Object]"===d(o)&&(o="[object Object]"),o=String(o),null===n&&(n={}),"tag:yaml.org,2002:merge"===i)if(Array.isArray(a)){a.length>100&&j(t,"abnormal merge sequence size");for(var h=0,m=a.length;h<m;h+=1)U(t,n,a[h],r)}else U(t,n,a,r);else t.json||l.call(r,o)||!l.call(n,o)||(t.line=u||t.line,t.lineStart=c||t.lineStart,t.position=s||t.position,j(t,"duplicated mapping key")),x(n,o,a),delete r[o];return n}function Y(e){var t=e.input.charCodeAt(e.position);10===t?e.position++:13===t?(e.position++,10===e.input.charCodeAt(e.position)&&e.position++):j(e,"a line break is expected"),e.line+=1,e.lineStart=e.position,e.firstTabInLine=-1}function K(e,t,n){for(var r=0,i=e.input.charCodeAt(e.position);0!==i;){for(;m(i);)9===i&&-1===e.firstTabInLine&&(e.firstTabInLine=e.position),i=e.input.charCodeAt(++e.position);if(t&&35===i)do{i=e.input.charCodeAt(++e.position)}while(10!==i&&13!==i&&0!==i);if(!h(i))break;for(Y(e),i=e.input.charCodeAt(e.position),r++,e.lineIndent=0;32===i;)e.lineIndent++,i=e.input.charCodeAt(++e.position)}return-1!==n&&0!==r&&e.lineIndent<n&&M(e,"deficient indentation"),r}function R(e){var t=e.position,n=e.input.charCodeAt(t);return!(45!==n&&46!==n||n!==e.input.charCodeAt(t+1)||n!==e.input.charCodeAt(t+2)||(t+=3,0!==(n=e.input.charCodeAt(t))&&!g(n)))}function H(e,n){1===n?e.result+=" ":n>1&&(e.result+=t.repeat("\n",n-1))}function P(e,t){var n=e.tag,r=e.anchor,i=[],o=!1;if(-1!==e.firstTabInLine)return!1;null!==e.anchor&&F(e,e.anchor,i);for(var a=e.input.charCodeAt(e.position);0!==a&&(-1!==e.firstTabInLine&&(e.position=e.firstTabInLine,j(e,"tab characters must not be used in indentation")),45===a);){if(!g(e.input.charCodeAt(e.position+1)))break;if(o=!0,e.position++,K(e,!0,-1)&&e.lineIndent<=t)i.push(null),a=e.input.charCodeAt(e.position);else{var l=e.line;if(Q(e,t,3,!1,!0),i.push(e.result),K(e,!0,-1),a=e.input.charCodeAt(e.position),(e.line===l||e.lineIndent>t)&&0!==a)j(e,"bad indentation of a sequence entry");else if(e.lineIndent<t)break}}return!!o&&(e.tag=n,e.anchor=r,e.kind="sequence",e.result=i,!0)}function B(e,t,n){var r,i,o,a,l=e.tag,u=e.anchor,c={},s=Object.create(null),p=null,f=null,d=null,h=!1,y=!1;if(-1!==e.firstTabInLine)return!1;null!==e.anchor&&F(e,e.anchor,c);for(var v=e.input.charCodeAt(e.position);0!==v;){h||-1===e.firstTabInLine||(e.position=e.firstTabInLine,j(e,"tab characters must not be used in indentation"));var b=e.input.charCodeAt(e.position+1),A=e.line;if(63!==v&&58!==v||!g(b)){if(i=e.line,o=e.lineStart,a=e.position,!Q(e,n,2,!1,!0))break;if(e.line===A){for(v=e.input.charCodeAt(e.position);m(v);)v=e.input.charCodeAt(++e.position);if(58===v)g(v=e.input.charCodeAt(++e.position))||j(e,"a whitespace character is expected after the key-value separator within a block mapping"),h&&(q(e,c,s,p,f,null,i,o,a),p=f=d=null),y=!0,h=!1,r=!1,p=e.tag,f=e.result;else{if(!y)return e.tag=l,e.anchor=u,!0;j(e,"can not read an implicit mapping pair; a colon is missed")}}else{if(!y)return e.tag=l,e.anchor=u,!0;j(e,"can not read a block mapping entry; a multiline key may not be an implicit key")}}else 63===v?(h&&(q(e,c,s,p,f,null,i,o,a),p=f=d=null),y=!0,h=!0,r=!0):h?(h=!1,r=!0):j(e,"incomplete explicit mapping pair; a key node is missed; or followed by a non-tabulated empty line"),e.position+=1,v=b;if((e.line===A||e.lineIndent>t)&&(h&&(i=e.line,o=e.lineStart,a=e.position),Q(e,t,4,!0,r)&&(h?f=e.result:d=e.result),h||(q(e,c,s,p,f,d,i,o,a),p=f=d=null),K(e,!0,-1),v=e.input.charCodeAt(e.position)),(e.line===A||e.lineIndent>t)&&0!==v)j(e,"bad indentation of a mapping entry");else if(e.lineIndent<t)break}return h&&q(e,c,s,p,f,null,i,o,a),y&&(e.tag=l,e.anchor=u,e.kind="mapping",e.result=c),y}function $(e){var t,n,r=!1,i=!1,o=e.input.charCodeAt(e.position);if(33!==o)return!1;null!==e.tag&&j(e,"duplication of a tag property"),60===(o=e.input.charCodeAt(++e.position))?(r=!0,o=e.input.charCodeAt(++e.position)):33===o?(i=!0,t="!!",o=e.input.charCodeAt(++e.position)):t="!";var a=e.position;if(r){do{o=e.input.charCodeAt(++e.position)}while(0!==o&&62!==o);e.position<e.length?(n=e.input.slice(a,e.position),o=e.input.charCodeAt(++e.position)):j(e,"unexpected end of the stream within a verbatim tag")}else{for(;0!==o&&!g(o);)33===o&&(i?j(e,"tag suffix cannot contain exclamation marks"):(t=e.input.slice(a-1,e.position+1),p.test(t)||j(e,"named tag handle cannot contain such characters"),i=!0,a=e.position+1)),o=e.input.charCodeAt(++e.position);n=e.input.slice(a,e.position),s.test(n)&&j(e,"tag suffix cannot contain flow indicator characters")}n&&!f.test(n)&&j(e,"tag name cannot contain such characters: "+n);try{n=decodeURIComponent(n)}catch(t){j(e,"tag name is malformed: "+n)}return r?e.tag=n:l.call(e.tagMap,t)?e.tag=e.tagMap[t]+n:"!"===t?e.tag="!"+n:"!!"===t?e.tag="tag:yaml.org,2002:"+n:j(e,'undeclared tag handle "'+t+'"'),!0}function Z(e){var t=e.input.charCodeAt(e.position);if(38!==t)return!1;null!==e.anchor&&j(e,"duplication of an anchor property"),t=e.input.charCodeAt(++e.position);for(var n=e.position;0!==t&&!g(t)&&!y(t);)t=e.input.charCodeAt(++e.position);return e.position===n&&j(e,"name of an anchor node must contain at least one character"),e.anchor=e.input.slice(n,e.position),!0}function z(e,t,n,r){var i=E(e);return function(e){e.anchorMapTransactions.push(Object.create(null))}(e),N(e,t),e.tag=null,e.anchor=null,e.kind=null,e.result=null,B(e,n,r)&&"mapping"===e.kind?(function(e){var t=e.anchorMapTransactions.pop(),n=e.anchorMapTransactions;if(0!==n.length)for(var r=n[n.length-1],i=Object.keys(t),o=0,a=i.length;o<a;o+=1){var u=i[o];l.call(r,u)||(r[u]=t[u])}}(e),!0):(function(e){for(var t=e.anchorMapTransactions.pop(),n=Object.keys(t),r=n.length-1;r>=0;r-=1){var i=t[n[r]];i.existed?e.anchorMap[n[r]]=i.value:delete e.anchorMap[n[r]]}}(e),N(e,i),!1)}function Q(e,n,r,i,o){var a,u,c,s,p,f=1,d=!1,k=!1,x=null;e.depth>=e.maxDepth&&j(e,"nesting exceeded maxDepth ("+e.maxDepth+")"),e.depth+=1,null!==e.listener&&e.listener("open",e),e.tag=null,e.anchor=null,e.kind=null,e.result=null;var I=a=u=4===r||3===r;if(i&&K(e,!0,-1)&&(d=!0,e.lineIndent>n?f=1:e.lineIndent===n?f=0:e.lineIndent<n&&(f=-1)),1===f)for(;;){var T=e.input.charCodeAt(e.position),O=E(e);if(d&&(33===T&&null!==e.tag||38===T&&null!==e.anchor))break;if(!$(e)&&!Z(e))break;null===x&&(x=O),K(e,!0,-1)?(d=!0,u=I,e.lineIndent>n?f=1:e.lineIndent===n?f=0:e.lineIndent<n&&(f=-1)):u=!1}if(u&&(u=d||o),1===f||4===r)if(s=1===r||2===r?n:n+1,p=e.position-e.lineStart,1===f)if(u&&(P(e,p)||B(e,p,s))||function(e,t){var n,r,i,o,a,l,u,c,s,p,f,d=!0,h=e.tag,m=e.anchor,y=Object.create(null),v=e.input.charCodeAt(e.position);if(91===v)a=93,c=!1,o=[];else{if(123!==v)return!1;a=125,c=!0,o={}}for(null!==e.anchor&&F(e,e.anchor,o),v=e.input.charCodeAt(++e.position);0!==v;){if(K(e,!0,t),(v=e.input.charCodeAt(e.position))===a)return e.position++,e.tag=h,e.anchor=m,e.kind=c?"mapping":"sequence",e.result=o,!0;d?44===v&&j(e,"expected the node content, but found ','"):j(e,"missed comma between flow collection entries"),f=null,l=u=!1,63===v&&g(e.input.charCodeAt(e.position+1))&&(l=u=!0,e.position++,K(e,!0,t)),n=e.line,r=e.lineStart,i=e.position,Q(e,t,1,!1,!0),p=e.tag,s=e.result,K(e,!0,t),v=e.input.charCodeAt(e.position),!u&&e.line!==n||58!==v||(l=!0,v=e.input.charCodeAt(++e.position),K(e,!0,t),Q(e,t,1,!1,!0),f=e.result),c?q(e,o,y,p,s,f,n,r,i):l?o.push(q(e,null,y,p,s,f,n,r,i)):o.push(s),K(e,!0,t),44===(v=e.input.charCodeAt(e.position))?(d=!0,v=e.input.charCodeAt(++e.position)):d=!1}j(e,"unexpected end of the stream within a flow collection")}(e,s))k=!0;else{var M=e.input.charCodeAt(e.position);null!==x&&I&&!u&&124!==M&&62!==M&&z(e,x,x.position-x.lineStart,s)||a&&function(e,n){var r,i,o=1,a=!1,l=!1,u=n,c=0,s=!1,p=e.input.charCodeAt(e.position);if(124===p)r=!1;else{if(62!==p)return!1;r=!0}for(e.kind="scalar",e.result="";0!==p;)if(43===(p=e.input.charCodeAt(++e.position))||45===p)1===o?o=43===p?3:2:j(e,"repeat of a chomping mode identifier");else{if(!((i=A(p))>=0))break;0===i?j(e,"bad explicit indentation width of a block scalar; it cannot be less than one"):l?j(e,"repeat of an indentation width identifier"):(u=n+i-1,l=!0)}if(m(p)){do{p=e.input.charCodeAt(++e.position)}while(m(p));if(35===p)do{p=e.input.charCodeAt(++e.position)}while(!h(p)&&0!==p)}for(;0!==p;){for(Y(e),e.lineIndent=0,p=e.input.charCodeAt(e.position);(!l||e.lineIndent<u)&&32===p;)e.lineIndent++,p=e.input.charCodeAt(++e.position);if(!l&&e.lineIndent>u&&(u=e.lineIndent),h(p))c++;else{if(l||0!==u||j(e,"missing indentation for block scalar"),e.lineIndent<u){3===o?e.result+=t.repeat("\n",a?1+c:c):1===o&&a&&(e.result+="\n");break}r?m(p)?(s=!0,e.result+=t.repeat("\n",a?1+c:c)):s?(s=!1,e.result+=t.repeat("\n",c+1)):0===c?a&&(e.result+=" "):e.result+=t.repeat("\n",c):e.result+=t.repeat("\n",a?1+c:c),a=!0,l=!0,c=0;for(var f=e.position;!h(p)&&0!==p;)p=e.input.charCodeAt(++e.position);_(e,f,e.position,!1)}}return!0}(e,s)||function(e,t){var n,r,i=e.input.charCodeAt(e.position);if(39!==i)return!1;for(e.kind="scalar",e.result="",e.position++,n=r=e.position;0!==(i=e.input.charCodeAt(e.position));)if(39===i){if(_(e,n,e.position,!0),39!==(i=e.input.charCodeAt(++e.position)))return!0;n=e.position,e.position++,r=e.position}else h(i)?(_(e,n,r,!0),H(e,K(e,!1,t)),n=r=e.position):e.position===e.lineStart&&R(e)?j(e,"unexpected end of the document within a single quoted scalar"):(e.position++,m(i)||(r=e.position));j(e,"unexpected end of the stream within a single quoted scalar")}(e,s)||function(e,t){var n,r,i,o=e.input.charCodeAt(e.position);if(34!==o)return!1;for(e.kind="scalar",e.result="",e.position++,n=r=e.position;0!==(o=e.input.charCodeAt(e.position));){if(34===o)return _(e,n,e.position,!0),e.position++,!0;if(92===o){if(_(e,n,e.position,!0),h(o=e.input.charCodeAt(++e.position)))K(e,!1,t);else if(o<256&&C[o])e.result+=S[o],e.position++;else if((i=b(o))>0){for(var a=i,l=0;a>0;a--)(i=v(o=e.input.charCodeAt(++e.position)))>=0?l=(l<<4)+i:j(e,"expected hexadecimal character");e.result+=w(l),e.position++}else j(e,"unknown escape sequence");n=r=e.position}else h(o)?(_(e,n,r,!0),H(e,K(e,!1,t)),n=r=e.position):e.position===e.lineStart&&R(e)?j(e,"unexpected end of the document within a double quoted scalar"):(e.position++,m(o)||(r=e.position))}j(e,"unexpected end of the stream within a double quoted scalar")}(e,s)?k=!0:!function(e){var t=e.input.charCodeAt(e.position);if(42!==t)return!1;t=e.input.charCodeAt(++e.position);for(var n=e.position;0!==t&&!g(t)&&!y(t);)t=e.input.charCodeAt(++e.position);e.position===n&&j(e,"name of an alias node must contain at least one character");var r=e.input.slice(n,e.position);return l.call(e.anchorMap,r)||j(e,'unidentified alias "'+r+'"'),e.result=e.anchorMap[r],K(e,!0,-1),!0}(e)?function(e,t,n){var r,i,o,a,l,u,c=e.kind,s=e.result,p=e.input.charCodeAt(e.position);if(g(p)||y(p)||35===p||38===p||42===p||33===p||124===p||62===p||39===p||34===p||37===p||64===p||96===p)return!1;if(63===p||45===p){var f=e.input.charCodeAt(e.position+1);if(g(f)||n&&y(f))return!1}for(e.kind="scalar",e.result="",r=i=e.position,o=!1;0!==p;){if(58===p){var d=e.input.charCodeAt(e.position+1);if(g(d)||n&&y(d))break}else if(35===p){if(g(e.input.charCodeAt(e.position-1)))break}else{if(e.position===e.lineStart&&R(e)||n&&y(p))break;if(h(p)){if(a=e.line,l=e.lineStart,u=e.lineIndent,K(e,!1,-1),e.lineIndent>=t){o=!0,p=e.input.charCodeAt(e.position);continue}e.position=i,e.line=a,e.lineStart=l,e.lineIndent=u;break}}o&&(_(e,r,i,!1),H(e,e.line-a),r=i=e.position,o=!1),m(p)||(i=e.position+1),p=e.input.charCodeAt(++e.position)}return _(e,r,i,!1),!!e.result||(e.kind=c,e.result=s,!1)}(e,s,1===r)&&(k=!0,null===e.tag&&(e.tag="?")):(k=!0,null===e.tag&&null===e.anchor||j(e,"alias node should not have any properties")),null!==e.anchor&&F(e,e.anchor,e.result)}else 0===f&&(k=u&&P(e,p));if(null===e.tag)null!==e.anchor&&F(e,e.anchor,e.result);else if("?"===e.tag){null!==e.result&&"scalar"!==e.kind&&j(e,'unacceptable node kind for !<?> tag; it should be "scalar", not "'+e.kind+'"');for(var N=0,L=e.implicitTypes.length;N<L;N+=1)if((c=e.implicitTypes[N]).resolve(e.result)){e.result=c.construct(e.result),e.tag=c.tag,null!==e.anchor&&F(e,e.anchor,e.result);break}}else if("!"!==e.tag){if(l.call(e.typeMap[e.kind||"fallback"],e.tag))c=e.typeMap[e.kind||"fallback"][e.tag];else{c=null;for(var D=e.typeMap.multi[e.kind||"fallback"],U=0,W=D.length;U<W;U+=1)if(e.tag.slice(0,D[U].tag.length)===D[U].tag){c=D[U];break}}c||j(e,"unknown tag !<"+e.tag+">"),null!==e.result&&c.kind!==e.kind&&j(e,"unacceptable node kind for !<"+e.tag+'> tag; it should be "'+c.kind+'", not "'+e.kind+'"'),c.resolve(e.result,e.tag)?(e.result=c.construct(e.result,e.tag),null!==e.anchor&&F(e,e.anchor,e.result)):j(e,"cannot resolve a node with !<"+e.tag+"> explicit tag")}return null!==e.listener&&e.listener("close",e),e.depth-=1,null!==e.tag||null!==e.anchor||k}function X(e){var t,n=e.position,r=!1;for(e.version=null,e.checkLineBreaks=e.legacy,e.tagMap=Object.create(null),e.anchorMap=Object.create(null);0!==(t=e.input.charCodeAt(e.position))&&(K(e,!0,-1),t=e.input.charCodeAt(e.position),!(e.lineIndent>0||37!==t));){r=!0,t=e.input.charCodeAt(++e.position);for(var i=e.position;0!==t&&!g(t);)t=e.input.charCodeAt(++e.position);var o=e.input.slice(i,e.position),a=[];for(o.length<1&&j(e,"directive name must not be less than one character in length");0!==t;){for(;m(t);)t=e.input.charCodeAt(++e.position);if(35===t){do{t=e.input.charCodeAt(++e.position)}while(0!==t&&!h(t));break}if(h(t))break;for(i=e.position;0!==t&&!g(t);)t=e.input.charCodeAt(++e.position);a.push(e.input.slice(i,e.position))}0!==t&&Y(e),l.call(L,o)?L[o](e,o,a):M(e,'unknown document directive "'+o+'"')}K(e,!0,-1),0===e.lineIndent&&45===e.input.charCodeAt(e.position)&&45===e.input.charCodeAt(e.position+1)&&45===e.input.charCodeAt(e.position+2)?(e.position+=3,K(e,!0,-1)):r&&j(e,"directives end mark is expected"),Q(e,e.lineIndent-1,4,!1,!0),K(e,!0,-1),e.checkLineBreaks&&c.test(e.input.slice(n,e.position))&&M(e,"non-ASCII line breaks are interpreted as content"),e.documents.push(e.result),e.position===e.lineStart&&R(e)?46===e.input.charCodeAt(e.position)&&(e.position+=3,K(e,!0,-1)):e.position<e.length-1&&j(e,"end of the stream or a document separator is expected")}function ee(e,t){t=t||{},0!==(e=String(e)).length&&(10!==e.charCodeAt(e.length-1)&&13!==e.charCodeAt(e.length-1)&&(e+="\n"),65279===e.charCodeAt(0)&&(e=e.slice(1)));var n=new T(e,t),r=e.indexOf("\0");for(-1!==r&&(n.position=r,j(n,"null byte is not allowed in input")),n.input+="\0";32===n.input.charCodeAt(n.position);)n.lineIndent+=1,n.position+=1;for(;n.position<n.length-1;)X(n);return n.documents}return G.loadAll=function(t,n,r){null!==n&&"object"===e(n)&&void 0===r&&(r=n,n=null);var i=ee(t,r);if("function"!=typeof n)return i;for(var o=0,a=i.length;o<a;o+=1)n(i[o])},G.load=function(e,t){var r=ee(e,t);if(0!==r.length){if(1===r.length)return r[0];throw new n("expected a single document in the stream, but found more")}},G}var ye,ve,be={};function Ae(){if(ye)return be;function e(t){return(e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e})(t)}ye=1;var t=V(),n=J(),r=me(),i=Object.prototype.toString,o=Object.prototype.hasOwnProperty,a=65279,l={0:"\\0",7:"\\a",8:"\\b",9:"\\t",10:"\\n",11:"\\v",12:"\\f",13:"\\r",27:"\\e",34:'\\"',92:"\\\\",133:"\\N",160:"\\_",8232:"\\L",8233:"\\P"},u=["y","Y","yes","Yes","YES","on","On","ON","n","N","no","No","NO","off","Off","OFF"],c=/^[-+]?[0-9_]+(?::[0-9_]+)+(?:\.[0-9_]*)?$/;function s(e){var r,i,o=e.toString(16).toUpperCase();if(e<=255)r="x",i=2;else if(e<=65535)r="u",i=4;else{if(!(e<=4294967295))throw new n("code point within a string may not be greater than 0xFFFFFFFF");r="U",i=8}return"\\"+r+t.repeat("0",i-o.length)+o}function p(e){this.schema=e.schema||r,this.indent=Math.max(1,e.indent||2),this.noArrayIndent=e.noArrayIndent||!1,this.skipInvalid=e.skipInvalid||!1,this.flowLevel=t.isNothing(e.flowLevel)?-1:e.flowLevel,this.styleMap=function(e,t){if(null===t)return{};for(var n={},r=Object.keys(t),i=0,a=r.length;i<a;i+=1){var l=r[i],u=String(t[l]);"!!"===l.slice(0,2)&&(l="tag:yaml.org,2002:"+l.slice(2));var c=e.compiledTypeMap.fallback[l];c&&o.call(c.styleAliases,u)&&(u=c.styleAliases[u]),n[l]=u}return n}(this.schema,e.styles||null),this.sortKeys=e.sortKeys||!1,this.lineWidth=e.lineWidth||80,this.noRefs=e.noRefs||!1,this.noCompatMode=e.noCompatMode||!1,this.condenseFlow=e.condenseFlow||!1,this.quotingType='"'===e.quotingType?2:1,this.forceQuotes=e.forceQuotes||!1,this.replacer="function"==typeof e.replacer?e.replacer:null,this.implicitTypes=this.schema.compiledImplicit,this.explicitTypes=this.schema.compiledExplicit,this.tag=null,this.result="",this.duplicates=[],this.usedDuplicates=null}function f(e,n){for(var r=t.repeat(" ",n),i=0,o="",a=e.length;i<a;){var l=void 0,u=e.indexOf("\n",i);-1===u?(l=e.slice(i),i=a):(l=e.slice(i,u+1),i=u+1),l.length&&"\n"!==l&&(o+=r),o+=l}return o}function d(e,n){return"\n"+t.repeat(" ",e.indent*n)}function h(e){return 32===e||9===e}function m(e){return e>=32&&e<=126||e>=161&&e<=55295&&8232!==e&&8233!==e||e>=57344&&e<=65533&&e!==a||e>=65536&&e<=1114111}function g(e){return m(e)&&e!==a&&13!==e&&10!==e}function y(e,t,n){var r=g(e),i=r&&!h(e);return(n?r:r&&44!==e&&91!==e&&93!==e&&123!==e&&125!==e)&&35!==e&&!(58===t&&!i)||g(t)&&!h(t)&&35===e||58===t&&i}function v(e,t){var n,r=e.charCodeAt(t);return r>=55296&&r<=56319&&t+1<e.length&&(n=e.charCodeAt(t+1))>=56320&&n<=57343?1024*(r-55296)+n-56320+65536:r}function b(e){return/^\n* /.test(e)}function A(e,t,n,r,i,o,l,u){var c,s,p=0,f=null,d=!1,g=!1,A=-1!==r,k=-1,w=m(s=v(e,0))&&s!==a&&!h(s)&&45!==s&&63!==s&&58!==s&&44!==s&&91!==s&&93!==s&&123!==s&&125!==s&&35!==s&&38!==s&&42!==s&&33!==s&&124!==s&&61!==s&&62!==s&&39!==s&&34!==s&&37!==s&&64!==s&&96!==s&&function(e){return!h(e)&&58!==e}(v(e,e.length-1));if(t||l)for(c=0;c<e.length;p>=65536?c+=2:c++){if(!m(p=v(e,c)))return 5;w=w&&y(p,f,u),f=p}else{for(c=0;c<e.length;p>=65536?c+=2:c++){if(10===(p=v(e,c)))d=!0,A&&(g=g||c-k-1>r&&" "!==e[k+1],k=c);else if(!m(p))return 5;w=w&&y(p,f,u),f=p}g=g||A&&c-k-1>r&&" "!==e[k+1]}return d||g?n>9&&b(e)?5:l?2===o?5:2:g?4:3:!w||l||i(e)?2===o?5:2:1}function k(e,t,r,i,o){e.dump=function(){if(0===t.length)return 2===e.quotingType?'""':"''";if(!e.noCompatMode&&(-1!==u.indexOf(t)||c.test(t)))return 2===e.quotingType?'"'+t+'"':"'"+t+"'";var a=e.indent*Math.max(1,r),p=-1===e.lineWidth?-1:Math.max(Math.min(e.lineWidth,40),e.lineWidth-a),d=i||e.flowLevel>-1&&r>=e.flowLevel;switch(A(t,d,e.indent,p,function(t){return function(e,t){for(var n=0,r=e.implicitTypes.length;n<r;n+=1)if(e.implicitTypes[n].resolve(t))return!0;return!1}(e,t)},e.quotingType,e.forceQuotes&&!i,o)){case 1:return t;case 2:return"'"+t.replace(/'/g,"''")+"'";case 3:return"|"+w(t,e.indent)+x(f(t,a));case 4:return">"+w(t,e.indent)+x(f(function(e,t){var n,r,i=/(\n+)([^\n]*)/g,o=(l=e.indexOf("\n"),l=-1!==l?l:e.length,i.lastIndex=l,C(e.slice(0,l),t)),a="\n"===e[0]||" "===e[0];var l;for(;r=i.exec(e);){var u=r[1],c=r[2];n=" "===c[0],o+=u+(a||n||""===c?"":"\n")+C(c,t),a=n}return o}(t,p),a));case 5:return'"'+function(e){for(var t="",n=0,r=0;r<e.length;n>=65536?r+=2:r++){n=v(e,r);var i=l[n];!i&&m(n)?(t+=e[r],n>=65536&&(t+=e[r+1])):t+=i||s(n)}return t}(t)+'"';default:throw new n("impossible error: invalid scalar style")}}()}function w(e,t){var n=b(e)?String(t):"",r="\n"===e[e.length-1];return n+(r&&("\n"===e[e.length-2]||"\n"===e)?"+":r?"":"-")+"\n"}function x(e){return"\n"===e[e.length-1]?e.slice(0,-1):e}function C(e,t){if(""===e||" "===e[0])return e;for(var n,r,i=/ [^ ]/g,o=0,a=0,l=0,u="";n=i.exec(e);)(l=n.index)-o>t&&(r=a>o?a:l,u+="\n"+e.slice(o,r),o=r+1),a=l;return u+="\n",e.length-o>t&&a>o?u+=e.slice(o,a)+"\n"+e.slice(a+1):u+=e.slice(o),u.slice(1)}function S(e,t,n,r){for(var i="",o=e.tag,a=0,l=n.length;a<l;a+=1){var u=n[a];e.replacer&&(u=e.replacer.call(n,String(a),u)),(T(e,t+1,u,!0,!0,!1,!0)||void 0===u&&T(e,t+1,null,!0,!0,!1,!0))&&(r&&""===i||(i+=d(e,t)),e.dump&&10===e.dump.charCodeAt(0)?i+="-":i+="- ",i+=e.dump)}e.tag=o,e.dump=i||"[]"}function I(t,r,a){for(var l=a?t.explicitTypes:t.implicitTypes,u=0,c=l.length;u<c;u+=1){var s=l[u];if((s.instanceOf||s.predicate)&&(!s.instanceOf||"object"===e(r)&&r instanceof s.instanceOf)&&(!s.predicate||s.predicate(r))){if(a?s.multi&&s.representName?t.tag=s.representName(r):t.tag=s.tag:t.tag="?",s.represent){var p=t.styleMap[s.tag]||s.defaultStyle,f=void 0;if("[object Function]"===i.call(s.represent))f=s.represent(r,p);else{if(!o.call(s.represent,p))throw new n("!<"+s.tag+'> tag resolver accepts not "'+p+'" style');f=s.represent[p](r,p)}t.dump=f}return!0}}return!1}function T(e,t,r,o,a,l,u){e.tag=null,e.dump=r,I(e,r,!1)||I(e,r,!0);var c=i.call(e.dump),s=o;o&&(o=e.flowLevel<0||e.flowLevel>t);var p,f,h="[object Object]"===c||"[object Array]"===c;if(h&&(f=-1!==(p=e.duplicates.indexOf(r))),(null!==e.tag&&"?"!==e.tag||f||2!==e.indent&&t>0)&&(a=!1),f&&e.usedDuplicates[p])e.dump="*ref_"+p;else{if(h&&f&&!e.usedDuplicates[p]&&(e.usedDuplicates[p]=!0),"[object Object]"===c)o&&0!==Object.keys(e.dump).length?(!function(e,t,r,i){var o="",a=e.tag,l=Object.keys(r);if(!0===e.sortKeys)l.sort();else if("function"==typeof e.sortKeys)l.sort(e.sortKeys);else if(e.sortKeys)throw new n("sortKeys must be a boolean or a function");for(var u=0,c=l.length;u<c;u+=1){var s="";i&&""===o||(s+=d(e,t));var p=l[u],f=r[p];if(e.replacer&&(f=e.replacer.call(r,p,f)),T(e,t+1,p,!0,!0,!0)){var h=null!==e.tag&&"?"!==e.tag||e.dump&&e.dump.length>1024;h&&(e.dump&&10===e.dump.charCodeAt(0)?s+="?":s+="? "),s+=e.dump,h&&(s+=d(e,t)),T(e,t+1,f,!0,h)&&(e.dump&&10===e.dump.charCodeAt(0)?s+=":":s+=": ",o+=s+=e.dump)}}e.tag=a,e.dump=o||"{}"}(e,t,e.dump,a),f&&(e.dump="&ref_"+p+e.dump)):(!function(e,t,n){for(var r="",i=e.tag,o=Object.keys(n),a=0,l=o.length;a<l;a+=1){var u="";""!==r&&(u+=", "),e.condenseFlow&&(u+='"');var c=o[a],s=n[c];e.replacer&&(s=e.replacer.call(n,c,s)),T(e,t,c,!1,!1)&&(e.dump.length>1024&&(u+="? "),u+=e.dump+(e.condenseFlow?'"':"")+":"+(e.condenseFlow?"":" "),T(e,t,s,!1,!1)&&(r+=u+=e.dump))}e.tag=i,e.dump="{"+r+"}"}(e,t,e.dump),f&&(e.dump="&ref_"+p+" "+e.dump));else if("[object Array]"===c)o&&0!==e.dump.length?(e.noArrayIndent&&!u&&t>0?S(e,t-1,e.dump,a):S(e,t,e.dump,a),f&&(e.dump="&ref_"+p+e.dump)):(!function(e,t,n){for(var r="",i=e.tag,o=0,a=n.length;o<a;o+=1){var l=n[o];e.replacer&&(l=e.replacer.call(n,String(o),l)),(T(e,t,l,!1,!1)||void 0===l&&T(e,t,null,!1,!1))&&(""!==r&&(r+=","+(e.condenseFlow?"":" ")),r+=e.dump)}e.tag=i,e.dump="["+r+"]"}(e,t,e.dump),f&&(e.dump="&ref_"+p+" "+e.dump));else{if("[object String]"!==c){if("[object Undefined]"===c)return!1;if(e.skipInvalid)return!1;throw new n("unacceptable kind of an object to dump "+c)}"?"!==e.tag&&k(e,e.dump,t,l,s)}if(null!==e.tag&&"?"!==e.tag){var m=encodeURI("!"===e.tag[0]?e.tag.slice(1):e.tag).replace(/!/g,"%21");m="!"===e.tag[0]?"!"+m:"tag:yaml.org,2002:"===m.slice(0,18)?"!!"+m.slice(18):"!<"+m+">",e.dump=m+" "+e.dump}}return!0}function O(e,t){var n=[],r=[];j(e,n,r);for(var i=r.length,o=0;o<i;o+=1)t.duplicates.push(n[r[o]]);t.usedDuplicates=new Array(i)}function j(t,n,r){if(null!==t&&"object"===e(t)){var i=n.indexOf(t);if(-1!==i)-1===r.indexOf(i)&&r.push(i);else if(n.push(t),Array.isArray(t))for(var o=0,a=t.length;o<a;o+=1)j(t[o],n,r);else for(var l=Object.keys(t),u=0,c=l.length;u<c;u+=1)j(t[l[u]],n,r)}}return be.dump=function(e,t){var n=new p(t=t||{});n.noRefs||O(e,n);var r=e;return n.replacer&&(r=n.replacer.call({"":r},"",r)),T(n,0,r,!0,!0)?n.dump+"\n":""},be}var ke=t(function(){if(ve)return $;ve=1;var e=ge(),t=Ae();function n(e,t){return function(){throw new Error("Function yaml."+e+" is removed in js-yaml 4. Use yaml."+t+" instead, which is now safe by default.")}}return $.Type=z(),$.Schema=Q(),$.FAILSAFE_SCHEMA=ne(),$.JSON_SCHEMA=le(),$.CORE_SCHEMA=ue(),$.DEFAULT_SCHEMA=me(),$.load=e.load,$.loadAll=e.loadAll,$.dump=t.dump,$.YAMLException=J(),$.types={binary:pe(),float:ae(),map:te(),null:re(),pairs:de(),set:he(),timestamp:ce(),bool:ie(),int:oe(),merge:se(),omap:fe(),seq:ee(),str:X()},$.safeLoad=n("safeLoad","load"),$.safeLoadAll=n("safeLoadAll","loadAll"),$.safeDump=n("safeDump","dump"),$}()),we=ke.Type,xe=ke.Schema,Ce=ke.FAILSAFE_SCHEMA,Se=ke.JSON_SCHEMA,Ie=ke.CORE_SCHEMA,Te=ke.DEFAULT_SCHEMA,Oe=ke.load,je=ke.loadAll,Me=ke.dump,Fe=ke.YAMLException,Ee=ke.types,Ne=ke.safeLoad,Le=ke.safeLoadAll,_e=ke.safeDump;e.CORE_SCHEMA=Ie,e.DEFAULT_SCHEMA=Te,e.FAILSAFE_SCHEMA=Ce,e.JSON_SCHEMA=Se,e.Schema=xe,e.Type=we,e.YAMLException=Fe,e.default=ke,e.dump=Me,e.load=Oe,e.loadAll=je,e.safeDump=_e,e.safeLoad=Ne,e.safeLoadAll=Le,e.types=Ee,Object.defineProperty(e,"__esModule",{value:!0})});
+
+</script>
+  <script>
+// Local-only interchange for the five numeric columns of a synthetic test.
+const sceneFiles = (() => {
+  const headers = ['总输入 token', '缓存命中 %', '输出 token', '正式请求数', '负载系数 %'];
+  const keys = ['input_tokens', 'cache_hit_percent', 'output_tokens', 'requests', 'load_percent'];
+  const maxRows = 500;
+
+  function template(format, rows) {
+    if (format === 'yaml') {
+      const scenes = rows.map(row => Object.fromEntries(keys.map((key, i) => [key, row[i]])));
+      return new Blob([jsyaml.dump({scenes})], {type:'application/yaml'});
+    }
+    const xml = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    const links = (type, path) => `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/${type}" Target="${path}"/></Relationships>`;
+    const sheet = [headers, ...rows].map((row, i) => {
+      const cells = row.map((value, j) => {
+        const ref = 'ABCDE'[j] + (i+1);
+        return i ? `<c r="${ref}"><v>${value}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t>${value}</t></is></c>`;
+      });
+      return `<row r="${i+1}">${cells.join('')}</row>`;
+    });
+    const files = {
+      '[Content_Types].xml': '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+      '_rels/.rels': links('officeDocument','xl/workbook.xml'),
+      'xl/workbook.xml': `<workbook xmlns="${xml}" xmlns:r="${rel}"><sheets><sheet name="测试场景" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+      'xl/_rels/workbook.xml.rels': links('worksheet','worksheets/sheet1.xml'),
+      'xl/worksheets/sheet1.xml': `<worksheet xmlns="${xml}"><cols><col min="1" max="5" width="20" customWidth="1"/></cols><sheetData>${sheet.join('')}</sheetData></worksheet>`
+    };
+    const bytes = fflate.zipSync(Object.fromEntries(Object.entries(files).map(([name, xml]) => [name, fflate.strToU8(xml)])));
+    return new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+
+  function excelRows(data) {
+    let size = 0;
+    const files = fflate.unzipSync(new Uint8Array(data), { filter(entry) {
+      if (!/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/.test(entry.name)) return false;
+      size += entry.originalSize;
+      if (size > 8 * 1024 * 1024) throw Error('工作簿内容过大，请仅保留测试场景。');
+      return true;
+    }});
+    const elements = (parent, name) => [...parent.getElementsByTagNameNS('*', name)];
+    function parse(path) {
+      if (!files[path]) throw Error('无法读取工作表，请使用 Excel 模板。');
+      const doc = new DOMParser().parseFromString(fflate.strFromU8(files[path]), 'application/xml');
+      if (doc.querySelector('parsererror')) throw Error('Excel 文件格式错误。');
+      return doc;
+    }
+    const sheet = elements(parse('xl/workbook.xml'), 'sheet')[0];
+    const id = sheet?.getAttribute('r:id');
+    const target = elements(parse('xl/_rels/workbook.xml.rels'), 'Relationship').find(r => r.getAttribute('Id') === id)?.getAttribute('Target');
+    const doc = parse(target?.startsWith('/') ? target.slice(1) : 'xl/' + target);
+    const strings = files['xl/sharedStrings.xml'] ? elements(parse('xl/sharedStrings.xml'), 'si').map(el => el.textContent) : [];
+    const rows = [];
+    for (const row of elements(doc, 'row')) {
+      const values = [];
+      for (const cell of elements(row, 'c')) {
+        const col = /^[A-Z]+/.exec(cell.getAttribute('r'))?.[0];
+        const index = col ? 'ABCDE'.indexOf(col) : values.length;
+        if (index < 0 || index > 4) continue;
+        const value = elements(cell, 'v')[0]?.textContent;
+        const type = cell.getAttribute('t');
+        values[index] = type === 'inlineStr' ? cell.textContent : type === 's' ? strings[Number(value)] : value;
+      }
+      if (values.some(v => String(v ?? '').trim())) rows.push(values);
+    }
+    const header = rows.shift() || [];
+    const columns = headers.map((name, i) => header.findIndex(v => [name, keys[i]].includes(String(v).trim())));
+    if (columns.includes(-1)) throw Error('首行缺少必填列，请按 Excel 模板填写。');
+    return rows.map(row => columns.map(i => row[i]));
+  }
+
+  async function parse(file, format) {
+    const excel = format === 'excel';
+    if (!(excel ? /\.xlsx$/i : /\.ya?ml$/i).test(file.name)) throw Error(excel ? '请选择 .xlsx 文件。' : '请选择 .yaml 或 .yml 文件。');
+    if (file.size > 2 * 1024 * 1024) throw Error('文件大小不能超过 2 MB。');
+    let rows;
+    if (excel) {
+      rows = excelRows(await file.arrayBuffer());
+    } else {
+      const doc = jsyaml.load(await file.text(), { schema: jsyaml.JSON_SCHEMA, maxAliasCount: 0 });
+      const items = Array.isArray(doc) ? doc : doc?.scenes;
+      if (!Array.isArray(items)) throw Error('请按 YAML 模板提供 scenes 列表。');
+      if (items.length > maxRows) throw Error('单次最多导入 500 个场景。');
+      rows = items.map(item => keys.map((key, i) => item?.[key] ?? item?.[headers[i]]));
+    }
+    if (!rows.length || rows.length > maxRows) throw Error('请提供 1–500 个测试场景。');
+    return rows.map((row, i) => row.map((cell, j) => {
+      const n = Number(cell);
+      const numeric = typeof cell === 'number' || (typeof cell === 'string' && cell.trim() !== '');
+      const valid = j === 1 ? n >= 0 && n <= 100 : j === 4 ? n > 0 && n <= 100 : Number.isSafeInteger(n) && n > 0;
+      if (!numeric || !Number.isFinite(n) || !valid) throw Error(`场景 ${i+1} 的「${headers[j]}」无效，请检查模板中的数值。`);
+      return n;
+    }));
+  }
+  return { template, parse, headers };
+})();
+
+</script>
+  <script>
+/* Isolated prototype module. No network calls or real benchmark execution. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = escapeHtml;
+  const root = $('performanceConfigField');
+  const modes = {synthetic:'自定义负载测试',agentx:'Agent 会话回放'};
+  const presets = [[6000,5400,1000,1500,25],[16000,14400,1000,1200,27],[32000,28800,1000,800,42],[64000,57600,1000,500,52],[128000,115200,1000,300,69],[256000,230400,1000,200,80]];
+  let mode='synthetic', currentTab='overview';
+  const num = (id, fallback=0) => Number($(id)?.value ?? fallback);
+  const input = (id,label,value,min=1) => `<label>${label}<input id="${id}" type="number" min="${min}" value="${value}"></label>`;
+  root.className='pf';
+  root.innerHTML=`
+  <section class="pf-section"><h3>测试方式</h3><div class="pf-modes">${Object.entries(modes).map(([k,v])=>`<button type="button" class="pf-mode ${k==='synthetic'?'active':''}" data-pf-mode="${k}" aria-pressed="${k==='synthetic'}"><strong>${v}</strong><span>${k==='synthetic'?'自定义输入、输出长度等负载信息，测试延迟与吞吐':'回放多轮会话、上下文复用和子 Agent 并行请求。'}</span></button>`).join('')}</div></section>
+  <section class="pf-section" id="pfSynthetic"><h3>测试场景</h3>
+    <div class="pf-scene-method">
+      <span>配置方式</span>
+      <div class="segmented" role="group" aria-label="测试场景配置方式">
+        <button type="button" data-pf-source="page" class="active" aria-pressed="true">页面配置</button>
+        <button type="button" data-pf-source="excel" aria-pressed="false">上传 Excel</button>
+        <button type="button" data-pf-source="yaml" aria-pressed="false">上传 YAML</button>
+      </div>
+    </div>
+    <div id="pfSceneImport" hidden>
+      <div class="pf-import-actions">
+        <button class="btn" type="button" id="pfChooseFile">选择文件</button>
+        <input type="file" id="pfSceneFile" hidden>
+        <span id="pfFileHint" class="pf-muted"></span>
+        <button class="btn text" type="button" id="pfDownloadTemplate">下载模板</button>
+      </div>
+      <div id="pfImportStatus" role="status"></div>
+      <div class="pf-scroll" id="pfImportPreview" hidden></div>
+    </div>
+    <div id="pfSceneEditor"><p class="pf-muted">缓存命中 % 为配置比例，非实测命中率；前缀长度＝总输入×比例，取整为 token。正式 RPS＝探测吞吐×负载系数；探测结果不代表最大容量。</p><div class="pf-scroll"><table><thead><tr><th>总输入 token</th><th>缓存命中 %</th><th>输出 token</th><th>正式请求数</th><th>负载系数 %</th><th></th></tr></thead><tbody id="pfScenes"></tbody></table></div><div class="pf-tools"><button class="btn" type="button" data-pf-add>＋ 添加场景</button></div></div><details><summary>探测与执行设置</summary><div class="pf-grid">${input('pfProbeConcurrency','探测请求并发',16)}${input('pfProbeOutput','探测输出 token',1)}${input('pfRequestCap','正式请求并发上限（0 为不限）',0,0)}${input('pfSeed','随机种子',42,0)}</div></details></section>
+  <section class="pf-section" id="pfAgent" hidden><h3>会话回放配置</h3><div class="pf-grid"><label>数据集规格<select id="pfDataset"><option value="256k">256K 会话数据集</option><option value="full">完整会话数据集（最高约 1M）</option></select></label><label>并发会话数（逗号分隔）<input id="pfConcurrency" value="8,16,32,64"></label><label>运行规格<select id="pfSpec"><option value="standard">标准测量</option><option value="smoke">快速检查</option><option value="custom">自定义测量</option></select></label>${input('pfDuration','每个并发点正式测量时长（秒）',3600)}${input('pfRepeats','每个并发点重复次数',1)}${input('pfAgentSeed','随机种子',42,0)}</div><p class="pf-muted">并发单位是会话树，子 Agent 可产生额外请求。每个并发点独立预热和测量，不设置目标 RPS。数据集与 AgentX 预设版本由执行环境绑定并随报告保存。</p><p id="pfSpecNote" class="pf-muted">标准测量：正式窗口 3600 秒；起点范围 25%–75%，每通道额外预热 10 个请求。</p></section>
+  <section class="pf-section"><h3>SLO验收标准（可选）</h3>
+    <div class="pf-slo-item"><label class="pf-check"><input id="pfTtftEnabled" type="checkbox">TTFT · 首 token 延迟</label><div id="pfTtftFields" hidden><label>输入长度口径<select id="pfTtftBasis"><option value="total">总输入 token</option><option value="uncached">未命中输入 token</option></select></label><p class="pf-muted">按左闭右开区间 [起点, 终点) 配置。首行起点为 0，后续起点自动跟随上一行终点；仅最后一行终点可留空表示无上限。每个区间至少填写一项阈值，留空的指标不参与验收。单位：秒。</p><div class="pf-scroll"><table><thead><tr><th>起点 token（含）</th><th>终点 token（不含）</th><th>avg &lt;</th><th>P50 &lt;</th><th>P90 &lt;</th><th>P99 &lt;</th><th>操作</th></tr></thead><tbody id="pfTtftRanges"></tbody></table></div><button class="btn" type="button" data-pf-range-add>＋ 添加区间</button><p class="pf-muted">未命中输入依赖服务端逐请求缓存计数，缺失时不可判定；未覆盖的输入区间不参与 TTFT 验收。</p></div></div>
+    <div class="pf-slo-item"><label class="pf-check"><input id="pfTpotEnabled" type="checkbox">TPOT · 每输出 token 耗时</label><div id="pfTpotFields" hidden><p class="pf-muted">至少填写一项阈值，留空的指标不参与验收。单位：ms。</p><div class="pf-grid pf-four">${['avg','P50','P90','P99'].map(k=>input('pfTpot'+k,k+' 上限（ms）','',0).replace('<input ', '<input placeholder="不限制" ')).join('')}</div></div></div>
+    <div class="pf-slo-item"><label class="pf-check"><input id="pfSuccessEnabled" type="checkbox">请求成功率</label><div id="pfSuccessFields" hidden>${input('pfSuccess','请求成功率下限（%）',99,0)}</div></div>
+    <p class="pf-muted">三项独立启用，仅验收已配置的指标。业务验收与执行状态、结果有效性分别展示；快速检查不作业务验收。</p></section>
+  <p class="pf-error" id="pfError" role="alert"></p>`;
+  const sloMetrics=['avg','P50','P90','P99'];
+  function defaultTtftRanges(){return [[0,6000,2,2,5],[6000,16000,4,2.5,5],[16000,32000,6,4,8],[32000,64000,8,8,15],[64000,128000,15,15,35],[128000,256000,30,30,70]].map(([min,max,avg,P50,P90])=>({min,max,metrics:{avg,P50,P90,P99:null}}));}
+  function optionalValue(el){return el.value.trim()===''?null:Number(el.value);}
+  function metricValues(elements){return Object.fromEntries(sloMetrics.map((k,i)=>[k,optionalValue(elements[i])]));}
+  function addRange(r={min:0,max:null,metrics:{avg:null,P50:null,P90:10,P99:null}}){
+    $('pfTtftRanges').insertAdjacentHTML('beforeend',`<tr><td><input aria-label="TTFT 区间起点" disabled type="number" min="0" value="${esc(r.min??0)}"></td><td><input aria-label="TTFT 区间终点" type="number" min="1" placeholder="无上限" value="${esc(r.max??'')}"></td>${sloMetrics.map(k=>`<td><input type="number" min="0" step="any" aria-label="TTFT ${k} 上限秒" placeholder="不限制" value="${esc(r.metrics?.[k]??'')}"></td>`).join('')}<td><button type="button" class="btn text" data-pf-range-remove>删除</button></td></tr>`);
+  }
+  function syncRangeStarts(){
+    const rows=[...$('pfTtftRanges').rows];
+    rows.forEach((row,i)=>{const inputs=row.querySelectorAll('input');inputs[0].disabled=true;inputs[0].value=i===0?'0':rows[i-1].querySelectorAll('input')[1].value;inputs[1].placeholder=i===rows.length-1?'无上限':'请填写终点';});
+    const last=rows.at(-1), end=last?.querySelectorAll('input')[1], start=last?.querySelectorAll('input')[0];
+    const canAdd=!last||(end.value.trim()!==''&&Number.isInteger(Number(end.value))&&Number(end.value)>Number(start.value));
+    const button=root.querySelector('[data-pf-range-add]');button.disabled=!canAdd;button.title=canAdd?'添加下一个连续区间':'请先填写当前末行的有效终点，再添加区间';
+  }
+  function readAcceptance(){syncRangeStarts();return {ttft:{enabled:$('pfTtftEnabled').checked,basis:$('pfTtftBasis').value,comparison:'lt',ranges:[...$('pfTtftRanges').rows].map(row=>{const inputs=[...row.querySelectorAll('input')];return {min:optionalValue(inputs[0]),max:optionalValue(inputs[1]),metrics:metricValues(inputs.slice(2))};})},tpot:{enabled:$('pfTpotEnabled').checked,metrics:metricValues(sloMetrics.map(k=>$('pfTpot'+k)))},success:{enabled:$('pfSuccessEnabled').checked,min:num('pfSuccess')}};}
+  function normalizeAcceptance(c){return c?.acceptance||{ttft:{enabled:!!c?.slo,basis:'total',comparison:'lt',ranges:c?.ttft?[{min:0,max:null,metrics:{avg:null,P50:null,P90:c.ttft,P99:null}}]:defaultTtftRanges()},tpot:{enabled:!!c?.slo,metrics:{avg:null,P50:null,P90:null,P99:c?.tpot||33.33}},success:{enabled:!!c?.slo,min:c?.success??99}};}
+  function rangeError(a){if(!a.ttft.enabled)return '';const ranges=a.ttft.ranges;if(!ranges.length)return 'TTFT：请至少添加一个输入长度区间。';
+    for(let i=0;i<ranges.length;i++){const r=ranges[i];if(r.min===null||!Number.isInteger(r.min)||r.min<0||(r.max!==null&&(!Number.isInteger(r.max)||r.max<=r.min)))return 'TTFT：终点须为大于当前起点的整数。';if(i<ranges.length-1&&r.max===null)return 'TTFT：仅最后一个区间的终点可以留空。';if(r.min!==(i===0?0:ranges[i-1].max))return 'TTFT：区间起点须连续衔接。';}return '';}
+
+  function validateAcceptance(a){if(!a)return '';const error=rangeError(a);if(error)return error;
+    const valid=m=>Object.values(m).some(v=>v!==null)&&Object.values(m).every(v=>v===null||(Number.isFinite(v)&&v>0));
+    if(a.ttft.enabled&&a.ttft.ranges.some(r=>!valid(r.metrics)))return 'TTFT：每个区间至少配置一项大于 0 的延迟阈值。';
+    if(a.tpot.enabled&&!valid(a.tpot.metrics))return 'TPOT：至少配置一项大于 0 的延迟阈值。';
+    if(a.success.enabled&&($('pfSuccess').value.trim()===''||!Number.isFinite(a.success.min)||a.success.min<0||a.success.min>100))return '请求成功率须为 0–100%。';return '';}
+  function syncAcceptance(){syncRangeStarts();for(const k of ['Ttft','Tpot','Success'])$('pf'+k+'Fields').hidden=!$('pf'+k+'Enabled').checked;}
+  function fillAcceptance(c){const a=normalizeAcceptance(c);for(const k of ['ttft','tpot','success'])$('pf'+k[0].toUpperCase()+k.slice(1)+'Enabled').checked=a[k].enabled;$('pfTtftBasis').value=a.ttft.basis;$('pfTtftRanges').innerHTML='';a.ttft.ranges.forEach(addRange);sloMetrics.forEach(k=>$('pfTpot'+k).value=a.tpot.metrics[k]??'');$('pfSuccess').value=a.success.min;}
+  defaultTtftRanges().forEach(addRange);
+  function cachePercent(row){return row[0]>0?Number((row[1]/row[0]*100).toFixed(6)):0;}
+  function sceneFromInputs(values){const row=values.map(v=>String(v).trim()===''?NaN:Number(v)),percentage=row[1];row[1]=Number.isFinite(percentage)&&percentage>=0&&percentage<=100?Math.round(row[0]*percentage/100):NaN;return row;}
+  function sceneRow(r){return `<tr>${r.map((v,i)=>`<td><input type="number" aria-label="${['总输入 token','缓存命中百分比','输出 token','正式请求数','负载系数百分比'][i]}" min="${i===1?0:1}" ${i===1?'max="100" step="0.01"':''} value="${i===1?cachePercent(r):v}"></td>`).join('')}<td><button type="button" class="btn text" data-pf-copy>复制</button><button type="button" class="btn text" data-pf-remove>删除</button></td></tr>`;}
+  function scenes(rows=presets){$('pfScenes').innerHTML=rows.map(sceneRow).join('');}
+
+  let sceneSource = 'page';
+  let imports = {};
+
+  function activeScenes() {
+    if (sceneSource !== 'page') return (imports[sceneSource]?.rows || []).map(sceneFromInputs);
+    return [...$('pfScenes').rows].map(row => sceneFromInputs([...row.querySelectorAll('input')].map(input => input.value)));
+  }
+
+  function showSceneSource(source) {
+    sceneSource = source;
+    root.querySelectorAll('[data-pf-source]').forEach(button => {
+      const active = button.dataset.pfSource === source;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    $('pfSceneEditor').hidden = source !== 'page';
+    $('pfSceneImport').hidden = source === 'page';
+    $('pfError').textContent = '';
+    if (source === 'page') return;
+    const excel = source === 'excel';
+    const state = imports[source];
+    $('pfSceneFile').accept = excel ? '.xlsx' : '.yaml,.yml';
+    $('pfFileHint').textContent = excel ? '支持 .xlsx，读取首个工作表，最大 2 MB' : '支持 .yaml、.yml，最大 2 MB';
+    $('pfChooseFile').textContent = state?.rows ? '重新上传' : '选择文件';
+    const status = $('pfImportStatus');
+    status.classList.toggle('pf-error', Boolean(state?.error));
+    status.textContent = state?.error || (state?.rows ? state.name + ' · 已导入 ' + state.rows.length + ' 个场景' : state?.loading ? '正在读取场景…' : '');
+    const preview = $('pfImportPreview');
+    preview.hidden = !state?.rows;
+    preview.replaceChildren();
+    if (!state?.rows) return;
+    const table = document.createElement('table');
+    const header = table.createTHead().insertRow();
+    for (const title of sceneFiles.headers) {
+      const th = document.createElement('th');
+      th.textContent = title;
+      header.append(th);
+    }
+    const body = table.createTBody();
+    for (const row of state.rows) {
+      const tr = body.insertRow();
+      row.forEach(value => tr.insertCell().textContent = value);
+    }
+    preview.append(table);
+  }
+
+  root.querySelectorAll('[data-pf-source]').forEach(button => {
+    button.addEventListener('click', () => showSceneSource(button.dataset.pfSource));
+  });
+  $('pfChooseFile').addEventListener('click', () => $('pfSceneFile').click());
+  $('pfDownloadTemplate').addEventListener('click', () => {
+    const sample = presets.map(row => [row[0], cachePercent(row), ...row.slice(2)]);
+    const url = URL.createObjectURL(sceneFiles.template(sceneSource, sample));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '测试场景模板.' + (sceneSource === 'excel' ? 'xlsx' : 'yaml');
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $('pfSceneFile').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    const source = sceneSource;
+    const state = imports[source] = {loading:true};
+    showSceneSource(source);
+    try {
+      state.rows = await sceneFiles.parse(file, source);
+      state.name = file.name;
+    } catch (error) {
+      state.error = error.message || '文件读取失败，请使用模板重试。';
+    }
+    state.loading = false;
+    if (imports[source] === state && sceneSource === source) showSceneSource(source);
+  });
+
+  function read(){return {mode,scenes:activeScenes(),probeConcurrency:num('pfProbeConcurrency'),probeOutput:num('pfProbeOutput'),requestCap:num('pfRequestCap'),seed:num('pfSeed'),dataset:$('pfDataset').value,concurrency:$('pfConcurrency').value.split(/[,，]/).map(v=>Number(v.trim())),spec:$('pfSpec').value,duration:num('pfDuration'),repeats:num('pfRepeats'),agentSeed:num('pfAgentSeed'),slo:readAcceptance().ttft.enabled||readAcceptance().tpot.enabled||readAcceptance().success.enabled,acceptance:readAcceptance()};}
+  function validate(c){
+    const positive=v=>Number.isFinite(v)&&v>0;
+    const integer=v=>Number.isInteger(v)&&v>0;
+    if(c.mode==='synthetic'){
+      if (sceneSource !== 'page' && !c.scenes.length) return imports[sceneSource]?.loading ? '正在读取文件，请稍后提交。' : '请先上传有效的测试场景文件。';
+      if(!c.scenes.length) return '请至少添加一个场景。';
+      if(c.scenes.some(r=>!r.every(Number.isFinite)||!r.slice(0,4).every(Number.isInteger)||r[0]<=0||r[1]<0||r[1]>r[0]||r[2]<=0||r[3]<=0||r[4]<=0||r[4]>100)) return '请输入有效场景：长度和请求数为正整数，缓存命中为 0–100%，负载系数为 0–100%（不含 0）。';
+      if(!integer(c.probeConcurrency)||!integer(c.probeOutput)||!Number.isInteger(c.requestCap)||c.requestCap<0||!Number.isInteger(c.seed)||c.seed<0) return '请检查探测并发、输出长度、正式并发上限和随机种子。';
+    }else if(!c.concurrency.length||c.concurrency.some(v=>!integer(v))||new Set(c.concurrency).size!==c.concurrency.length||!integer(c.duration)||!integer(c.repeats)||c.repeats>10||!Number.isInteger(c.agentSeed)||c.agentSeed<0) return '并发点必须为不重复的正整数；时长为正整数，重复次数为 1–10。';
+    const sloError=validateAcceptance(c.acceptance);if(sloError)return sloError;
+    return '';
+  }
+  function update(){
+    $('pfSynthetic').hidden=mode!=='synthetic';$('pfAgent').hidden=mode!=='agentx';syncAcceptance();
+    const spec=$('pfSpec').value;$('pfDuration').disabled=spec!=='custom';
+    if(spec==='standard')$('pfDuration').value=3600;if(spec==='smoke')$('pfDuration').value=60;
+    $('pfSpecNote').textContent=spec==='smoke'?'快速检查：60 秒检查窗口，仅用于检查流程，不用于正式性能比较。':spec==='custom'?'自定义测量：修改时长后，不视为标准配置等价成绩。':'标准测量：正式窗口 3600 秒；起点范围 25%–75%，每通道额外预热 10 个请求。';
+    root.querySelectorAll('[data-pf-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.pfMode===mode);b.setAttribute('aria-pressed',String(b.dataset.pfMode===mode));});
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pfMode){mode=b.dataset.pfMode;}if(b.hasAttribute('data-pf-add'))$('pfScenes').insertAdjacentHTML('beforeend',sceneRow([6000,5400,1000,200,25]));if(b.hasAttribute('data-pf-copy')){const row=b.closest('tr'),clone=row.cloneNode(true);clone.querySelectorAll('input').forEach((el,i)=>el.value=row.querySelectorAll('input')[i].value);row.after(clone);}if(b.hasAttribute('data-pf-range-add'))addRange();if(b.hasAttribute('data-pf-range-remove'))b.closest('tr').remove();if(b.hasAttribute('data-pf-remove'))b.closest('tr').remove();update();});
+  root.addEventListener('input',update);root.addEventListener('change',update);scenes();update();
+  function fill(c){imports={};showSceneSource('page');mode=c?.mode||'synthetic';scenes(c?.scenes||presets);const defaults={probeConcurrency:16,probeOutput:1,requestCap:0,seed:42,dataset:'256k',concurrency:[8,16,32,64],spec:'standard',duration:3600,repeats:1,agentSeed:42,slo:false,ttft:10,tpot:33.33,success:99};Object.entries(defaults).forEach(([k,v])=>{const el=$('pf'+k[0].toUpperCase()+k.slice(1));if(!el)return;const value=c?.[k]??v;if(el.type==='checkbox')el.checked=value;else el.value=Array.isArray(value)?value.join(','):value;});fillAcceptance(c);$('pfError').textContent='';update();}
+  const originalOpen=openNewTest;
+  openNewTest=function(serviceId,options={}){originalOpen(serviceId,options);fill(options.performance);};
+  // Capture only performance submissions; functional listener remains untouched.
+  submitNewTest.addEventListener('click',e=>{
+    if(newTestType.value!=='performance')return;e.stopImmediatePropagation();e.preventDefault();
+    const c=read(),error=validate(c);$('pfError').textContent=error;if(error){$('pfError').scrollIntoView({block:'center'});return;}
+    const name=newTestName.value.trim();if(!name){$('pfError').textContent='请填写测试名称。';newTestName.focus();return;}
+    if(serviceById(newTestService.value)?.serviceState?.[0]!=='可用'){$('pfError').textContent='请选择可用服务。';return;}
+    const id='perf-'+Date.now();const payload={...c,id,phase:0,finished:false};
+    const old=editingTestRow;const config={name,service:newTestService.value};
+    if(old){const existing=old.dataset.performance?JSON.parse(old.dataset.performance):null;if(existing)document.querySelectorAll('tr[data-performance]').forEach(r=>{if(JSON.parse(r.dataset.performance).id===existing.id)r.remove();});else old.remove();editingTestRow=null;}
+    addRow(payload,config);showView('model-tests');applyModelTestFilters();
+  },true);
+  function addRow(c,meta){const service=serviceById(meta.service);const row=document.createElement('tr');row.dataset.performance=JSON.stringify(c);row.dataset.cases='';row.innerHTML=`<td><span class="test-name-link">${esc(meta.name)}</span></td><td>${testServiceLink(meta.service)}</td><td>${esc(service?.cluster||'-')}</td><td>${esc(service?.namespace||'-')}</td><td>性能测试</td><td><span class="tag amber">进行中</span></td><td>-</td><td>${currentMinuteText(true)}</td><td class="col-act">${testActions('进行中')}</td>`;modelTestRows.prepend(row);setTestRowResult(row,verdict(c));updateTestTableTotal(row);if(meta.service===activeDetailService)renderDetailTestRows(meta.service);return row;}
+  function rowsFor(id){return [...document.querySelectorAll('tr[data-performance]')].filter(r=>JSON.parse(r.dataset.performance).id===id);}
+  function resultRows(c){return c.mode==='synthetic'?c.scenes.map((s,i)=>({name:`${s[0].toLocaleString()} / ${s[2]}`,rps:[2.17,1.45,1.60,1.43,.74,.38][i%6],ttft:[1.11,1.8,6.8,9.2,12.68,50.37][i%6],tpot:[71.82,58.62,69.69,67.02,56.18,43.52][i%6]})):c.concurrency.map((n,i)=>({name:`${n} 会话`,rps:Number((n*.22/(1+i*.13)).toFixed(2)),ttft:1.2+i*2.3,tpot:24+i*11}));}
+  // All generated values below are deterministic prototype examples, not service measurements.
+  function metricRows(c){return resultRows(c).map((r,i)=>{const input=c.mode==='synthetic'?c.scenes[i][0]:[88000,112000,142000,180000][i%4],output=c.mode==='synthetic'?c.scenes[i][2]:400;
+    return {...r,input,output,totalThroughput:r.rps*(input+output),inputThroughput:r.rps*input,outputThroughput:r.rps*output,actualRps:r.rps*1.03,qpm:r.rps*1.03*60,successRate:100,ttftStats:{avg:r.ttft*.72,P50:r.ttft*.65,P90:c.demoSloFailure&&i===2?18:r.ttft,P99:c.demoSloFailure&&i===2?25.56:r.ttft*1.42},tpotStats:{avg:r.tpot*.78,P50:r.tpot*.8,P90:r.tpot*.94,P99:r.tpot}};});}
+  function itemState(c,i){if(c.finished||c.retainedPassed?.includes(i))return '已完成';if(c.error)return '错误';if(c.paused)return '暂停';if(c.stopped)return '已停止';const measuring=c.phase>=(c.mode==='synthetic'?3:2);const firstPending=metricRows(c).findIndex((_,index)=>!c.retainedPassed?.includes(index));return measuring&&i===firstPending?'执行中':'未开始';}
+  function itemSlo(c,r,i){if(itemState(c,i)!=='已完成')return {label:'-',note:c.error?'执行失败，未获得有效测量数据':c.paused?'任务已暂停':'正式测量尚未完成'};if(c.mode==='agentx'&&c.spec==='smoke')return {label:'不可判定',note:'快速检查不进行 SLO 验收'};
+    const a=normalizeAcceptance(c),fail=[],missing=[];if(!a.ttft.enabled&&!a.tpot.enabled&&!a.success.enabled)return {label:'不可判定',note:'未配置 SLO'};
+    function check(values,limits,prefix,strict=false){for(const [k,limit] of Object.entries(limits)){if(limit===null)continue;if(values?.[k]==null)missing.push(prefix+' '+k+' 缺少数据');else if(strict?values[k]>=limit:values[k]>limit)fail.push(`${prefix} ${k}：${values[k].toFixed(2)} ${prefix==='TTFT'?'秒':'ms'}（要求 ${strict?'<':'≤'} ${limit} ${prefix==='TTFT'?'秒':'ms'}）`);}}
+    if(a.ttft.enabled){if(a.ttft.basis==='uncached')missing.push('缺少逐请求未命中输入长度');else if(c.mode==='agentx')missing.push('缺少会话请求按输入长度分组的 TTFT');else {const range=a.ttft.ranges.find(v=>r.input>=v.min&&(v.max===null||r.input<v.max));if(range)check(r.ttftStats,range.metrics,'TTFT',a.ttft.comparison==='lt');else missing.push('输入长度未被 TTFT 区间覆盖');}}
+    if(a.tpot.enabled)check(r.tpotStats,a.tpot.metrics,'TPOT');if(a.success.enabled&&r.successRate<a.success.min)fail.push(`请求成功率：${r.successRate}%（要求 ≥ ${a.success.min}%）`);
+    return {label:fail.length?'不通过':missing.length?'不可判定':'通过',note:[...fail,...missing].join('；')};}
+  function verdict(c){const rows=metricRows(c),labels=rows.map((r,i)=>itemSlo(c,r,i).label);if(!c.finished)return '-';if(labels.length&&labels.every(x=>x==='通过'))return '通过';if(labels.includes('通过'))return '部分通过';if(labels.includes('不通过'))return '不通过';if(labels.includes('不可判定'))return '不可判定';return labels[0]||'不可判定';}
+  const resultColumns=[['totalThroughput','总吞吐（token/s）'],['inputThroughput','输入吞吐（token/s）'],['outputThroughput','输出吞吐（token/s）'],['actualRps','实际请求速率（req/s）'],...['ttft','tpot'].flatMap(type=>sloMetrics.map(k=>[type+'.'+k,`${type.toUpperCase()} ${k}（${type==='ttft'?'秒':'ms'}）`]))];
+  const defaultResultColumns=resultColumns.map(([k])=>k).filter(k=>!['inputThroughput','outputThroughput','ttft.P99','tpot.P99','tpot.P50','tpot.avg'].includes(k));
+  let visibleColumns=new Set(defaultResultColumns);
+  try{const saved=JSON.parse(localStorage.getItem('performance-result-columns-v2'));if(Array.isArray(saved))visibleColumns=new Set(saved.filter(k=>resultColumns.some(([key])=>key===k)));}catch{}
+  function saveColumns(){try{localStorage.setItem('performance-result-columns-v2',JSON.stringify([...visibleColumns]));}catch{}}
+  function badge(value){return `<span class="tag ${value==='通过'||value==='已完成'?'green':value==='不通过'?'red':value==='执行中'?'blue':value==='部分通过'?'amber':''}">${esc(value)}</span>`;}
+  function resultsTable(c,all=false){const rows=metricRows(c),cols=resultColumns.filter(([k])=>all||visibleColumns.has(k));return `<div class="pf-results-heading"><h3>测试项执行结果</h3>${all?'':`<div class="pf-result-actions"><button type="button" class="btn" data-pf-config-details>配置详情</button><details class="pf-column-picker"><summary>显示列 · ${cols.length}/${resultColumns.length}</summary><div class="pf-column-panel"><div class="pf-tools"><button class="btn" type="button" data-pf-columns="all">全选</button><button class="btn" type="button" data-pf-columns="default">恢复默认</button><button class="btn" type="button" data-pf-columns="none">仅显示状态与结果</button></div><p class="pf-muted">输入、输出、执行状态和 SLO 结果固定显示。</p>${resultColumns.map(([k,label])=>`<label class="pf-check"><input type="checkbox" data-pf-column="${k}" ${visibleColumns.has(k)?'checked':''}>${label}</label>`).join('')}</div></details></div>`}</div><p class="pf-muted">以下为原型示例数据。吞吐按完整正式运行统计，输入吞吐含可复用输入；TTFT 单位为秒，TPOT 单位为 ms。</p><div class="pf-scroll pf-result-table"><table><thead><tr><th>输入（token）</th><th>输出（token）</th><th>执行状态</th>${cols.map(([,label])=>`<th>${label}</th>`).join('')}<th>是否满足 SLO</th></tr></thead><tbody>${rows.map((r,i)=>{const complete=itemState(c,i)==='已完成',slo=itemSlo(c,r,i);return `<tr><td><strong>${r.input.toLocaleString()}</strong><span class="pf-input-breakdown">${c.mode==='synthetic'?`缓存命中 ${cachePercent(c.scenes[i])}% · 新增 ${(r.input-c.scenes[i][1]).toLocaleString()}`:`${esc(r.name)} · 前缀与新增按会话轨迹`}</span></td><td>${r.output.toLocaleString()}</td><td>${badge(itemState(c,i))}</td>${cols.map(([key])=>{const [type,stat]=key.split('.'),v=stat?r[type+'Stats'][stat]:r[key];return `<td>${complete?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</td>`;}).join('')}<td>${badge(slo.label)}${slo.note?`<span class="pf-slo-note">${esc(slo.note)}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>`;}
+
+  function render(c,tab){const results=resultRows(c);if(tab==='config')return `<h3>配置与环境</h3><p class="pf-muted">原型保存任务参数；服务版本快照、真实工具版本和数据集修订号待接入执行服务采集。</p><pre>${esc(JSON.stringify(c,null,2))}</pre>`;
+    return resultsTable(c);
+  }
+
+  function acceptanceHtml(c){const a=normalizeAcceptance(c);const metrics=(m,unit,comparison='≤')=>Object.entries(m).filter(([,v])=>v!==null).map(([k,v])=>`${k} ${comparison} ${esc(v)} ${unit}`).join('，');const rules=[];if(a.ttft.enabled)for(const r of a.ttft.ranges)rules.push(`<tr><td>TTFT</td><td>${a.ttft.basis==='uncached'?'未命中输入':'总输入'} [${esc(r.min)}, ${r.max===null?'∞':esc(r.max)}) token</td><td>${metrics(r.metrics,'秒',a.ttft.comparison==='lt'?'&lt;':'≤')}</td></tr>`);if(a.tpot.enabled)rules.push(`<tr><td>TPOT</td><td>全部有效请求</td><td>${metrics(a.tpot.metrics,'ms')}</td></tr>`);if(a.success.enabled)rules.push(`<tr><td>请求成功率</td><td>正式测量请求</td><td>≥ ${esc(a.success.min)}%</td></tr>`);return rules.length?`<div class="pf-scroll"><table><thead><tr><th>验收项</th><th>范围</th><th>阈值</th></tr></thead><tbody>${rules.join('')}</tbody></table></div>`:'<p class="pf-muted">未配置业务验收。</p>';}
+  function syncPerformanceResult(c){const result=verdict(c);rowsFor(c.id).forEach(row=>{if(getTestConfigFromRow(row).result!==result)setTestRowResult(row,result);});return result;}
+  function sloSummaryNote(c){if(!c.finished)return '';const labels=metricRows(c).map((r,i)=>itemSlo(c,r,i).label);return ['通过','不通过','不可判定'].map(label=>{const count=labels.filter(x=>x===label).length;return count?`${label} ${count} 项`:'';}).filter(Boolean).join('，');}
+  function performanceSummary(row,target){const c=JSON.parse(row.dataset.performance),rows=metricRows(c),completed=rows.filter((r,i)=>itemState(c,i)==='已完成').length,running=rows.filter((r,i)=>itemState(c,i)==='执行中').length,waiting=rows.filter((r,i)=>itemState(c,i)==='未开始').length,result=syncPerformanceResult(c);target.innerHTML=`<div class="test-result-meta"><div><strong>${badge(c.status||(c.stopped?'已停止':c.finished?'已完成':'进行中'))}</strong><span>状态</span></div><div><strong>${modes[c.mode]}</strong><span>测试方式</span></div><div><strong>${c.finished?'已生成':'—'}</strong><span>报告状态</span></div></div><div class="report-summary"><div><span>测试结果 · SLO</span><strong>${badge(result)}</strong><p>${esc(sloSummaryNote(c))}</p></div><div><span>执行进度</span><strong>${rows.length} 项</strong><p>已完成：${completed}　执行中：${running}　未开始：${waiting}${c.paused?'　暂停：'+(rows.length-completed):''}${c.error?'　错误：'+(rows.length-completed):''}${c.stopped?'　已停止：'+(rows.length-completed):''}</p></div></div><div class="pf"><details><summary>查看验收规则</summary>${acceptanceHtml(c)}</details></div>`;}
+
+  function performanceDetail(row,target){const c=JSON.parse(row.dataset.performance);target.innerHTML=`<div class="pf"><section class="pf-section">${resultsTable(c)}</section></div>`;}
+  function configurationDetails(c){const number=v=>Number(v).toLocaleString();const body=c.mode==='synthetic'?`<div class="pf-scroll"><table><thead><tr><th>总输入 token</th><th>缓存命中 %</th><th>新增 token</th><th>输出 token</th><th>请求数</th><th>负载系数</th></tr></thead><tbody>${c.scenes.map(r=>`<tr><td>${number(r[0])}</td><td>${cachePercent(r)}%</td><td>${number(r[0]-r[1])}</td><td>${number(r[2])}</td><td>${number(r[3])}</td><td>${r[4]}%</td></tr>`).join('')}</tbody></table></div><p class="pf-muted">探测并发：${c.probeConcurrency} · 探测输出：${c.probeOutput} token · 正式并发上限：${c.requestCap||'不限'} · 随机种子：${c.seed}</p>`:`<dl class="pf-config-grid"><div><dt>数据集</dt><dd>${c.dataset==='256k'?'256K 会话数据集':'完整会话数据集'}</dd></div><div><dt>并发会话数</dt><dd>${esc(c.concurrency.join('、'))}</dd></div><div><dt>测量时长</dt><dd>${c.duration} 秒 / 并发点</dd></div><div><dt>重复次数</dt><dd>${c.repeats}</dd></div><div><dt>随机种子</dt><dd>${c.agentSeed}</dd></div><div><dt>运行规格</dt><dd>${({standard:'标准测量',smoke:'快速检查',custom:'自定义测量'})[c.spec]||'—'}</dd></div></dl>`;return `<p class="pf-muted">${modes[c.mode]} · 只读配置</p>${body}<h3>业务验收</h3>${acceptanceHtml(c)}`;}
+  document.addEventListener('click',e=>{if(!e.target.closest('[data-pf-config-details]'))return;if(!activeTestDetailRow?.dataset.performance)return;const c=JSON.parse(activeTestDetailRow.dataset.performance);let dialog=$('pfConfigDialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='pfConfigDialog';dialog.className='pf pf-config-dialog';document.body.append(dialog);}dialog.innerHTML=`<div class="pf-results-heading"><h3>配置详情</h3><button class="btn text" type="button" data-pf-config-close aria-label="关闭配置详情">✕</button></div>${configurationDetails(c)}<div class="pf-config-footer"><button class="btn" type="button" data-pf-config-close>关闭</button></div>`;dialog.querySelectorAll('[data-pf-config-close]').forEach(b=>b.onclick=()=>dialog.close());if(!dialog.open)dialog.showModal();});
+
+  const originalConfig=renderTestConfigContent,originalSummary=renderTestResultSummary,originalReport=renderTestReportContent;
+  renderTestConfigContent=function(row,target=testConfigBody){if(!row?.dataset.performance)return originalConfig(row,target);performanceDetail(row,target);};
+  renderTestResultSummary=function(row,target=modelTestResultSummary){if(!row?.dataset.performance)return originalSummary(row,target);performanceSummary(row,target);};
+  renderTestReportContent=function(row,target=currentYamlPreview){if(!row?.dataset.performance)return originalReport(row,target);const c=JSON.parse(row.dataset.performance);target.className='report-preview';activeTestReportFileName='performance-report.html';target.innerHTML=`<div class="pf"><h2>${esc(getTestConfigFromRow(row).name)} · 测试报告</h2>${resultsTable(c,true)}</div>`;return target.innerHTML;};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-pf-tab],[data-pf-next],[data-pf-stop],[data-pf-download]');if(!b||!activeTestDetailRow?.dataset.performance)return;const row=activeTestDetailRow,c=JSON.parse(row.dataset.performance);
+    if(b.dataset.pfTab){currentTab=b.dataset.pfTab;performanceDetail(row,modelTestDetailProgress);return;}
+    if(b.hasAttribute('data-pf-download')){const blob=new Blob([JSON.stringify({notice:'示例数据，非真实测试结果',config:c,results:c.finished?metricRows(c).map((r,i)=>({...r,slo:itemSlo(c,r,i)})):[]},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='performance-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return;}
+    if(b.hasAttribute('data-pf-stop'))c.stopped=true;else c.phase++;
+    if(c.phase>=(c.mode==='synthetic'?4:3))c.finished=true;
+    rowsFor(c.id).forEach(r=>{r.dataset.performance=JSON.stringify(c);setTestRowStatus(r,c.stopped?'已停止':c.finished?'已完成':'进行中');setTestRowResult(r,verdict(c));});
+    openTestDetail(row);
+  });
+
+  document.addEventListener('change',e=>{const input=e.target.closest('[data-pf-column]');if(!input)return;if(input.checked)visibleColumns.add(input.dataset.pfColumn);else visibleColumns.delete(input.dataset.pfColumn);saveColumns();
+    const picker=input.closest('details');const summary=picker.querySelector('summary');summary.textContent=`显示列 · ${visibleColumns.size}/${resultColumns.length}`;
+    // The rendered table contains only the previous selection; redraw its region with the new selection.
+    if(activeTestDetailRow?.dataset.performance){const c=JSON.parse(activeTestDetailRow.dataset.performance),holder=document.createElement('div');holder.innerHTML=resultsTable(c);const old=modelTestDetailProgress.querySelector('.pf-result-table');old?.replaceWith(holder.querySelector('.pf-result-table'));}
+  });
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-pf-columns]');if(!b)return;visibleColumns=new Set(b.dataset.pfColumns==='none'?[]:b.dataset.pfColumns==='default'?defaultResultColumns:resultColumns.map(([k])=>k));saveColumns();if(activeTestDetailRow?.dataset.performance){performanceDetail(activeTestDetailRow,modelTestDetailProgress);const picker=modelTestDetailProgress.querySelector('.pf-column-picker');if(picker)picker.open=true;}});
+  // Task actions share the same menus, dialogs and status transitions as functional tests.
+  const originalStatus=setTestRowStatus;
+  setTestRowStatus=function(row,status,options){
+    if(!row?.dataset?.performance)return originalStatus(row,status,options);
+    const c=JSON.parse(row.dataset.performance),action=pendingTestStatusAction;
+    if(action==='rerun'){
+      const retryMode=testRetryModeGroup?.querySelector("input[name='testRetryMode']:checked")?.value||'failed';
+      c.retainedPassed=retryMode==='failed'?metricRows(c).map((r,i)=>itemSlo(c,r,i).label==='通过'?i:-1).filter(i=>i>=0):[];
+      c.phase=c.mode==='synthetic'?3:2;c.finished=false;
+    }
+    c.status=status;c.paused=status==='暂停';c.error=status==='错误'||status==='失败';c.finished=status==='已完成';c.stopped=false;
+    rowsFor(c.id).forEach(r=>{r.dataset.performance=JSON.stringify(c);originalStatus(r,status,options);setTestRowResult(r,verdict(c));});
+    if(activeTestDetailRow?.dataset.performance&&JSON.parse(activeTestDetailRow.dataset.performance).id===c.id){performanceSummary(activeTestDetailRow,modelTestResultSummary);performanceDetail(activeTestDetailRow,modelTestDetailProgress);}
+  };
+  const demoService=serviceRowsData.find(item=>item.serviceState?.[0]==='可用');
+  if(demoService){
+    const templates=[
+      ['长上下文-部分通过','synthetic','已完成','partial'],
+      ['AgentX-待补充分段指标','agentx','已完成','unknown'],
+      ['长上下文-全部通过','synthetic','已完成','pass'],
+      ['生成延迟-验收不通过','synthetic','已完成','fail'],
+      ['多输入长度-执行中','synthetic','进行中','partial'],
+      ['AgentX-已暂停','agentx','暂停','unknown'],
+      ['长上下文-执行错误','synthetic','错误','partial'],
+      ['AgentX-未配置验收','agentx','已完成','none']
+    ];
+    templates.forEach(([name,kind,status,outcome],index)=>{
+      const c={...read(),mode:kind,id:'performance-sample-'+index,phase:kind==='synthetic'?3:2,finished:status==='已完成',status,paused:status==='暂停',error:status==='错误',demoSloFailure:outcome==='partial'};
+      c.acceptance.ttft.enabled=['partial','unknown'].includes(outcome);c.acceptance.tpot.enabled=['pass','fail'].includes(outcome);c.acceptance.tpot.metrics={avg:null,P50:null,P90:null,P99:outcome==='fail'?1:100};c.acceptance.success.enabled=outcome==='pass';
+      const row=addRow(c,{name,service:demoService.id});setTestRowStatus(row,status);setTestRowResult(row,verdict(c));
+    });
+  }
+})();
+
+</script>
 </body></html>
