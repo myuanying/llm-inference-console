@@ -1931,24 +1931,45 @@
     #deploy .kv-storage-tabs button { flex: 1; white-space: nowrap; }
     #deploy .kv-storage-tabs button.active { color: var(--info); }
 
-    #deploy .kv-tier-card .kv-remote-modes, #deploy .kv-label-control, #deploy .kv-remote-value { grid-column: 2; }
+    #deploy .kv-tier-card .kv-remote-modes, #deploy .kv-label-control { grid-column: 2; }
     #deploy .kv-tier-card .kv-remote-modes { width: max-content; max-width: 100%; }
     #deploy .kv-remote-panel { margin-top: 16px; }
     #deploy .kv-label-control { display: grid; justify-items: start; gap: 6px; max-width: 500px; }
     #deploy .kv-schedule-rows { display: grid; gap: 8px; width: 100%; }
-    #deploy .kv-label-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 24px; align-items: center; gap: 8px; }
-    #deploy .kv-remote-value { align-self: center; }
+    #deploy .kv-label-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(116px, auto) minmax(0, 1fr) 24px; align-items: center; gap: 8px; }
+    #deploy .kv-label-row [data-kv-label-value], #deploy .kv-label-row [data-kv-label-number] { grid-column: 3; width: 100%; min-width: 0; }
+    #deploy .kv-label-row [data-kv-remove-row] { grid-column: 4; }
     #deploy .kv-label-row select, #deploy .kv-node-table select, #deploy .kv-node-table td > input { width: 100%; min-width: 0; }
-    #deploy .kv-node-table { overflow-x: auto; margin-bottom: 8px; }
-    #deploy .kv-node-table table { min-width: 560px; }
+    #deploy .kv-node-table { max-width: var(--kv-node-content-width); overflow-x: auto; margin-bottom: 8px; }
+    #deploy .kv-node-table table { width: 100%; min-width: 540px; table-layout: fixed; }
+    #deploy .kv-node-table th:nth-child(1) { width: 39%; }
+    #deploy .kv-node-table th:nth-child(2) { width: 24%; }
     #deploy .kv-node-table td, #deploy .kv-node-table th { padding: 8px; }
     #deploy .kv-node-table .num-field { max-width: none; }
-    #deploy .kv-node-actions-label { font-size: 12px; }
+    #deploy .kv-node-capacity-control { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 8px; }
+    #deploy .kv-node-capacity-control .btn.text { width: 24px; height: 30px; font-size: 16px; }
     #deploy .kv-remote-total { display: flex; gap: 10px 24px; flex-wrap: wrap; padding-top: 12px; margin-top: 14px; border-top: 1px solid var(--border-soft); }
     #deploy .kv-remote-total strong { margin-left: 4px; }
     #deploy .kv-remote-error { color: var(--red); margin: 8px 0 0; }
+    #deploy [data-kv-remote] { --kv-remote-field-offset: 0px; --kv-node-content-width: 640px; }
+    #deploy [data-kv-remote-panel="nodes"],
+    #deploy [data-kv-remote]:has(> [data-kv-remote-panel="nodes"]:not([hidden])) > :is(.kv-remote-total, .kv-remote-error) {
+      margin-inline-start: var(--kv-remote-field-offset);
+      max-width: var(--kv-node-content-width);
+    }
+    @media (min-width: 761px) {
+      #deploy [data-kv-remote] {
+        --kv-remote-label-width: 120px;
+        --kv-remote-column-gap: 10px;
+        --kv-remote-field-offset: calc(var(--kv-remote-label-width) + var(--kv-remote-column-gap));
+      }
+      #deploy .kv-tier-card[data-kv-remote] .kv-offload-target {
+        grid-template-columns: var(--kv-remote-label-width) minmax(0, 1fr) !important;
+        column-gap: var(--kv-remote-column-gap) !important;
+      }
+    }
     @media (max-width: 760px) {
-      #deploy .kv-tier-card .kv-remote-modes, #deploy .kv-label-control, #deploy .kv-remote-value { grid-column: auto; }
+      #deploy .kv-tier-card .kv-remote-modes, #deploy .kv-label-control { grid-column: auto; }
     }
     #deploy .kv-check { display: inline-flex; gap: 6px; align-items: center; min-height: 30px; cursor: pointer; }
     #deploy .kv-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); }
@@ -7999,8 +8020,8 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                           <div class="nest nest--compact kv-tier-card" data-adv-body="" data-kv-remote hidden>
                             <div class="form-grid kv-offload-target">
                               <div class="field">
-                                <span class="label">部署方式</span>
-                                <span class="segmented kv-remote-modes" role="group" aria-label="Cache Node 部署方式">
+                                <span class="label">调度方式</span>
+                                <span class="segmented kv-remote-modes" role="group" aria-label="Cache Node 调度方式">
                                   <button type="button" class="active" data-kv-remote-mode="labels" aria-pressed="true">按节点标签调度</button>
                                   <button type="button" data-kv-remote-mode="nodes" aria-pressed="false">指定节点部署</button>
                                 </span>
@@ -8016,8 +8037,8 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                                     <button type="button" class="btn text" data-kv-add-row="labels">+ 添加匹配条件</button>
                                   </div>
                                 </div>
-                                <div class="field"><span class="label">匹配节点数</span><output class="kv-remote-value" data-kv-matched-count>0 个</output></div>
-                                <label class="field"><span class="label">部署节点数</span><input data-kv-field="remoteNodeCount" type="number" min="1" value="3" required></label>
+                                <label class="field"><span class="label">部署节点数 <i class="label-help kv-offload-help" tabindex="0" data-tooltip="平台从匹配标签且容量充足的节点中选择指定数量的部署目标，并为每个目标至少分配一个实例。" aria-label="部署节点数说明">?</i></span><input data-kv-field="remoteNodeCount" type="number" min="1" value="3" aria-describedby="kvMatchedNodesHint" required></label>
+                                <p class="hint" id="kvMatchedNodesHint">匹配节点数：<output data-kv-matched-count>0 个</output></p>
                                 <label class="field"><span class="label">Cache Node 总实例数</span><input data-kv-field="remoteReplicas" type="number" min="1" value="6" required></label>
                                 <label class="field"><span class="label">单实例缓存容量</span><span class="num-field"><input data-kv-field="remoteCapacity" type="number" min="1" value="128" required><span class="num-unit">GiB</span></span></label>
                               </div>
@@ -8025,25 +8046,26 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                             <div class="kv-remote-panel" data-kv-remote-panel="nodes" hidden>
                               <div class="kv-node-table">
                                 <table>
-                                  <thead><tr><th>节点</th><th>Cache Node 实例数</th><th>单实例缓存容量</th><th>节点缓存容量</th><th><span class="kv-node-actions-label">操作</span></th></tr></thead>
+                                  <thead><tr><th>节点</th><th>Cache Node 实例数</th><th>单实例缓存容量</th></tr></thead>
                                   <tbody data-kv-node-rows></tbody>
                                 </table>
                               </div>
                               <button type="button" class="btn text" data-kv-add-row="nodes">+ 添加节点</button>
-                              <p class="hint">按所选节点的 kubernetes.io/hostname 标签部署。</p>
                             </div>
                             <div class="kv-remote-total" role="status">
                               <span>部署节点数 <strong data-kv-total-nodes>3 个</strong></span>
                               <span>Cache Node 总实例数 <strong data-kv-total-replicas>6 个</strong></span>
                               <span>总缓存容量 <strong data-kv-total-capacity>768 GiB</strong></span>
                             </div>
-                            <p class="hint">原型使用示例节点和可用内存，容量校验按每个实例预留 8 GiB 运行开销。</p>
                             <p class="kv-remote-error" data-kv-remote-error role="alert" hidden></p>
                             <template data-kv-label-template>
                               <div class="kv-label-row" data-kv-label-row>
                                 <select data-kv-label-key aria-label="节点标签键" required></select>
-                                <span>In</span>
+                                <select data-kv-label-operator aria-label="节点标签操作符">
+                                  <option>In</option><option>NotIn</option><option>Exists</option><option>DoesNotExist</option><option>Gt</option><option>Lt</option>
+                                </select>
                                 <select data-kv-label-value aria-label="节点标签值" required></select>
+                                <input type="number" step="1" data-kv-label-number aria-label="节点标签比较值" placeholder="请输入整数" hidden>
                                 <button type="button" class="btn text" data-kv-remove-row aria-label="删除匹配条件">×</button>
                               </div>
                             </template>
@@ -8051,9 +8073,12 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                               <tr data-kv-node-row>
                                 <td><select data-kv-node-name aria-label="部署节点" required></select></td>
                                 <td><input data-kv-node-replicas aria-label="节点实例数" type="number" min="1" value="1" required></td>
-                                <td><span class="num-field"><input data-kv-node-capacity aria-label="节点单实例缓存容量" type="number" min="1" value="128" required><span class="num-unit">GiB</span></span></td>
-                                <td><output data-kv-node-total>—</output></td>
-                                <td><button type="button" class="btn text" data-kv-remove-row aria-label="删除节点">×</button></td>
+                                <td>
+                                  <div class="kv-node-capacity-control">
+                                    <span class="num-field"><input data-kv-node-capacity aria-label="节点单实例缓存容量" type="number" min="1" value="128" required><span class="num-unit">GiB</span></span>
+                                    <button type="button" class="btn text" data-kv-remove-row aria-label="删除节点" title="删除节点">×</button>
+                                  </div>
+                                </td>
                               </tr>
                             </template>
                           </div>
@@ -8076,7 +8101,7 @@ llm-d-gateway --service-name ${SERVICE_NAME} --port 8080</textarea>
                                     <div class="select-refresh-row kv-pvc-picker">
                                       <select data-kv-field="existingPvc" aria-label="数据卷声明（PVC）" required><option value="" disabled hidden>请选择数据卷声明</option><option value="kv-cache-local-nvme" data-kv-pvc-type="local" data-access-mode="ReadWriteMany" data-capacity="1024">kv-cache-local-nvme</option><option value="kv-cache-shared" data-kv-pvc-type="shared" data-access-mode="ReadWriteMany" data-capacity="1024">kv-cache-shared</option></select>
                                       <button type="button" class="field-icon-button" aria-label="刷新可选 PVC" title="刷新可选 PVC" data-kv-pvc-refresh><span class="field-refresh-icon" aria-hidden="true">↻</span></button>
-                                      <button type="button" class="btn text" aria-haspopup="dialog" data-kv-pvc-create>去创建数据卷声明</button>
+                                      <button type="button" class="btn text" aria-haspopup="dialog" data-kv-pvc-create>创建数据卷声明</button>
                                     </div>
                                   </div>
                                 </div>
@@ -14040,16 +14065,32 @@ spec:
     const kvNodeLabels = {
       "node-pool": "pool",
       "topology.kubernetes.io/zone": "zone",
-      "kubernetes.io/hostname": "hostname"
+      "kubernetes.io/hostname": "hostname",
+      "cache-memory-gib": "memory"
     };
     const kvInstanceOverhead = 8;
 
     function setKvLabelValues(row, value) {
       const key = row.querySelector("[data-kv-label-key]").value;
       const select = row.querySelector("[data-kv-label-value]");
-      const choices = [...new Set(kvCacheNodes.map(node => node[kvNodeLabels[key]]))];
+      const choices = [...new Set(kvCacheNodes.map(node => String(node[kvNodeLabels[key]])))];
       select.replaceChildren(...choices.map(choice => new Option(choice, choice)));
       if (choices.includes(value)) select.value = value;
+    }
+
+    function kvLabelValueKind(operator) {
+      if (operator === "Exists" || operator === "DoesNotExist") return "presence";
+      return operator === "Gt" || operator === "Lt" ? "number" : "label";
+    }
+
+    function syncKvLabelOperator(row) {
+      const kind = kvLabelValueKind(row.querySelector("[data-kv-label-operator]").value);
+      const select = row.querySelector("[data-kv-label-value]");
+      const number = row.querySelector("[data-kv-label-number]");
+      select.hidden = kind !== "label";
+      select.required = !select.hidden;
+      number.hidden = kind !== "number";
+      number.required = !number.hidden;
     }
 
     function addKvScheduleRow(config, mode, values = {}) {
@@ -14060,7 +14101,11 @@ spec:
         const key = row.querySelector("[data-kv-label-key]");
         key.replaceChildren(...Object.keys(kvNodeLabels).map(label => new Option(label, label)));
         key.value = values.key || "node-pool";
+        const operator = values.operator || "In";
+        row.querySelector("[data-kv-label-operator]").value = operator;
         setKvLabelValues(row, values.value || "cpu-cache");
+        if (kvLabelValueKind(operator) === "number") row.querySelector("[data-kv-label-number]").value = values.value ?? "";
+        syncKvLabelOperator(row);
       } else {
         const node = row.querySelector("[data-kv-node-name]");
         node.add(new Option("请选择节点", ""));
@@ -14080,10 +14125,12 @@ spec:
 
     function readKvScheduleRows(config) {
       return {
-        labelConditions: [...config.querySelectorAll("[data-kv-label-row]")].map(row => ({
-          key: row.querySelector("[data-kv-label-key]").value,
-          value: row.querySelector("[data-kv-label-value]").value
-        })),
+        labelConditions: [...config.querySelectorAll("[data-kv-label-row]")].map(row => {
+          const operator = row.querySelector("[data-kv-label-operator]").value;
+          const kind = kvLabelValueKind(operator);
+          const value = kind === "presence" ? "" : row.querySelector(kind === "number" ? "[data-kv-label-number]" : "[data-kv-label-value]").value;
+          return { key: row.querySelector("[data-kv-label-key]").value, operator, value };
+        }),
         nodePlacements: [...config.querySelectorAll("[data-kv-node-row]")].map(row => ({
           name: row.querySelector("[data-kv-node-name]").value,
           replicas: row.querySelector("[data-kv-node-replicas]").value,
@@ -14092,15 +14139,35 @@ spec:
       };
     }
 
+    function isKvLabelInteger(value) {
+      return value !== "" && Number.isSafeInteger(Number(value));
+    }
+
+    function matchesKvNodeLabel(node, {key, operator = "In", value}) {
+      const label = node[kvNodeLabels[key]];
+      switch (operator) {
+        case "Exists": return label != null;
+        case "DoesNotExist": return label == null;
+        case "NotIn": return label == null || String(label) !== value;
+        case "Gt":
+        case "Lt":
+          if (label == null || !/^-?\d+$/.test(String(label)) || !isKvLabelInteger(value)) return false;
+          return operator === "Gt" ? Number(label) > Number(value) : Number(label) < Number(value);
+        default: return label != null && String(label) === value;
+      }
+    }
+
     function kvScheduleSummary(fields, rows) {
       const positive = value => Number.isSafeInteger(Number(value)) && Number(value) > 0;
-      const matched = kvCacheNodes.filter(node => rows.labelConditions.every(({key, value}) => node[kvNodeLabels[key]] === value));
+      const matched = kvCacheNodes.filter(node => rows.labelConditions.every(condition => matchesKvNodeLabel(node, condition)));
       let error = "";
       if (fields.remoteMode.value === "labels") {
         const nodes = Number(fields.remoteNodeCount.value);
         const replicas = Number(fields.remoteReplicas.value);
         const capacity = Number(fields.remoteCapacity.value);
-        if (![nodes, replicas, capacity].every(positive)) error = "请输入大于 0 的整数。";
+        if (rows.labelConditions.some(({operator, value}) => kvLabelValueKind(operator) === "number" && !isKvLabelInteger(value))) {
+          error = "Gt 和 Lt 操作符需要输入整数。";
+        } else if (![nodes, replicas, capacity].every(positive)) error = "请输入大于 0 的整数。";
         else if (nodes > matched.length) error = "部署节点数不能超过匹配节点数。";
         else if (replicas < nodes) error = "总实例数不能少于部署节点数。";
         else {
@@ -14148,11 +14215,9 @@ spec:
       const summary = kvScheduleSummary(fields, rows);
       const selected = new Set(rows.nodePlacements.map(row => row.name).filter(Boolean));
       config.querySelectorAll("[data-kv-node-row]").forEach((row, index) => {
-        const { name, replicas, capacity } = rows.nodePlacements[index];
+        const { name } = rows.nodePlacements[index];
         const node = row.querySelector("[data-kv-node-name]");
         for (const option of node.options) option.disabled = option.value !== name && selected.has(option.value);
-        row.querySelector("[data-kv-node-total]").textContent = name && Number(replicas) > 0 && Number(capacity) > 0
-          ? `${Number(replicas) * Number(capacity)} GiB` : "—";
       });
       for (const type of ["label", "node"]) {
         const group = [...config.querySelectorAll(`[data-kv-${type}-row]`)];
@@ -14206,8 +14271,13 @@ spec:
         } else {
           lines.push("      placement: nodeLabels", `      nodeCount: ${Number(cache.remoteNodeCount || 1)}`,
             `      replicas: ${Number(cache.remoteReplicas)}`, `      capacity: ${quote(cache.remoteCapacity + "GiB")}`, "      matchExpressions:");
-          for (const {key, value} of cache.labelConditions || [{key: "node-pool", value: "cpu-cache"}]) {
-            lines.push(`        - key: ${quote(key)}`, "          operator: In", `          values: [${quote(value)}]`);
+          for (const {key, operator = "In", value} of cache.labelConditions || [{key: "node-pool", value: "cpu-cache"}]) {
+            const kind = kvLabelValueKind(operator);
+            lines.push(`        - key: ${quote(key)}`, `          operator: ${operator}`);
+            if (kind !== "presence") {
+              const operand = kind === "number" && isKvLabelInteger(value) ? String(Number(value)) : value;
+              lines.push(`          values: [${quote(operand)}]`);
+            }
           }
         }
       }
@@ -14427,7 +14497,7 @@ llm-d-modelservice:
         if (Number(fields.coldCapacity.value) > pvcCapacity) fields.coldCapacity.setCustomValidity("缓存容量上限不能超过 PVC 容量。");
       }
       const remoteError = fields.remote.classList.contains("is-checked") && syncKvRemoteSchedule(config, fields);
-      const invalid = Object.values(fields).find(field => !field.closest("[hidden]") && field.validity?.valid === false);
+      const invalid = Object.values(fields).find(field => !field.closest("label[hidden], [data-adv-body][hidden], [data-kv-remote-panel][hidden]") && field.validity?.valid === false);
       if (!invalid && !remoteError) return true;
       const panel = config.closest(".adv-acc");
       panel.classList.add("is-open");
@@ -14443,6 +14513,7 @@ llm-d-modelservice:
     document.addEventListener("change", event => {
       if (event.target.closest("[data-kv-config]")) {
         if (event.target.matches("[data-kv-label-key]")) setKvLabelValues(event.target.closest("[data-kv-label-row]"));
+        if (event.target.matches("[data-kv-label-operator]")) syncKvLabelOperator(event.target.closest("[data-kv-label-row]"));
         kvCacheFields().coldCapacity.setCustomValidity("");
         syncKvCacheConfig();
       }
